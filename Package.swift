@@ -4,36 +4,62 @@
 import PackageDescription
 
 let package = Package(
-  name: "MisakiSwift",
+  name: "MisakiKit",
   platforms: [
     .iOS(.v18), .macOS(.v15)
   ],
   products: [
     .library(
-      name: "MisakiSwift",
+      name: "MisakiKit",
       type: .dynamic,
-      targets: ["MisakiSwift"]
+      targets: ["MisakiKit"]
     ),
+    // Fork: BART fallback on Core AI (iOS/macOS 27). Separate so that MisakiKit itself keeps its platforms.
+    .library(
+      name: "MisakiCoreAIFallback",
+      targets: ["MisakiCoreAIFallback"]
+    ),
+    .library(name: "MisakiMLXFallback", targets: ["MisakiMLXFallback"]),
+  ],
+  traits: [
+    .trait(name: "EnableMLX", description: "Enable the MLX BART pronunciation fallback.")
   ],
   dependencies: [
-    .package(url: "https://github.com/ml-explore/mlx-swift", exact: "0.30.2"),
-    .package(url: "https://github.com/mlalma/MLXUtilsLibrary.git", exact: "0.0.6")
+    .package(url: "https://github.com/ml-explore/mlx-swift", exact: "0.30.2")
   ],
   targets: [
     .target(
-      name: "MisakiSwift",
+      name: "MisakiMLXFallback",
       dependencies: [
-        .product(name: "MLX", package: "mlx-swift"),
-        .product(name: "MLXNN", package: "mlx-swift"),
-        .product(name: "MLXUtilsLibrary", package: "MLXUtilsLibrary")
-     ],
-     resources: [
-      .copy("Resources")
-     ]
+        "MisakiKit",
+        .product(name: "MLX", package: "mlx-swift", condition: .when(traits: ["EnableMLX"])),
+        .product(name: "MLXNN", package: "mlx-swift", condition: .when(traits: ["EnableMLX"])),
+      ],
+      resources: [.copy("Resources")]
+    ),
+    .target(
+      name: "MisakiKit",
+      resources: [
+        .copy("Resources")
+      ]
+    ),
+    .target(
+      name: "MisakiCoreAIFallback",
+      dependencies: ["MisakiKit"]
     ),
     .testTarget(
-      name: "MisakiSwiftTests",
-      dependencies: ["MisakiSwift"]
+      name: "MisakiKitTests",
+      dependencies: ["MisakiKit"],
+      resources: [.copy("Fixtures")]
+    ),
+    .testTarget(
+      name: "MisakiCoreAIFallbackTests",
+      dependencies: [
+        "MisakiCoreAIFallback", "MisakiKit",
+        .product(name: "MLX", package: "mlx-swift", condition: .when(traits: ["EnableMLX"])),
+        .target(name: "MisakiMLXFallback", condition: .when(traits: ["EnableMLX"])),
+      ],
+      resources: [.copy("Fixtures")]
     ),
   ]
 )

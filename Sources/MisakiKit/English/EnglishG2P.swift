@@ -1,13 +1,12 @@
 import Foundation
 import NaturalLanguage
-import MLXUtilsLibrary
 
 // Main G2P pipeline for English text
 final public class EnglishG2P {
   private let british: Bool
   private let tagger: NLTagger
   private let lexicon: Lexicon
-  private let fallback: EnglishFallbackNetwork
+  private let fallback: G2PFallback?
   private let unk: String
     
   static let punctuationTags: Set<NLTag> =  Set([.openQuote, .closeQuote, .openParenthesis, .closeParenthesis, .punctuation, .sentenceTerminator, .otherPunctuation])
@@ -42,11 +41,13 @@ final public class EnglishG2P {
     let tokenRange: Range<String.Index>
   }
 
-  public init(british: Bool = false, unk: String = "❓") {
+  /// - Parameter fallback: pronounces words unknown to the lexicon; `nil` (default) leaves them as `unk`,
+  ///   like Python misaki with `fallback=None`.
+  public init(british: Bool = false, unk: String = "❓", fallback: G2PFallback? = nil) {
     self.british = british
     self.tagger = NLTagger(tagSchemes: [.nameTypeOrLexicalClass])
     self.lexicon = Lexicon(british: british)
-    self.fallback = EnglishFallbackNetwork(british: british)
+    self.fallback = fallback
     self.unk = unk
   }
 
@@ -416,17 +417,17 @@ final public class EnglishG2P {
           w.`_`.rating = out.1
         }
         
-        if w.phonemes == nil {
-          let out = fallback(w)
-          w.phonemes = out.0
-          w.`_`.rating = out.1
+        if w.phonemes == nil, let out = fallback?.phonemes(for: w) {
+          w.phonemes = out.phonemes
+          w.`_`.rating = out.rating
         }
         
         ctx = tokenContext(ctx, ps: w.phonemes, token: w)
       } else if var arr = words[i] as? [MToken] {
         var left = 0
         var right = arr.count
-        var shouldFallback = false
+        var fallbackResult: (phonemes: String, rating: Int)?
+        var fallbackAsked = false  // ask once per compound, even if several sub-tokens stay unresolved
         while left < right {
           let hasFixed = arr[left..<right].contains { $0.`_`.alias != nil || $0.phonemes != nil }
           let token: MToken? = hasFixed ? nil : mergeTokens(Array(arr[left..<right]))
@@ -451,9 +452,13 @@ final public class EnglishG2P {
               if last.text.allSatisfy({ EnglishG2P.subTokenJunks.contains($0) }) {
                 last.phonemes = ""
                 last.`_`.rating = 3
-              } else {
-                shouldFallback = true
-                break
+              } else if !fallbackAsked, let fallback {
+                // A fallback that declines (nil) must behave like no fallback: keep resolving the sub-tokens.
+                fallbackAsked = true
+                if let out = fallback.phonemes(for: mergeTokens(arr)) {
+                  fallbackResult = out
+                  break
+                }
               }
             }
             left = 0
@@ -461,17 +466,15 @@ final public class EnglishG2P {
           }
         }
         
-        if shouldFallback {
-          let token = mergeTokens(arr)
+        if let out = fallbackResult {
           let first = arr[0]
-          let out = fallback(token)
-          first.phonemes = out.0
-          first.`_`.rating = out.1
+          first.phonemes = out.phonemes
+          first.`_`.rating = out.rating
           arr[0] = first
           if arr.count > 1 {
             for j in 1..<arr.count {
               arr[j].phonemes = ""
-              arr[j].`_`.rating = out.1
+              arr[j].`_`.rating = out.rating
             }
           }
         } else {
