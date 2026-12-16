@@ -25,7 +25,7 @@ Decimal currency amounts such as `$12.50` can be skipped. Spell them out when th
 Use Swift 6.2 or later. Add this dependency to `Package.swift` and link the `MisakiKit` product to your target.
 
 ```swift
-.package(url: "https://github.com/ghotriw/MisakiKit", branch: "main")
+.package(url: "https://github.com/ghotriw/MisakiKit", from: "1.0.0")
 ```
 
 | Products | Minimum OS | Model weights |
@@ -85,7 +85,7 @@ When the dictionaries and rules cannot pronounce a word, `EnglishG2P` returns th
 Link `MisakiMLXFallback` alongside `MisakiKit` and enable the `EnableMLX` trait in the package declaration. Both US and GB weights are bundled with the MLX product.
 
 ```swift
-.package(url: "https://github.com/ghotriw/MisakiKit", branch: "main", traits: ["EnableMLX"])
+.package(url: "https://github.com/ghotriw/MisakiKit", from: "1.0.0", traits: ["EnableMLX"])
 ```
 
 ```swift
