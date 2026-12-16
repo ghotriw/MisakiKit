@@ -191,6 +191,27 @@ final public class EnglishG2P {
     return (text: result, tokens: tokens, features: features)
   }
     
+  // Finish the combined pass before running an independent lexical pass.
+  // Match exact spans so a different segmentation cannot shift neighboring tags.
+  static func recoverWordClasses(_ tokens: [MToken], in text: String) {
+    var missing: [Range<String.Index>: MToken] = [:]
+    for token in tokens where token.tag == .other || token.tag == .otherWord {
+      missing[token.tokenRange] = token
+    }
+    guard !missing.isEmpty else { return }
+
+    let parser = NLTagger(tagSchemes: [.lexicalClass])
+    let range = text.startIndex..<text.endIndex
+    parser.string = text
+    parser.setLanguage(.english, range: range)
+    parser.enumerateTags(in: range, unit: .word, scheme: .lexicalClass) { tag, span in
+      if let tag, tag != .other, tag != .otherWord {
+        missing[span]?.tag = tag
+      }
+      return true
+    }
+  }
+
   private func tokenize(preprocessedText: PreprocessTuple) -> [MToken] {
     var mutableTokens: [MToken] = []
     
@@ -215,6 +236,8 @@ final public class EnglishG2P {
       return true
     }
                             
+    Self.recoverWordClasses(mutableTokens, in: preprocessedText.text)
+
     // Simplistic alignment by index to add stress and pre-phonemization features to tokens
     // TO_DO: Doesn't match the capability of spacy.training.Alignment.from_strings()
     for feature in preprocessedText.features {
