@@ -1,0 +1,88 @@
+import Foundation
+import NaturalLanguage
+
+struct BundledTokenizer: EnglishTokenizer {
+  let recognizesNumericTokens = true
+  private let tagger: PerceptronTagger
+
+  init() throws {
+    tagger = try PerceptronTagger.shared.get()
+  }
+
+  // Preserve original string indices and whitespace for pronunciation annotations and timing.
+  func tokenize(_ text: String) -> [MToken] {
+    // Keep recognized titles, dotted initials and temperatures intact through retokenization.
+    let abbreviation = #/((?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St)\.|(?:[A-Z]\.){2,}|[ap]\.m\.)(?![\p{L}\d])/#
+    // A grouping comma must introduce exactly three digits. Match the unit separately
+    // so temperatures and standalone numbers use the same numeric grammar.
+    let number = #/-?(?:(?:\d{1,3}(?:,\d{3}(?!\d))+|\d+)(?:\.\d+)?|\.\d+)/#
+    let unit = #/°[CF](?![\p{L}\d])/#
+    var tokens: [MToken] = []
+    var start = 0
+    var index = text.startIndex
+    while index < text.endIndex {
+      let first = text[index]
+      let lower = index
+      text.formIndex(after: &index)
+      if first.isWhitespace {
+        tokens.last?.whitespace.append(first)
+        continue
+      }
+      var tag: NLTag?
+      var kind: TokenKind = .plain
+      // A hyphen inside a word or a range (A-5, 5-10) stays a separator.
+      let unaryMinus = first == "-" &&
+        (lower == text.startIndex || text[text.index(before: lower)].isWhitespace ||
+          "([{=:+,".contains(text[text.index(before: lower)]))
+      if first.isNumber || first == "." || unaryMinus,
+         let match = text[lower...].prefixMatch(of: number) {
+        index = match.range.upperBound
+        tag = .number
+      }
+      if tag == .number, index < text.endIndex, text[index] == "°",
+         let suffix = text[index...].prefixMatch(of: unit) {
+        kind = .temperature(value: String(text[lower..<index]),
+                            unit: suffix.output.last == "C" ? .celsius : .fahrenheit)
+        index = suffix.range.upperBound
+      } else if first.isLetter || first.isNumber || tag == .number {
+        while index < text.endIndex {
+          let c = text[index]
+          if !c.isLetter && !c.isNumber {
+            let next = text.index(after: index)
+            guard next < text.endIndex else { break }
+            let apostrophe = (c == "'" || c == "’") && text[next].isLetter
+            let decimal = c == "." && text[text.index(before: index)].isNumber && text[next].isNumber
+            if !apostrophe && !decimal { break }
+          }
+          text.formIndex(after: &index)
+        }
+        if index < text.endIndex, text[index] == ".",
+           let match = text[lower...].prefixMatch(of: abbreviation) {
+          kind = .abbreviation
+          index = match.range.upperBound
+          tag = .personalName
+        }
+        if first.isNumber { tag = .number }
+      } else if Lexicon.currencies[String(first)] != nil || Lexicon.symbolSet[String(first)] != nil {
+        tag = .otherWord
+      } else if "-–—".contains(first) {
+        tag = .dash
+      } else {
+        tag = .punctuation
+      }
+      let span = lower..<index
+      let token = MToken(text: String(text[span]), tokenRange: span, tag: tag, whitespace: "")
+      tokens.append(token)
+      token.kind = kind
+      if kind == .abbreviation {
+        AbbreviationRules.apply(to: token, preceding: tokens[start...].dropLast(), following: text[index...])
+      }
+      if token.endsSentence || (tag == .punctuation && ".!?".contains(first)) {
+        tagger.classify(tokens[start...])
+        start = tokens.count
+      }
+    }
+    tagger.classify(tokens[start...])
+    return tokens
+  }
+}

@@ -13,7 +13,7 @@ import Testing
     let word = range.lowerBound..<text.index(after: range.lowerBound)
     for tag in [NLTag.other, .otherWord] {
       let token = MToken(text: article, tokenRange: word, tag: tag, whitespace: "")
-      EnglishG2P.recoverWordClasses([token], in: text)
+      SystemTokenizer.recoverWordClasses([token], in: text)
       #expect(token.tag == .determiner)
     }
   }
@@ -24,7 +24,7 @@ import Testing
   let name = MToken(text: "Rossetti", tokenRange: try #require(text.range(of: "Rossetti")), tag: .personalName, whitespace: "")
   let article = MToken(text: "a", tokenRange: try #require(text.range(of: "a")), tag: .otherWord, whitespace: "")
   let noun = MToken(text: "poem", tokenRange: try #require(text.range(of: "poem")), tag: .other, whitespace: "")
-  EnglishG2P.recoverWordClasses([name, article, noun], in: text)
+  SystemTokenizer.recoverWordClasses([name, article, noun], in: text)
   #expect(name.tag == .personalName)
   #expect(article.tag == .determiner)
   #expect(noun.tag == .noun)

@@ -77,8 +77,12 @@ public class MToken {
   public var text: String
   /// The character range of this token in the original string.
   public var tokenRange: Range<String.Index>
-  /// The linguistic tag (e.g., part of speech) assigned by `NaturalLanguage` framework.
+  /// Lexical class supplied by Apple or mapped from the bundled English model.
   public var tag: NLTag?
+  /// Penn Treebank tag when the offline model supplied one.
+  var pennTag: String?
+  var kind: TokenKind = .plain
+  var endsSentence = false
   /// Whitespace that follows this token in the original text.
   public var whitespace: String
   /// Phonetic representation of the token for pronunciation.
@@ -131,6 +135,9 @@ public class MToken {
       start_ts: other.start_ts,
       end_ts: other.end_ts,
       underscore: Underscore(copying: other.`_`))
+    pennTag = other.pennTag
+    kind = other.kind
+    endsSentence = other.endsSentence
   }
 }
 

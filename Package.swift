@@ -28,6 +28,11 @@ let package = Package(
     .package(url: "https://github.com/ml-explore/mlx-swift", exact: "0.30.2")
   ],
   targets: [
+    .executableTarget(
+      name: "POSBenchmark",
+      dependencies: ["MisakiKit"],
+      path: "Benchmarks/POS/Runner"
+    ),
     .target(
       name: "MisakiMLXFallback",
       dependencies: [

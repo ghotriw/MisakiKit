@@ -4,7 +4,12 @@ import NaturalLanguage
 // Main G2P pipeline for English text
 final public class EnglishG2P {
   private let british: Bool
-  private let tagger: NLTagger
+  public enum Tagger: Sendable {
+    case system
+    case bundled
+  }
+
+  private let tokenizer: any EnglishTokenizer
   private let lexicon: Lexicon
   private let fallback: G2PFallback?
   private let unk: String
@@ -43,10 +48,26 @@ final public class EnglishG2P {
 
   /// - Parameter fallback: pronounces words unknown to the lexicon; `nil` (default) leaves them as `unk`,
   ///   like Python misaki with `fallback=None`.
-  public init(british: Bool = false, unk: String = "❓", fallback: G2PFallback? = nil) {
+  public convenience init(british: Bool = false, unk: String = "❓", fallback: G2PFallback? = nil) {
+    self.init(british: british, tokenizer: SystemTokenizer(), unk: unk, fallback: fallback)
+  }
+
+  /// Choose the tagging engine independently of the pronunciation dialect.
+  /// - Throws: Only for `.bundled`, if the English model cannot be loaded.
+  public convenience init(british: Bool = false, tagger: Tagger, unk: String = "❓",
+                          fallback: G2PFallback? = nil) throws {
+    let tokenizer: any EnglishTokenizer
+    switch tagger {
+    case .system: tokenizer = SystemTokenizer()
+    case .bundled: tokenizer = try BundledTokenizer()
+    }
+    self.init(british: british, tokenizer: tokenizer, unk: unk, fallback: fallback)
+  }
+
+  private init(british: Bool, tokenizer: any EnglishTokenizer, unk: String, fallback: G2PFallback?) {
     self.british = british
-    self.tagger = NLTagger(tagSchemes: [.nameTypeOrLexicalClass])
-    self.lexicon = Lexicon(british: british)
+    self.tokenizer = tokenizer
+    self.lexicon = Lexicon(british: british, recognizesNumericTokens: tokenizer.recognizesNumericTokens)
     self.fallback = fallback
     self.unk = unk
   }
@@ -191,52 +212,8 @@ final public class EnglishG2P {
     return (text: result, tokens: tokens, features: features)
   }
     
-  // Finish the combined pass before running an independent lexical pass.
-  // Match exact spans so a different segmentation cannot shift neighboring tags.
-  static func recoverWordClasses(_ tokens: [MToken], in text: String) {
-    var missing: [Range<String.Index>: MToken] = [:]
-    for token in tokens where token.tag == .other || token.tag == .otherWord {
-      missing[token.tokenRange] = token
-    }
-    guard !missing.isEmpty else { return }
-
-    let parser = NLTagger(tagSchemes: [.lexicalClass])
-    let range = text.startIndex..<text.endIndex
-    parser.string = text
-    parser.setLanguage(.english, range: range)
-    parser.enumerateTags(in: range, unit: .word, scheme: .lexicalClass) { tag, span in
-      if let tag, tag != .other, tag != .otherWord {
-        missing[span]?.tag = tag
-      }
-      return true
-    }
-  }
-
   private func tokenize(preprocessedText: PreprocessTuple) -> [MToken] {
-    var mutableTokens: [MToken] = []
-    
-    // Tokenize and perform part-of-speech tagging
-    tagger.string = preprocessedText.text
-    tagger.setLanguage(.english, range: preprocessedText.text.startIndex..<preprocessedText.text.endIndex)
-    let options: NLTagger.Options = []
-    tagger.enumerateTags(
-      in: preprocessedText.text.startIndex..<preprocessedText.text.endIndex,
-      unit: .word,
-      scheme: .nameTypeOrLexicalClass,
-      options: options) { tag, tokenRange in
-      if let tag = tag {
-        let word = String(preprocessedText.text[tokenRange])
-        if tag == .whitespace, let lastToken = mutableTokens.last {
-          lastToken.whitespace = word
-        } else {
-          mutableTokens.append(MToken(text: word, tokenRange: tokenRange, tag: tag, whitespace: ""))
-        }
-      }
-        
-      return true
-    }
-                            
-    Self.recoverWordClasses(mutableTokens, in: preprocessedText.text)
+    let mutableTokens = tokenizer.tokenize(preprocessedText.text)
 
     // Simplistic alignment by index to add stress and pre-phonemization features to tokens
     // TO_DO: Doesn't match the capability of spacy.training.Alignment.from_strings()
@@ -297,7 +274,7 @@ final public class EnglishG2P {
     let tokenRangeEnd = tokens.last!.tokenRange.upperBound
     let flagChars = Set(tokens.flatMap { Array($0._.num_flags) })
     
-    return MToken(
+    let merged = MToken(
       text: mergedText,
       tokenRange: Range<String.Index>(uncheckedBounds: (lower: tokenRangeStart, upper: tokenRangeEnd)),
       tag: tagSource?.tag,
@@ -315,6 +292,11 @@ final public class EnglishG2P {
         rating: ratings.contains(where: { $0 == nil }) ? nil : ratings.compactMap { $0 }.min()
       )
     )
+    merged.pennTag = tagSource?.pennTag
+    // Only an unchanged span still represents the same abbreviation or temperature.
+    if tokens.count == 1 { merged.kind = tokens[0].kind }
+    merged.endsSentence = tokens.last?.endsSentence ?? false
+    return merged
   }
     
   func foldLeft(_ tokens: [MToken]) -> [MToken] {
@@ -348,7 +330,7 @@ final public class EnglishG2P {
     for (i, token) in tokens.enumerated() {
       let needsSplit = (token.`_`.alias == nil && token.phonemes == nil)
       var subtokens: [MToken] = []
-      if needsSplit {
+      if needsSplit && token.kind == .plain {
         let parts = subtokenize(word: token.text)
         subtokens = parts.map { part in
           let t = MToken(copying: token)
@@ -397,7 +379,7 @@ final public class EnglishG2P {
           }
         }
            
-        if token.`_`.alias != nil || token.phonemes != nil {
+        if token.kind != .plain || token.`_`.alias != nil || token.phonemes != nil {
           words.append(token)
         } else if let last = words.last as? [MToken], last.last?.whitespace.isEmpty == true {
           var arr = last
@@ -434,6 +416,7 @@ final public class EnglishG2P {
     var ctx = TokenContext()
     for i in stride(from: words.count - 1, through: 0, by: -1) {
       if let w = words[i] as? MToken {
+        if w.endsSentence { ctx = TokenContext() }
         if w.phonemes == nil {
           let out = lexicon.transcribe(w, ctx: ctx)
           w.phonemes = out.0
@@ -445,6 +428,9 @@ final public class EnglishG2P {
           w.`_`.rating = out.rating
         }
         
+        if w.endsSentence, let phones = w.phonemes, !phones.hasSuffix(".") {
+          w.phonemes = phones + "."
+        }
         ctx = tokenContext(ctx, ps: w.phonemes, token: w)
       } else if var arr = words[i] as? [MToken] {
         var left = 0

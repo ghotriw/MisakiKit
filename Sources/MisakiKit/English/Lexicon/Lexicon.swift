@@ -28,10 +28,14 @@ final class Lexicon {
   private let silvers: [String: Any]
   private let vocab: Set<Character>
 
-  init(british: Bool) {
+  private let recognizesNumericTokens: Bool
+
+  init(british: Bool, recognizesNumericTokens: Bool = false) {
+    self.recognizesNumericTokens = recognizesNumericTokens
     self.british = british
     // Load and grow dictionaries
-    let rawGolds = DataResourcesUtil.loadGold(british: british)
+    var rawGolds = DataResourcesUtil.loadGold(british: british)
+    PronunciationOverrides.apply(to: &rawGolds)
     let rawSilvers = DataResourcesUtil.loadSilver(british: british)
     self.golds = Lexicon.growDictionary(rawGolds)
     self.silvers = Lexicon.growDictionary(rawSilvers)
@@ -130,7 +134,18 @@ final class Lexicon {
     word = String(word.map { unicodeNumericIfNeeded($0) } )
     
     let stress: Double? = (word == word.lowercased() ? nil : (word == word.uppercased() ? capStresses.1 : capStresses.0))
-    let res = getWord(word, tag: token.tag, stress: stress, ctx: ctx)
+    switch token.kind {
+    case let .temperature(rawValue, unit):
+      let value = String(rawValue.precomposedStringWithCompatibilityMapping.map(unicodeNumericIfNeeded))
+      if let number = getNumber(value, currency: nil, is_head: true, num_flags: "").0,
+         let degree = golds["degree"] as? String, let scale = golds[unit.rawValue] as? String {
+        return ([number, degree + (Double(value)?.magnitude == 1 ? "" : "z"), scale].joined(separator: " "), 4)
+      }
+    case .abbreviation where word.filter({ $0 == "." }).count > 1:
+      return getNNP(word)
+    default: break
+    }
+    let res = getWord(word, pennTag: token.pennTag, tag: token.tag, stress: stress, ctx: ctx)
     if let phoneme = res.phoneme {
       return (Lexicon.applyStress(appendCurrency(phoneme, currency: token.`_`.currency), stress: token.`_`.stress), res.rating)
     } else if isNumber(word: word, is_head: token.`_`.is_head) {
@@ -156,9 +171,12 @@ final class Lexicon {
     return c
   }
     
-  private func getWord(_ word: String, tag: NLTag?, stress: Double?, ctx: TokenContext) -> (phoneme: String?, rating: Int?) {
-    let sc = getSpecialCase(word, tag: tag, stress: stress, ctx: ctx)
-    if sc.phoneme != nil { return sc }
+  private func getWord(_ word: String, pennTag: String?, tag: NLTag?, stress: Double?, ctx: TokenContext) -> (phoneme: String?, rating: Int?) {
+    // Offline numeric tokens such as -1.5 must bypass dotted-initial handling.
+    if !recognizesNumericTokens || tag != .number {
+      let sc = getSpecialCase(word, tag: tag, stress: stress, ctx: ctx)
+      if sc.phoneme != nil { return sc }
+    }
     var candidate = word
     let wl = word.lowercased()
     
@@ -173,7 +191,7 @@ final class Lexicon {
     }
     
     if isKnown(candidate) {
-      return lookup(candidate, tag: tag, stress: stress, ctx: ctx)
+      return lookup(candidate, pennTag: pennTag, tag: tag, stress: stress, ctx: ctx)
     } else if candidate.hasSuffix("s'"), isKnown(String(candidate.dropLast(2)) + "'s") {
       return lookup(String(candidate.dropLast(2)) + "'s", tag: tag, stress: stress, ctx: ctx)
     } else if candidate.hasSuffix("'"), isKnown(String(candidate.dropLast())) {
@@ -250,7 +268,7 @@ final class Lexicon {
     return (nil, nil)
   }
     
-  private func lookup(_ w: String, tag: NLTag?, stress: Double?, ctx: TokenContext?) -> (phoneme: String?, rating: Int?) {
+  private func lookup(_ w: String, pennTag: String? = nil, tag: NLTag?, stress: Double?, ctx: TokenContext?) -> (phoneme: String?, rating: Int?) {
     var word = w
     var isNNP: Bool? = nil
     if word == word.uppercased(), golds[word] == nil {
@@ -269,7 +287,11 @@ final class Lexicon {
       if let ctx = ctx, ctx.futureVowel == nil, phonemeDict["None"] != nil {
         t = "XX"
       }
-      phoneticString = phonemeDict[t ?? "DEFAULT"] ?? phonemeDict["DEFAULT"] ?? nil
+      if let pennTag, let value = phonemeDict[pennTag] {
+        phoneticString = value
+      } else {
+        phoneticString = phonemeDict[t ?? "DEFAULT"] ?? phonemeDict["DEFAULT"] ?? nil
+      }
     }
     
     if phoneticString == nil || (isNNP == true && !(phoneticString as? String ?? "").contains(Lexicon.primaryStress)) {
@@ -569,7 +591,7 @@ final class Lexicon {
                 let tail = num.dropFirst().compactMap { Int(String($0)) }.map { num2Words.convert(Decimal($0)) }.joined(separator: " ")
                 word = "point " + tail
             } else {
-              if let d = Double(num) { word = num2Words.convert(Decimal(d)) }
+              if let d = Decimal(string: num, locale: Locale(identifier: "en_US_POSIX")) { word = num2Words.convert(d) }
             }
         }
         

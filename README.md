@@ -18,7 +18,7 @@ print(phonemes) // həlˈO wˈɜɹld!
 - Punctuation, per-token phonemes and inline pronunciation and stress overrides.
 - Optional BART inference with MLX or Core AI, or a custom pronunciation provider.
 
-Decimal currency amounts such as `$12.50` can be skipped. Spell them out when the amount matters.
+System tagging can skip decimal currency amounts such as `$12.50`. [Bundled tagging](#offline-english-tagging) reads this example as “twelve dollars and fifty cents”.
 
 ## Installation
 
@@ -30,7 +30,7 @@ Use Swift 6.2 or later. Add this dependency to `Package.swift` and link the `Mis
 
 | Products | Minimum OS | Model weights |
 | --- | --- | --- |
-| `MisakiKit` | iOS 18 / macOS 15 | None |
+| `MisakiKit` | iOS 18 / macOS 15 | Bundled English POS weights |
 | + `MisakiMLXFallback` | iOS 18 / macOS 15 | Bundled US and GB weights |
 | + `MisakiCoreAIFallback` | iOS 27 / macOS 27 | Supplied by your app |
 
@@ -45,6 +45,20 @@ let gb = EnglishG2P(british: true)
 print(us.phonemize(text: "The car.").0) // ðə kˈɑɹ.
 print(gb.phonemize(text: "The car.").0) // ðə kˈɑː.
 ```
+
+### Offline English tagging
+
+The default initializer `EnglishG2P()` uses Apple Natural Language and does not throw. For consistent tagging without system language assets, load the bundled English averaged perceptron once and reuse the instance.
+
+```swift
+let offline = try EnglishG2P(tagger: .bundled)
+let (phones, _) = offline.phonemize(text: "I have read it.")
+print(phones) // ˌI hæv ɹˈɛd ɪt.
+```
+
+Pass `british: true` before `tagger:` for British pronunciation. The `tagger:` initializer throws only if `.bundled` fails to load the model.
+
+The core includes about **2.82 MiB (2.95 MB)** of uncompressed resources for the [NLTK English perceptron](Sources/MisakiKit/Resources/POS/LICENSE.txt), including the weights and tag dictionary. These files ship even with system tagging, but only `.bundled` loads them into memory. See the [benchmark and packing instructions](Benchmarks/POS/README.md).
 
 ## Custom pronunciation
 
