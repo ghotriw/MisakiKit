@@ -7,5 +7,6 @@ enum TokenKind: Equatable {
 
   case plain
   case abbreviation
+  case time(hour: Int, minute: Int, meridiem: String?)
   case temperature(value: String, unit: TemperatureUnit)
 }

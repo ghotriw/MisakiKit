@@ -237,3 +237,89 @@ import NaturalLanguage
   }
   #expect(model.mergeTokens(tokens).kind == .plain)
 }
+
+@Test(arguments: [false, true])
+func clockTimesKeepOneSpanAndSpeakWithoutAColon(bundled: Bool) throws {
+  let tokenizer: any EnglishTokenizer = bundled ? try BundledTokenizer() : SystemTokenizer()
+  let line = "✈️ Every Tuesday at precisely 3:47 a.m.,"
+  let tokens = tokenizer.tokenize(line)
+  let clock = try #require(tokens.first { $0.text == "3:47" })
+  #expect(clock.kind == .time(hour: 3, minute: 47, meridiem: nil))
+  #expect(String(line[clock.tokenRange]) == "3:47")
+  #expect(clock.whitespace == " ")
+  #expect(tokens.suffix(3).map(\.text) == ["3:47", "a.m.", ","])
+
+  for british in [false, true] {
+    let g2p = try EnglishG2P(british: british, tagger: bundled ? .bundled : .system)
+    for (text, spoken) in [
+      ("3:47", "three forty seven"), ("01:06", "one oh six"),
+      ("03:00", "three"), ("10:30", "ten thirty"), ("23:59", "twenty three fifty nine"),
+      ("21:29", "twenty one twenty nine"),
+      ("03:45PM", "3 45 PM"), ("03.45am", "3 45 AM"), ("03.00pm", "3 PM")
+    ] {
+      let (phones, words) = g2p.phonemize(text: text)
+      #expect(words.map(\.text) == [text])
+      #expect(phones == g2p.phonemize(text: spoken).0, "\(text): \(phones)")
+    }
+  }
+}
+
+@Test(arguments: [false, true])
+func clockTimesExcludeDecimalsRatiosAndLongerTimestamps(bundled: Bool) throws {
+  let tokenizer: any EnglishTokenizer = bundled ? try BundledTokenizer() : SystemTokenizer()
+  for (text, hour, minute, suffix) in [
+    ("00:30", 0, 30, nil), ("13:45", 13, 45, nil), ("23:59", 23, 59, nil),
+    ("1:30AM", 1, 30, "AM"), ("12.59pm", 12, 59, "PM")
+  ] as [(String, Int, Int, String?)] {
+    let tokens = tokenizer.tokenize(text)
+    #expect(tokens.map(\.kind) == [.time(hour: hour, minute: minute, meridiem: suffix)])
+  }
+  for text in ["12.30", "3:1", "3:4", "123:06", "24:01", "3:60", "3 : 47",
+               "12:30:45", "3:47.5", "3:47kg", "3:470", "3:45Pm",
+               "00:30AM", "0:30pm", "13:45PM", "23.59pm"] {
+    for token in tokenizer.tokenize(text) {
+      if case .time = token.kind { Issue.record("Unexpected time in \(text)") }
+    }
+  }
+}
+
+@Test(arguments: [false, true])
+func clockTimesUseMeridiemsAndExcludeExplicitRatios(bundled: Bool) throws {
+  let tokenizer: any EnglishTokenizer = bundled ? try BundledTokenizer() : SystemTokenizer()
+  for line in ["The dilution ratio is 1:10.", "A ratio of 1:10", "Ratio: 1:10"] {
+    for token in tokenizer.tokenize(line) {
+      if case .time = token.kind { Issue.record("Unexpected time in \(line)") }
+    }
+  }
+  let model = try EnglishG2P(tagger: bundled ? .bundled : .system)
+  for line in ["3.47p.m.,", "3.47 p.m.,", "3.47P.M.,"] {
+    let (phones, tokens) = model.phonemize(text: line)
+    #expect(phones == model.phonemize(text: "3:47 p.m.,").0, "\(line) → \(phones)")
+    #expect(tokens.map { $0.text + $0.whitespace }.joined() == line)
+  }
+  #expect(model.phonemize(text: "Meet at 1:10").1.last?.text == "1:10")
+}
+
+@Test func compoundTwentiesRetainTheTensWord() {
+  let numbers = EnglishNum2Word()
+  for value in 21...29 {
+    #expect(numbers.convert(Decimal(value)) == "twenty-" + numbers.convert(Decimal(value - 20)))
+  }
+}
+
+@Test(arguments: [false, true])
+func clockTimesRespectPronunciationMarkup(bundled: Bool) throws {
+  for british in [false, true] {
+    let model = try EnglishG2P(british: british, tagger: bundled ? .bundled : .system)
+    for (time, stress) in [("3:47", "-2"), ("1:06PM", "-1"), ("10:30", "+2")] {
+      let plain = model.phonemize(text: time).0
+      let (phones, tokens) = model.phonemize(text: "[\(time)](\(stress))")
+      #expect(tokens.map(\.text) == [time])
+      #expect(tokens.first?.`_`.stress == Double(stress))
+      #expect(phones == Lexicon.applyStress(plain, stress: Double(stress)))
+      if stress == "-2" {
+        #expect(!phones.isEmpty && !phones.contains("ˈ") && !phones.contains("ˌ"))
+      }
+    }
+  }
+}

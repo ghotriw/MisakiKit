@@ -68,6 +68,22 @@ private struct GoldenSentence: Decodable {
   let acc: String
   let ps: String
   let t: [[GoldenValue]]
+
+  // Keep the original fixture intact. Version 1.0.5 dropped "twenty" in
+  // compound twenties (also in years) and spoke the colon in 10:30.
+  var expectedTokens: [[GoldenValue]] {
+    var expected = t
+    let corrections = ["h016": "21", "h021": "2024", "h024": "2025", "h067": "24"]
+    if let number = corrections[id], let i = expected.firstIndex(where: { $0[0].string == number }),
+       let phones = expected[i][1].string {
+      expected[i][1] = .string("twˈɛnti " + phones)
+    }
+    if id == "h024", let i = expected.firstIndex(where: { $0[0].string == ":" }) {
+      let reading = acc == "gb" ? "tˈɛn θˈɜːti" : "tˈɛn θˈɜɹTi"
+      expected.replaceSubrange((i - 1)...(i + 1), with: [[.string("10:30"), .string(reading), .int(4)]])
+    }
+    return expected
+  }
 }
 
 private enum GoldenValue: Decodable, Equatable {
@@ -87,7 +103,7 @@ private func fixture(_ name: String) throws -> String {
 
 /// Corpus: Fixtures/*.tsv (420 prose sentences, 83 hard cases, 4 fixtures).
 /// Golden file: tokens from upstream MisakiKit 1.0.5 (MLX BART fallback), text, phonemes, rating.
-/// Fallback tokens have rating 1; every other token (lexicon, rules, numbers, punctuation) must be identical.
+/// Fallback tokens have rating 1; compare all other tokens with the corrected expectations.
 @Test func testLexiconWordsMatchUpstream() async throws {
   let golden = try fixture("golden-original-1.0.5.jsonl").split(separator: "\n").map {
     try JSONDecoder().decode(GoldenSentence.self, from: Data($0.utf8))
@@ -105,11 +121,12 @@ private func fixture(_ name: String) throws -> String {
   for s in golden {
     let (ps, tokens) = (s.acc == "gb" ? gb : us).phonemize(text: try #require(texts[s.id]))
     if ps == s.ps { sentencesIdentical += 1 }
-    guard tokens.count == s.t.count else { mismatches.append("\(s.id)/\(s.acc): \(tokens.count) tokens, upstream \(s.t.count)"); continue }
+    let expected = s.expectedTokens
+    guard tokens.count == expected.count else { mismatches.append("\(s.id)/\(s.acc): \(tokens.count) tokens, expected \(expected.count)"); continue }
     // Function words ("in", "to") pick their reduction from the phonemes of the *next* word, so tokens right
     // before a fallback word legitimately differ when there is no fallback: skip a window of 2 around them.
-    let fallbackAt = s.t.indices.filter { s.t[$0][2].int == 1 }
-    for (i, (token, g)) in zip(tokens, s.t).enumerated() {
+    let fallbackAt = expected.indices.filter { expected[$0][2].int == 1 }
+    for (i, (token, g)) in zip(tokens, expected).enumerated() {
       if g[2].int == 1 { skipped += 1; continue }  // went to upstream's BART
       if fallbackAt.contains(where: { abs($0 - i) <= 2 }) { skipped += 1; continue }
       checked += 1

@@ -58,6 +58,8 @@ print(phones) // ˌI hæv ɹˈɛd ɪt.
 
 Pass `british: true` before `tagger:` for British pronunciation. The `tagger:` initializer throws only if `.bundled` fails to load the model.
 
+Both tokenizers keep English clock times such as `3:47`, `1:06` and `03.45pm` in one token with their original spelling and range. A dotted time requires a meridiem, as in `3.47p.m.` or `3.47 p.m.`. Bare `12.30` remains a decimal. An explicit ratio such as `ratio is 1:10` keeps its colon.
+
 The core includes about **2.82 MiB (2.95 MB)** of uncompressed resources for the [NLTK English perceptron](Sources/MisakiKit/Resources/POS/LICENSE.txt), including the weights and tag dictionary. These files ship even with system tagging, but only `.bundled` loads them into memory. See the [benchmark and packing instructions](Benchmarks/POS/README.md).
 
 ## Custom pronunciation

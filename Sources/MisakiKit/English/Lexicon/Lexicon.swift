@@ -135,6 +135,25 @@ final class Lexicon {
     
     let stress: Double? = (word == word.lowercased() ? nil : (word == word.uppercased() ? capStresses.1 : capStresses.0))
     switch token.kind {
+    case let .time(hour, minute, meridiem):
+      func number(_ value: Int) -> String? {
+        getNumber(String(value), currency: nil, is_head: true, num_flags: token.`_`.num_flags).0
+      }
+      guard let hours = number(hour) else { return (nil, nil) }
+      var parts = [hours]
+      if minute > 0 {
+        if minute < 10 {
+          guard let oh = lookup("oh", tag: nil, stress: nil, ctx: nil).0 else { return (nil, nil) }
+          parts.append(oh)
+        }
+        guard let minutes = number(minute) else { return (nil, nil) }
+        parts.append(minutes)
+      }
+      if let meridiem {
+        guard let letters = getNNP(meridiem).phoneme else { return (nil, nil) }
+        parts.append(letters)
+      }
+      return (Lexicon.applyStress(parts.joined(separator: " "), stress: token.`_`.stress), 4)
     case let .temperature(rawValue, unit):
       let value = String(rawValue.precomposedStringWithCompatibilityMapping.map(unicodeNumericIfNeeded))
       if let number = getNumber(value, currency: nil, is_head: true, num_flags: "").0,

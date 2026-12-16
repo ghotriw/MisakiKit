@@ -50,6 +50,30 @@ final class SystemTokenizer: EnglishTokenizer {
     }
 
     Self.recoverWordClasses(mutableTokens, in: text)
-    return mutableTokens
+    // NLTagger may already have grouped some or all of a time. Merge only
+    // complete spans so adjacent punctuation and the final whitespace survive.
+    var result: [MToken] = []
+    var i = 0
+    while i < mutableTokens.count {
+      let token = mutableTokens[i]
+      let start = token.tokenRange.lowerBound
+      if let time = clockTime(in: text, at: start) {
+        var last = i
+        while last + 1 < mutableTokens.count && mutableTokens[last].tokenRange.upperBound < time.end {
+          last += 1
+        }
+        if mutableTokens[last].tokenRange.upperBound == time.end {
+          token.kind = time.kind
+          token.tag = .number
+          token.tokenRange = start..<time.end
+          token.text = String(text[token.tokenRange])
+          token.whitespace = mutableTokens[last].whitespace
+          i = last
+        }
+      }
+      result.append(token)
+      i += 1
+    }
+    return result
   }
 }

@@ -39,7 +39,11 @@ struct BundledTokenizer: EnglishTokenizer {
         index = match.range.upperBound
         tag = .number
       }
-      if tag == .number, index < text.endIndex, text[index] == "°",
+      if let time = clockTime(in: text, at: lower) {
+        kind = time.kind
+        index = time.end
+        tag = .number
+      } else if tag == .number, index < text.endIndex, text[index] == "°",
          let suffix = text[index...].prefixMatch(of: unit) {
         kind = .temperature(value: String(text[lower..<index]),
                             unit: suffix.output.last == "C" ? .celsius : .fahrenheit)
