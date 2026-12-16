@@ -323,3 +323,29 @@ func clockTimesRespectPronunciationMarkup(bundled: Bool) throws {
     }
   }
 }
+
+@Test func compoundHyphensPreserveTokensWithoutDashPauses() throws {
+  for british in [false, true] {
+    let model = try EnglishG2P(british: british, tagger: .bundled)
+    for text in ["Neptune-7", "COVID-19", "grey-pink", "well‑read", "well‐read"] {
+      let (phones, tokens) = model.phonemize(text: text)
+      #expect(tokens.map(\.text).joined() == text)
+      try #require(tokens.count == 3)
+      #expect(tokens[1].phonemes == " ")
+      #expect(phones == model.phonemize(text: tokens[0].text + " " + tokens[2].text).0)
+    }
+    for text in ["state-of-the-art", "to-day"] {
+      let spaced = text.replacingOccurrences(of: "-", with: " ")
+      #expect(model.phonemize(text: text).0 == model.phonemize(text: spaced).0)
+    }
+    for override in ["—", ""] {
+      let (_, tokens) = model.phonemize(text: "grey[-](/\(override)/)pink")
+      let hyphen = try #require(tokens.first { $0.text == "-" })
+      #expect(hyphen.phonemes == override)
+      #expect(hyphen.`_`.rating == 5)
+    }
+    for text in ["10-20", "Neptune - 7", "grey—pink", "grey–pink"] {
+      #expect(model.phonemize(text: text).0.contains("—"))
+    }
+  }
+}

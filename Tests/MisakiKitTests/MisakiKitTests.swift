@@ -82,6 +82,21 @@ private struct GoldenSentence: Decodable {
       let reading = acc == "gb" ? "tˈɛn θˈɜːti" : "tˈɛn θˈɜɹTi"
       expected.replaceSubrange((i - 1)...(i + 1), with: [[.string("10:30"), .string(reading), .int(4)]])
     }
+    // Upstream marks compound hyphens as pauses. The corpus uses double
+    // hyphens for dashes and also includes numeric separators.
+    for i in expected.indices.dropFirst().dropLast() where expected[i][0].string == "-" {
+      if expected[i - 1][0].string?.last?.isLetter == true,
+         let next = expected[i + 1][0].string?.first, next.isLetter || next.isNumber {
+        expected[i][1] = .string(" ")
+        // With the pause removed, these function words take their contextual forms.
+        switch (expected[i - 1][0].string, expected[i + 1][0].string) {
+        case ("the", "art"): expected[i - 1][1] = .string("ði")
+        case ("in", "law"): expected[i - 1][1] = .string("ɪn")
+        case ("to", _): expected[i - 1][1] = .string("tə")
+        default: break
+        }
+      }
+    }
     return expected
   }
 }

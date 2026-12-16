@@ -354,6 +354,15 @@ final public class EnglishG2P {
           currency = token.text
           token.phonemes = ""
           token.`_`.rating = 4
+        } else if let tag = token.tag, tag == .dash || EnglishG2P.punctuationTags.contains(tag),
+                  ["-", "‐", "‑"].contains(token.text),
+                  i > 0, i + 1 < tokens.count,
+                  tokens[i - 1].whitespace.isEmpty, token.whitespace.isEmpty,
+                  tokens[i - 1].text.last?.isLetter == true,
+                  let next = tokens[i + 1].text.first, next.isLetter || next.isNumber {
+          // Keep the hyphen for alignment without interrupting pronunciation context.
+          token.phonemes = " "
+          token.`_`.rating = 3
         } else if token.tag == .dash || (token.tag == .punctuation && token.text == "–") {
           token.phonemes = "—"
           token.`_`.rating = 3
@@ -431,7 +440,9 @@ final public class EnglishG2P {
         if w.endsSentence, let phones = w.phonemes, !phones.hasSuffix(".") {
           w.phonemes = phones + "."
         }
-        ctx = tokenContext(ctx, ps: w.phonemes, token: w)
+        if w.phonemes != " " {
+          ctx = tokenContext(ctx, ps: w.phonemes, token: w)
+        }
       } else if var arr = words[i] as? [MToken] {
         var left = 0
         var right = arr.count
