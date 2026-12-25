@@ -9,9 +9,16 @@ bash Benchmarks/Python/run.sh before
 bash Benchmarks/Python/run.sh after before
 ```
 
-- **differ**: words that differ from Python.
-- **unknown**: `❓` markers.
-- **lost**: tokens with a letter, a digit or one of `%&+@` that have no sound.
+Each run keeps its corpus in `.build/python/RUN/input.txt`. The comparison stops if a run used other texts than the current `reference.tsv`. To compare with an older revision after changing the corpus, run that revision again.
+
+The table has one row per part of the corpus, for each tagger (`apple` is the system tagger, `offline` the bundled one):
+
+- **words**: words in the Python output, separated by spaces.
+- **differ**: words that must be replaced, added or removed to turn one output into the other. Stress marks, punctuation and spaces count, so `ɹˌi əlˈɛkʃən` and `ɹˌiəlˈɛkʃən` differ by two words although they sound alike.
+- **unknown**: `❓` markers in the MisakiKit output. Python has unknown words too, and they are not subtracted.
+- **lost**: MisakiKit tokens with a letter, a digit or one of `%&+@` but without any sound. A sound missing from a part of a token, a lost minus or a lost currency is not counted here, only in **differ**.
+
+Below the table, “closer” and “further” compare **differ** of the two runs for one text. They measure agreement with Python, not correctness: a deliberate fix can be further from it. Results of the system tagger also depend on the version of macOS.
 
 `swift test` and the package itself do not use Python. Rebuild the reference only after changing the corpus or the pinned versions, with Python 3.12:
 

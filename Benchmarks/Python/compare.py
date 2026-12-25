@@ -1,6 +1,6 @@
 """Compare MisakiKit runs with reference.tsv and with each other. Needs only the standard library.
 
-compare.py input            write .build/python/input.txt for the runner
+compare.py input RUN        write the corpus to the folder of RUN, for the runner
 compare.py RUN [OLD_RUN]    print metrics of RUN, and what changed since OLD_RUN
 """
 import json
@@ -12,6 +12,8 @@ here = Path(__file__).parent
 root = here.parent.parent / ".build/python"
 rows = [line.split("\t") for line in (here / "reference.tsv").read_text(encoding="utf-8").splitlines()]
 
+texts = "".join(text + "\n" for _, text, _ in rows)
+
 def distance(left, right):
     """Words that differ between two phoneme strings."""
     left, right = left.split(), right.split()
@@ -19,8 +21,16 @@ def distance(left, right):
                if op != "equal")
 
 def load(run, mode):
-    output = json.loads((root / run / f"{mode}.json").read_text(encoding="utf-8"))
-    assert len(output) == len(rows), "The run used another corpus"
+    """Output of a run. Rows are matched by position, so the run must have used exactly the texts of reference.tsv."""
+    folder = root / run
+    corpus = folder / "input.txt"
+    if not corpus.exists():
+        sys.exit(f"{run}: no input.txt, so its corpus is unknown. Run it again with run.sh.")
+    if corpus.read_text(encoding="utf-8") != texts:
+        sys.exit(f"{run}: made with another corpus than the current reference.tsv. Run it again with run.sh.")
+    output = json.loads((folder / f"{mode}.json").read_text(encoding="utf-8"))
+    if len(output) != len(rows):
+        sys.exit(f"{run} {mode}: {len(output)} rows instead of {len(rows)}. Run it again with run.sh.")
     return output
 
 def is_lost(text, phonemes):
@@ -45,9 +55,10 @@ def changes(run, old, mode):
         verdict = "closer to Python" if delta < 0 else "further from Python" if delta > 0 else "equally far from Python"
         print(f"[{category}] {text}\n  old    {before[0]}\n  new    {new[0]}\n  Python {ref}\n  {verdict}")
 
-if sys.argv[1:] == ["input"]:
-    root.mkdir(parents=True, exist_ok=True)
-    (root / "input.txt").write_text("".join(text + "\n" for _, text, _ in rows), encoding="utf-8")
+if len(sys.argv) == 3 and sys.argv[1] == "input":
+    folder = root / sys.argv[2]
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "input.txt").write_text(texts, encoding="utf-8")
 elif len(sys.argv) in (2, 3):
     for mode in ("apple", "offline"):
         report(sys.argv[1], mode)
