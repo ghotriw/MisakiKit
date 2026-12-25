@@ -93,6 +93,8 @@ private struct GoldenSentence: Decodable {
         case ("the", "art"): expected[i - 1][1] = .string("ði")
         case ("in", "law"): expected[i - 1][1] = .string("ɪn")
         case ("to", _): expected[i - 1][1] = .string("tə")
+        // The prefix has its own dictionary entry. Alone, "re" is the musical note.
+        case ("re", _): expected[i - 1][1] = .string(acc == "gb" ? "ɹˌiː" : "ɹˌi")
         default: break
         }
       }

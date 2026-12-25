@@ -148,3 +148,19 @@ func acronymsAreStillSpelledOut(bundled: Bool) throws {
     }
   }
 }
+
+@Test(arguments: [false, true])
+func hyphenatedPrefixesUseTheirOwnEntry(bundled: Bool) throws {
+  let g2p = try engine(bundled)
+  for (text, phonemes) in [
+    ("a non-stop flight", "nˌɑnstˈɑp"), ("Non-fiction books", "nˈɑn fˈɪkʃən"), ("a NON-SMOKING area", "nˈɑn smˈOkɪŋ"),
+    ("They re-elected him", "ɹˌi əlˈɛktᵻd"), ("a multi-user system", "mˈʌlti jˈuzəɹ"), ("a de-escalation", "di ˌɛskəlˈAʃən")
+  ] {
+    let actual = g2p.phonemize(text: text).0
+    // The system tagger can keep the compound in one token, without a space and with weaker stress.
+    func plain(_ text: String) -> String { text.filter { !"ˈˌ ".contains($0) } }
+    #expect(plain(actual).contains(plain(phonemes)), "\(text): \(actual)")
+    #expect(!actual.contains("❓"), "\(text): \(actual)")
+  }
+  #expect(!g2p.phonemize(text: "a pas-de-deux").0.contains("di"))
+}

@@ -516,6 +516,12 @@ final public class EnglishG2P {
                   tokens[i - 1].whitespace.isEmpty, token.whitespace.isEmpty,
                   tokens[i - 1].text.last?.isLetter == true,
                   let next = tokens[i + 1].text.first, next.isLetter || next.isNumber {
+          // Prefixes such as "non-" and "re-" have entries of their own. Inside a compound the same letters
+          // are another word ("coup-de-grace").
+          let startsCompound = i < 2 || !tokens[i - 2].whitespace.isEmpty || !Self.dashes.contains(tokens[i - 2].text)
+          if startsCompound, case .compound(let parts)? = words.last, parts.count == 1, lexicon.isPrefix(parts[0].text) {
+            parts[0].`_`.alias = parts[0].text + "-"
+          }
           // Keep the hyphen for alignment without interrupting pronunciation context.
           token.phonemes = " "
           token.`_`.rating = 3

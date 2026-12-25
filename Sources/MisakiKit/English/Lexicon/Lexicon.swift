@@ -351,6 +351,11 @@ final class Lexicon {
     return (nil, nil)
   }
   
+  /// Whether the dictionary has an entry for `word` as a prefix, such as "non-".
+  func isPrefix(_ word: String) -> Bool {
+    golds[word.lowercased() + "-"] != nil
+  }
+
   private func isKnown(_ word: String) -> Bool {
     if golds[word] != nil || Lexicon.symbolSet[word] != nil || silvers[word] != nil { return true }
     
