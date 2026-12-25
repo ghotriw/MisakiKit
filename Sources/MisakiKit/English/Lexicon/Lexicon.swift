@@ -148,12 +148,15 @@ final class Lexicon {
     return (nil, nil)
   }
   
+  /// Digits grouped by apostrophes: "1'000".
+  static let apostropheGroups = #"\d{1,3}(?:['\u2018\u2019]\d{3})+(?!\d)"#
+
   /// Writes a number grouped by apostrophes with commas: "1'000th" becomes "1,000th". An ending keeps its own apostrophe.
   private static func commaGrouped(_ word: String) -> String {
     // Most words are not numbers, so check that before running the expression.
     guard let first = word.first, first.isNumber || first == "-", word.contains(where: { "'\u{2018}\u{2019}".contains($0) }),
-          let number = word.prefixMatch(of: #/-?\d{1,3}(?:['\u2018\u2019]\d{3})+(?!\d)/#) else { return word }
-    return String(number.output.map { $0.isNumber || $0 == "-" ? $0 : "," }) + word[number.range.upperBound...]
+          let number = word.range(of: "^-?" + apostropheGroups, options: .regularExpression) else { return word }
+    return String(word[number].map { $0.isNumber || $0 == "-" ? $0 : "," }) + word[number.upperBound...]
   }
 
   /// Converts Unicode digits to ASCII digits if needed

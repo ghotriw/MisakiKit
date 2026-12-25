@@ -37,7 +37,7 @@ final public class EnglishG2P {
   // Splits words into subtokens such as acronym boundaries, signs, commas, decimals, multiple quotes, camelCase boundaries and so forth.
   // An apostrophe joins one final letter (don't). Longer endings stay separate (we + ' + ll) and are looked up together first.
   // Curly quotes are written as ICU escapes because editors tend to replace them with straight ones.
-  static let subtokenizeRegexPattern = #"^['\u2018\u2019]+|\p{Lu}(?=\p{Lu}\p{Ll})|(?:^-)?\d{1,3}(?:['\u2018\u2019]\d{3})+(?!\d)(?:\.\d+)?|(?:^-)?(?:\d?[,.]?\d)+|[-_]+|['\u2018\u2019]{2,}|\p{L}*?(?:['\u2018\u2019]\p{L})*?\p{Ll}(?=\p{Lu})|\p{L}+(?:['\u2018\u2019]\p{L}(?![\p{L}'\u2018\u2019]))?|[^-_\p{L}'\u2018\u2019\d]|['\u2018\u2019]"#
+  static let subtokenizeRegexPattern = #"^['\u2018\u2019]+|\p{Lu}(?=\p{Lu}\p{Ll})|(?:^-)?\#(Lexicon.apostropheGroups)(?:\.\d+)?|(?:^-)?(?:\d?[,.]?\d)+|[-_]+|['\u2018\u2019]{2,}|\p{L}*?(?:['\u2018\u2019]\p{L})*?\p{Ll}(?=\p{Lu})|\p{L}+(?:['\u2018\u2019]\p{L}(?![\p{L}'\u2018\u2019]))?|[^-_\p{L}'\u2018\u2019\d]|['\u2018\u2019]"#
   static let subtokenizeRegex = try! NSRegularExpression(pattern: EnglishG2P.subtokenizeRegexPattern, options: [])
   // Matches the pattern of form [link text](url) and captures the two parts
   private static let linkRegex = try! NSRegularExpression(pattern: #"\[([^\]]+)\]\(([^\)]*)\)"#, options: [])
