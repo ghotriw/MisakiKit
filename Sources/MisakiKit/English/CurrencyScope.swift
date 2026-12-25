@@ -22,7 +22,7 @@ struct CurrencyScope {
 
   /// Outside a range a dash is a pause, except for the minus of "$-5" and "$ -5".
   mutating func passDash(_ dash: MToken, at i: Int) {
-    guard Self.dashes.contains(dash.text), !isRange, !isNegativeSign(at: i) else { return }
+    guard Self.dashes.contains(dash.text), !isRange, !isNegativeSign(at: i), !isSuffixedRange(at: i) else { return }
     if dash.text != "-" || !dash.whitespace.isEmpty || !isAmount(at: i + 1) { sign = nil }
   }
 
@@ -58,7 +58,7 @@ struct CurrencyScope {
     let dash = tokens[i]
     guard ["-", "\u{2212}", "–"].contains(dash.text), dash.whitespace.isEmpty, i + 1 < tokens.count else { return false }
     if i > 0, tokens[i - 1].whitespace.isEmpty {
-      if isSign(tokens[i - 1]) { return isAmount(at: i + 1) }
+      if isSign(tokens[i - 1]) { return isAmount(at: i + 1) && !isSuffixedRange(at: i) }
       guard "([{\"“‘".contains(tokens[i - 1].text) else { return false }
     }
     let next = tokens[i + 1]
@@ -66,6 +66,12 @@ struct CurrencyScope {
     if isSign(next) { return next.whitespace.isEmpty && isAmount(at: i + 2) }
     // The system tagger keeps "$.50" in one token.
     return next.text.first.map { Lexicon.currencies[String($0)] != nil } == true && next.text.contains(where: \.isNumber)
+  }
+
+  /// Whether the dash at `i` separates amounts with the sign after the first one: "10€-20€". In "2026 $-5" it is a minus.
+  private func isSuffixedRange(at i: Int) -> Bool {
+    i > 1 && ["-", "–"].contains(tokens[i].text) && isSign(tokens[i - 1]) && isAmount(at: i - 2) && isAmount(at: i + 1)
+      && tokens[(i - 2)...i].allSatisfy(\.whitespace.isEmpty)
   }
 
   private func isSign(_ token: MToken) -> Bool { Lexicon.currencies[token.text] != nil }

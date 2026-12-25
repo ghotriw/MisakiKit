@@ -92,6 +92,13 @@ func negativePricesInSentences(bundled: Bool) throws {
     // These dashes are not a minus.
     ("It costs $5-$10 now.", "It costs five dollars—ten dollars now."),
     ("It costs $5–$10 now.", "It costs five dollars—ten dollars now."),
+    ("It costs 10€-20€ now.", "It costs ten—twenty euros now."),
+    ("It costs 10€–20€ now.", "It costs ten—twenty euros now."),
+    ("10€—20 people came.", "Ten—twenty people came."),
+    ("10€— 20 people came.", "Ten— twenty people came."),
+    // After a space the sign belongs to the next number.
+    ("In 2026 $-5 was lost.", "In twenty twenty six minus five dollars was lost."),
+    ("In 2026 $\u{2212}5 was lost.", "In twenty twenty six minus five dollars was lost."),
     ("It costs less - $5 now.", "It costs less — five dollars now."),
     ("It costs less—$5 now.", "It costs less—five dollars now.")
   ], bundled: bundled)
@@ -115,4 +122,12 @@ func pricesWithALetterSuffix(bundled: Bool) throws {
     }
   }
   #expect(g2p.phonemize(text: "We sold 100k for $5.").0.components(separatedBy: "dˈɑləɹz").count == 2)
+}
+
+@Test(arguments: [false, true])
+func minusOfAPriceAddsNoSecondSpace(bundled: Bool) throws {
+  let g2p = try engine(bundled)
+  for text in ["Balance: -$5", "He said, -$5.", "It is CHF$-5 now."] {
+    #expect(!g2p.phonemize(text: text).0.contains("  "), "\(text)")
+  }
 }
