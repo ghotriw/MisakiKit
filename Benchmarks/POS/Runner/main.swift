@@ -11,7 +11,7 @@ func benchmark(_ mode: String, input: URL, directory: URL) throws {
   var first = ready
   for row in rows {
     let (phones, tokens) = model.phonemize(text: row)
-    output.append([phones, tokens.map(\.text)])
+    output.append([phones, tokens.map(\.text), tokens.map { $0.phonemes ?? "❓" }])
     if output.count == 1 { first = ProcessInfo.processInfo.systemUptime }
   }
   let end = ProcessInfo.processInfo.systemUptime

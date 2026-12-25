@@ -1,0 +1,554 @@
+cases/percent	It rose 5% today.	ˌɪt ɹˈOz fˈIv pəɹsˈɛnt tədˈA.
+cases/percent	It rose 12.5% and then 100% of it fell.	ˌɪt ɹˈOz twˈɛlv pYnt fˈIv pəɹsˈɛnt ænd ðˈɛn wˈʌn hˈʌndɹəd pəɹsˈɛnt ʌv ɪt fˈɛl.
+cases/percent	A 3 % share is left.	ɐ θɹˈi pəɹsˈɛnt ʃˈɛɹ ɪz lˈɛft.
+cases/percent	Between 5-10% of voters	bətwˈin fˈIv tˈɛn pəɹsˈɛnt ʌv vˈOTəɹz
+cases/symbols	Fish & chips, 2 + 2 and me @ home.	fˈɪʃ ænd ʧˈɪps, tˈu plˈʌs tˈu ænd mˌi æt hˈOm.
+cases/symbols	AT&T has an R&D team.	ˌAtˈi ænd tˈi hæz ɐn ˈɑɹ ænd dˈi tˈim.
+cases/caps	WHAT ARE YOU DOING?	wˈʌt ˈɑɹ jˈu dˈuɪŋ?
+cases/caps	THIS IS VERY IMPORTANT.	ðˈɪs ˈɪz vˈɛɹi ɪmpˈɔɹtᵊnt.
+cases/caps	WE WILL HAVE TO GO WITH THEM.	wˈi wˈɪl hˈæv tə ɡˈO wˈɪð ðˈɛm.
+cases/caps	You ARE right, but do NOT touch THAT.	jˌu ˈɑɹ ɹˈIt, bˌʌt dˈu nˈɑt tˈʌʧ ðˈæt.
+cases/caps	SHE SAID THAT THEY WERE HERE.	ʃˈi sˈɛd ðˈæt ðˈA wˈɜɹ hˈɪɹ.
+cases/caps	NASA AND THE BBC ARE HERE.	nˈæsə ˈænd ðə bˌibˌisˈi ˈɑɹ hˈɪɹ.
+cases/acronyms	The USA, the BBC and the UK.	ðə jˌuˌɛsˈA, ðə bˌibˌisˈi ænd ðə jˌukˈA.
+cases/acronyms	NASA, FBI, CIA, NATO, UNESCO and the EU.	nˈæsə, ˌɛfbˌiˈI, sˌiˌIˈA, nˈATO, junˈɛskO ænd ði ˌijˈu.
+cases/acronyms	The US and the UN met the WHO.	ðə jˌuˈɛs ænd ðə jˌuˈɛn mˈɛt ðə dˌʌbᵊljuˌAʧˈO.
+cases/acronyms	Our IT team, the CEO and the HR team.	ˌWəɹ ˌItˈi tˈim, ðə sˌiˌiˈO ænd ði ˌAʧˈɑɹ tˈim.
+cases/acronyms	IBM, HP, AMD and SAP	ˌIbˌiˈɛm, ˌAʧpˈi, ˌAˌɛmdˈi ænd sˈæp
+cases/acronyms	HTML, CSS, API, URL, JSON and SQL	ˌAʧtˌiˌɛmˈɛl, sˌiˌɛsˈɛs, ˌApˌiˈI, jˌuˌɑɹˈɛl, ʤˌAˌɛsˌOˈɛn ænd sˈikwəl
+cases/acronyms	An ACH payment, a PIN and an ATM.	ɐn ˌAsˌiˈAʧ pˈAmᵊnt, ɐ pˈɪn ænd ɐn ˌAtˌiˈɛm.
+cases/acronyms	THE USA AND THE UK	ðə jˌuˌɛsˈA ˈænd ðə jˌukˈA
+cases/acronyms	US TROOPS LEAVE THE UN.	jˌuˈɛs tɹˈups lˈiv ðə jˌuˈɛn.
+cases/hyphens	a non-stop flight	ɐ nˌɑnstˈɑp flˈIt
+cases/hyphens	Non-fiction and non-profit work	nˌɑnfˈɪkʃən ænd nˌɑnpɹˈɑfət wˈɜɹk
+cases/hyphens	a multi-user, inter-state system	ɐ mˌʌltijˈuzəɹ, ˌɪntəɹstˈAt sˈɪstəm
+cases/hyphens	They re-elected a re-entry team.	ðˌA ɹˌiəlˈɛktᵻd ɐ ɹiˈɛntɹi tˈim.
+cases/hyphens	a well-known, state-of-the-art tool	ɐ wˌɛlnˈOn, stˈAtʌvðiˈɑɹt tˈul
+cases/hyphens	an anti-war, pre-war co-op	ɐn ˈæntˌIwˌɔɹ, pɹˌiwˈɔɹ kˈOˌɑp
+cases/prices	It costs $25.	ˌɪt kˈɔsts twˈɛnti fˈIv dˈɑləɹz.
+cases/prices	It costs $4.99 or $1,250 or $0.50.	ˌɪt kˈɔsts fˈɔɹ dˈɑləɹz ænd nˈIndi nˈIn sˈɛnts ɔɹ wˈʌn θˈWzᵊnd tˈu hˈʌndɹəd fˈɪfti dˈɑləɹz ɔɹ fˈɪfti sˈɛnts.
+cases/prices	It costs $5 million or $2.5 billion.	ˌɪt kˈɔsts fˈIv mˈɪljᵊn dˈɑləɹz ɔɹ tˈu pYnt fˈIv bˈɪljən dˈɑləɹz.
+cases/prices	It costs $5. 10 people came.	ˌɪt kˈɔsts fˈIv dˈɑləɹz. tˈɛn dˈɑləɹz pˈipᵊl kˈAm.
+cases/prices	It costs $5, 10 people came.	ˌɪt kˈɔsts fˈIv dˈɑləɹz, tˈɛn dˈɑləɹz pˈipᵊl kˈAm.
+cases/prices	It costs $100k now.	ˌɪt kˈɔsts wˈʌn hˈʌndɹəd kˈA dˈɑləɹz nˈW.
+cases/prices	It costs £20 or €30.	ˌɪt kˈɔsts twˈɛnti pˈWndz ɔɹ θˈɜɹTi jˈʊɹOz.
+cases/ranges	It costs $5-10 per day.	ˌɪt kˈɔsts fˈIv dˈɑləɹztˌɛn pɜɹ dˈA.
+cases/ranges	It costs $5–10 per day.	ˌɪt kˈɔsts fˈIv❓ tˈɛn pɜɹ dˈA.
+cases/ranges	It costs $5 – 10 now.	ˌɪt kˈɔsts fˈIv dˈɑləɹz — tˈɛn dˈɑləɹz nˈW.
+cases/ranges	It costs $5 — 10 people came.	ˌɪt kˈɔsts fˈIv dˈɑləɹz — tˈɛn dˈɑləɹz pˈipᵊl kˈAm.
+cases/negative	It is -$5 now.	ˌɪt ɪz — nˈW.
+cases/negative	It is $-5 now.	ˌɪt ɪz mˈInəs fˈIv nˈW.
+cases/negative	It is $–5 now.	ˌɪt ɪz —fˈIv dˈɑləɹz nˈW.
+cases/negative	It is -5 now.	ˌɪt ɪz  nˈW.
+cases/numbers	About 1,000,000 people came in 2026.	əbˈWt wˈʌn mˈɪljᵊn pˈipᵊl kˈAm ɪn twˈɛnti twˈɛnti sˈɪks.
+cases/numbers	Pi is 3.14 and a half is .5 exactly.	pˈI ɪz θɹˈi pYnt wˈʌn fˈɔɹ ænd ɐ hˈæf ɪz pYnt fˈIv ɪɡzˈæktli.
+cases/numbers	The 21st, the 1990s and version 1.2.3.	ðə twˈɛnti fˈɜɹst, ðə nˌIntˈin nˈIndiz ænd vˈɜɹʒən wˈʌn tˈu θɹˈi.
+cases/numbers	B52 and F35 jets, 24/7	bˈi fˈɪfti tˈu ænd ˈɛf θˈɜɹTi fˈIv ʤˈɛts, twˈɛnti fˈɔɹ sˈɛvən
+cases/apostrophes	He paid 1'000 francs to 2'026 people.	hˌi pˈAd wˈʌn θˈWzᵊnd fɹˈæŋks tə twˈɛnti twˈɛnti sˈɪks pˈipᵊl.
+cases/apostrophes	It costs $1'250.75 or $1'000'000.	ˌɪt kˈɔsts wˈʌn θˈWzᵊnd tˈu hˈʌndɹəd fˈɪfti dˈɑləɹz ænd sˈɛvənti fˈIv sˈɛnts ɔɹ wˈʌn mˈɪljᵊn dˈɑləɹz.
+cases/apostrophes	He is 5'10 tall.	hˌi ɪz fˈIv hˈʌndɹəd tˈɛn tˈɔl.
+cases/apostrophes	The '90s and rock 'n' roll	ðə nˈIndiz ænd ɹˈɑk ən ɹˈOl
+cases/apostrophes	We'll go, who're you and it'd work.	wˌil ɡˌO, hˌuɹˌA ju ænd ˈɪTəd wˈɜɹk.
+hard/names	Hermione Granger and Ron Weasley walked to Hogwarts with Dumbledore.	❓ ɡɹˈAnʤəɹ ænd ɹˈɑn ❓ wˈɔkt tə hˈɔɡwɔɹts wɪð dˈʌmᵊldˌɔɹ.
+hard/names	Dr. Nguyen met Ms. Okafor and Mr. Szymanski at Heathrow.	dˈɑktəɹ ❓ mˈɛt mˈɪz ❓ ænd mˈɪstəɹ ❓ æt ❓.
+hard/names	Siobhan and Niamh drove through Worcestershire to Edinburgh.	❓ ænd ❓ dɹˈOv θɹu wˈʊstəɹʃˌɪɹ tʊ ˈɛdənbəɹə.
+hard/names	Xavier Beauregard lives in Tuscaloosa, Alabama.	❓ ❓ lˈɪvz ɪn tˌʌskəlˈusə, ˌæləbˈæmə.
+hard/names	Aleksandr Solzhenitsyn wrote about Kolyma.	❓ ❓ ɹˈOt əbˈWt kəlˈimə.
+hard/names	We visited Reykjavik, Kraków, and Chennai last spring.	wˌi vˈɪzɪTᵻd ɹˈAkjəvˌɪk, ❓, ænd ʧˈɪnI lˈæst spɹˈɪŋ.
+hard/names	Anvil Jarndyce was a ward in Chancery.	ˈænvˌɪl ❓ wʌz ɐ wˈɔɹd ɪn ʧˈænsəɹi.
+hard/names	Ghotriw and Koro are not in any dictionary.	❓ ænd ❓ ɑɹ nˌɑt ɪn ˈɛni dˈɪkʃənˌɛɹi.
+hard/numbers	There were 3 apples and 12 oranges.	ðˌɛɹ wɜɹ θɹˈi ˈæpᵊlz ænd twˈɛlv ˈɔɹᵊnʤᵻz.
+hard/numbers	The total came to 1,250 dollars.	ðə tˈOTᵊl kˈAm tə wˈʌn θˈWzᵊnd tˈu hˈʌndɹəd fˈɪfti dˈɑləɹz.
+hard/numbers	She paid $4.99 for the book.	ʃˌi pˈAd fˈɔɹ dˈɑləɹz ænd nˈIndi nˈIn sˈɛnts fɔɹ ðə bˈʊk.
+hard/numbers	About 45% of voters stayed home.	əbˈWt fˈɔɹTi fˈIv pəɹsˈɛnt ʌv vˈOTəɹz stˈAd hˈOm.
+hard/numbers	He ran 26.2 miles in 3 hours.	hˌi ɹˈæn twˈɛnti sˈɪks pYnt tˈu mˈIlz ɪn θɹˈi ˈWəɹz.
+hard/numbers	The population is 8,336,817.	ðə pˌɑpjəlˈAʃən ɪz ˈAt mˈɪljᵊn θɹˈi hˈʌndɹəd θˈɜɹTi sˈɪks θˈWzᵊnd ˈAt hˈʌndɹəd sˌɛvəntˈin.
+hard/numbers	Call 555-0199 before 9 pm.	kˈɔl fˈIv hˈʌndɹəd fˈɪfti fˈIvwˌʌn nˌIndi nˌIn bəfˈɔɹ nˈIn pˌiˈɛm.
+hard/numbers	The 1st, 2nd and 3rd place winners got trophies.	ðə fˈɜɹst, sˈɛkənd ænd θˈɜɹd plˈAs wˈɪnəɹz ɡɑt tɹˈOfiz.
+hard/numbers	In chapter 21 we meet the 7 dwarfs.	ɪn ʧˈæptəɹ twˈɛnti wˈʌn wi mˈit ðə sˈɛvən dwˈɔɹfs.
+hard/numbers	It cost £2,000,000 in 2019.	ˌɪt kˈɔst tˈu mˈɪljᵊn pˈWndz ɪn twˈɛnti nˌIntˈin.
+hard/numbers	The ratio was 3:1 and the score 2-0.	ðə ɹˈAʃiO wʌz θɹˈi❓ wˈʌn ænd ðə skˈɔɹ tˈuzˌɪɹO.
+hard/numbers	Room 101 is on the 4th floor.	ɹˈum wˈʌn hˈʌndɹəd wˈʌn ɪz ˌɔn ðə fˈɔɹθ flˈɔɹ.
+hard/dates	On 12 March 1999 the bridge opened.	ˌɔn twˈɛlv mˈɑɹʧ nˌIntˈin nˈIndi nˈIn ðə bɹˈɪʤ ˈOpᵊnd.
+hard/dates	The meeting is on March 3rd, 2024.	ðə mˈiTɪŋ ɪz ˌɔn mˈɑɹʧ θˈɜɹd, twˈɛnti twˈɛnti fˈɔɹ.
+hard/dates	She was born in 1985 and moved in 2007.	ʃˌi wʌz bˈɔɹn ɪn nˌIntˈin ˈATi fˈIv ænd mˈuvd ɪn tˈu θˈWzᵊnd sˈɛvən.
+hard/dates	It happened in the 1990s.	ˌɪt hˈæpənd ɪn ðə nˌIntˈin nˈIndiz.
+hard/dates	The deadline is 12/05/2025 at 10:30 a.m.	ðə dˈɛdlˌIn ɪz twˈɛlv zˈɪɹO fˈIv twˈɛnti twˈɛnti fˈIv æt tˈɛn❓ θˈɜɹTi ˌAˈɛm
+hard/dates	He lived from 1809 to 1865.	hˌi lˈɪvd fɹʌm ˌAtˈin ˈO nˈIn tʊ ˌAtˈin sˈɪksti fˈIv.
+hard/dates	In 2000 the company had 1500 staff.	ɪn tˈu θˈWzᵊnd ðə kˈʌmpᵊni hæd fˌɪftˈin hˈʌndɹəd stˈæf.
+hard/abbreviations	NASA and the FBI shared the GPS data.	nˈæsə ænd ði ˌɛfbˌiˈI ʃˈɛɹd ðə ʤˌipˌiˈɛs dˈATə.
+hard/abbreviations	Send it to the U.S. office by 5 p.m. EST.	sˈɛnd ɪt tə ðə jˌuˈɛs ˈɔfəs bI fˈIv pˌiˈɛm ˌiˌɛstˈi.
+hard/abbreviations	The CEO of IBM said the API was ready.	ðə sˌiˌiˈO ʌv ˌIbˌiˈɛm sˈɛd ði ˌApˌiˈI wʌz ɹˈɛdi.
+hard/abbreviations	Dr. Smith and Prof. Jones live on Elm St.	dˈɑktəɹ smˈɪθ ænd pɹˈɑf ʤˈOnz lˈɪv ˌɔn ˈɛlm ❓
+hard/abbreviations	He earned a PhD in AI at MIT.	hˌi ˈɜɹnd ɐ ❓dˈi ɪn ˈAˌI æt ˌɛmˌItˈi.
+hard/abbreviations	Use a USB cable, not HDMI, for the TV.	jˈuz ɐ jˌuˌɛsbˈi kˈAbᵊl, nˌɑt ˌAʧdˌiˌɛmˈI, fɔɹ ðə tˌivˈi.
+hard/abbreviations	Compare e.g. apples vs. pears, etc.	kəmpˈɛɹ ˌiʤˈi ˈæpᵊlz vˈɜɹsəs pˈɛɹz, ɛtsˈɛTəɹə
+hard/abbreviations	The UN and the EU met in NYC.	ðə jˌuˈɛn ænd ði ˌijˈu mˈɛt ɪn ˌɛnwˌIsˈi.
+hard/abbreviations	Her SUV is parked near the ATM.	hˌɜɹ ˌɛsjˌuvˈi ɪz pˈɑɹkt nˌɪɹ ði ˌAtˌiˈɛm.
+hard/abbreviations	OK, it is ASAP, FYI.	ˌOkˈA, ɪt ɪz ˈAsæp, ˌɛfwˌIˈI.
+hard/contractions	I can't believe they're not coming.	ˌI kˈænt bəlˈiv ðɛɹ nˌɑt kˈʌmɪŋ.
+hard/contractions	It's what he'd have said if she'd asked.	ˌɪts wˌʌt hid hæv sˈɛd ɪf ʃid ˈæskt.
+hard/contractions	Y'all shouldn't've done that.	jˈɔl ʃˈʊdᵊnt❓ dˈʌn ðˈæt.
+hard/contractions	We're sure you'll find that they've left.	wˌɪɹ ʃˈʊɹ jul fˈInd ðæt ðAv lˈɛft.
+hard/contractions	Who's there? That's mine, isn't it?	hˌuz ðˈɛɹ? ðˈæts mˈIn, ˈɪzᵊnt ɪt?
+hard/contractions	I'm gonna wanna go, 'cause it's 'bout time.	ˌIm ɡˈʌnə wˈɑnə ɡˌO, kˈʌz ɪts bˈWt tˈIm.
+hard/contractions	The dog's bone and the dogs' bowls.	ðə dˈɔɡz bˈOn ænd ðə dˈɔɡz bˈOlz.
+hard/contractions	Let's see what o'clock it is, ma'am.	lˈɛts sˈi wˌʌt əklˈɑk ɪt ɪz, mˈæm.
+hard/contractions	Could've, would've, should've.	kˈʊdəv, wˈʊd❓, ʃˌʊd❓.
+hard/contractions	He said 'hello' and she said ‘goodbye’.	hˌi sˈɛd “həlˈO” ænd ʃi sˈɛd “ɡˌʊdbˈI”.
+hard/homographs	Please read the book; I read it yesterday.	plˈiz ɹˈid ðə bˈʊk; ˌI ɹˈɛd ɪt jˈɛstəɹdˌA.
+hard/homographs	They will lead the way with a lead pipe.	ðˌA wɪl lˈid ðə wˈA wɪð ɐ lˈid pˈIp.
+hard/homographs	I live in Paris, and the show is live tonight.	ˌI lˈɪv ɪn pˈɛɹəs, ænd ðə ʃˈO ɪz lˈIv tənˈIt.
+hard/homographs	The wind will wind down by evening.	ðə wˈɪnd wɪl wˈInd dˌWn bI ˈivnɪŋ.
+hard/homographs	She shed a tear when he began to tear the letter.	ʃˌi ʃˈɛd ɐ tˈɪɹ wˌɛn hi bəɡˈæn tə tˈɛɹ ðə lˈɛTəɹ.
+hard/homographs	He will record a new record.	hˌi wɪl ɹəkˈɔɹd ɐ nˈu ɹˈɛkəɹd.
+hard/homographs	Please close the door; the shop is close to here.	plˈiz klˈOz ðə dˈɔɹ; ðə ʃˈɑp ɪz klˈOs tə hˈɪɹ.
+hard/homographs	I object to that object.	ˌI əbʤˈɛkt tə ðˈæt ˈɑbʤəkt.
+hard/homographs	The bass swam near the bass guitar.	ðə bˈæs swˈæm nˌɪɹ ðə bˈæs ɡətˈɑɹ.
+hard/homographs	A bow on the bow of the ship.	ɐ bˈO ˌɔn ðə bˈO ʌv ðə ʃˈɪp.
+hard/homographs	They refuse to take the refuse away.	ðˌA ɹəfjˈuz tə tˈAk ðə ɹˈɛfjˌus əwˈA.
+hard/homographs	The dove dove into the water.	ðə dˈʌv dˈOv ˈɪntu ðə wˈɔTəɹ.
+hard/homographs	We must present the present to her.	wˌi mˈʌst pɹizˈɛnt ðə pɹˈɛzᵊnt tə hˌɜɹ.
+hard/homographs	He lives a content life and is content with the content.	hˌi lˈɪvz ɐ kˈɑntɛnt lˈIf ænd ɪz kˈɑntɛnt wɪð ðə kˈɑntɛnt.
+hard/homographs	The minute detail took a minute.	ðə mˈɪnət dətˈAl tˈʊk ɐ mˈɪnət.
+hard/homographs	She used the tear gas as a tear ran down.	ʃˌi jˈuzd ðə tˈɪɹ ɡˈæs æz ɐ tˈɪɹ ɹˈæn dˌWn.
+hard/homographs	I saw the saw on the table.	ˌI sˈɔ ðə sˈɔ ˌɔn ðə tˈAbᵊl.
+hard/homographs	Do you approve of the project's use? We use it to use less.	dˈu ju əpɹˈuv ʌv ðə pɹˈɑʤˌɛkts jˈus? wˌi jˈuz ɪt tə jˈuz lˈɛs.
+hard/hyphens	A well-known, long-term plan for a state-of-the-art, over-the-counter drug.	ɐ wˌɛlnˈOn, lˈɔŋtˌɜɹm plˈæn fɔɹ ɐ stˈAtʌvðiˈɑɹt, ˈOvəɹðəkˈWntəɹ dɹˈʌɡ.
+hard/hyphens	Her mother-in-law drove a twenty-year-old pick-up truck.	hˌɜɹ mˈʌðəɹənlˌɔ dɹˈOv ɐ twˈɛntijˌɪɹˈOld pˈɪkˌʌp tɹˈʌk.
+hard/hyphens	The e-mail came from an ex-president, non-stop, 24-hour service.	ði ˈimˌAl kˈAm fɹʌm ɐn ˌɛkspɹˈɛzədˌɛnt, nˌɑnstˈɑp, twˈɛnti fˈɔɹ ˈWəɹ sˈɜɹvəs.
+hard/hyphens	It was a half-hearted, free-for-all, face-to-face meeting.	ˌɪt wʌz ɐ hˌæfhˈɑɹTᵻd, fɹˈifəɹˌɔl, fˈAstəfˈAs mˈiTɪŋ.
+hard/hyphens	Self-aware, anti-war, pre-1900 and post-war writers.	sˌɛlfəwˈɛɹ, ˈæntˌIwˌɔɹ, pɹˈi nˌIntˈin hˈʌndɹəd ænd pˈOstwˌɔɹ ɹˈITəɹz.
+hard/hyphens	The Jean-Luc Picard of Aix-en-Provence ordered a three-course meal.	ðə ʤˈin❓ pɪkˈɑɹd ʌv ˌɛksɑnpɹOvˈɑns ˈɔɹdəɹd ɐ θɹˌikˈɔɹs mˈil.
+hard/hyphens	Two-thirds of the T-shirts were X-rated.	tˌuθˈɜɹdz ʌv ðə tˈiʃˌɜɹts wɜɹ ˈɛksɹˌATᵻd.
+hard/hyphens	A re-election and a reelection, co-operate and cooperate.	ɐ ɹˌiəlˈɛkʃən ænd ɐ ɹiᵻlˈɛkʃən, kˌOˈɑpəɹˌAt ænd kOˈɑpəɹˌAt.
+hard/mixed	Visit www.example.com or write to anna@example.org today.	vˈɪzət ❓ɪɡzˈæmpəlkˌɑm ɔɹ ɹˈIt tʊ ˈɑnə æt ɪɡzˈæmpəl ˈɔɹɡ tədˈA.
+hard/mixed	The iPhone 15 Pro costs $999 at Best Buy.	ði ˈIfˌOn fˌɪftˈin pɹˈO kˈɔsts nˈIn hˈʌndɹəd nˈIndi nˈIn dˈɑləɹz æt bˈɛst bˈI.
+hard/mixed	Mix 2 cups of flour & 1 tsp. of salt (approx. 5 g).	mˈɪks tˈu kˈʌps ʌv flˈWəɹ ænd wˈʌn ❓. ʌv sˈɔlt (❓. fˈIv ʤˈi).
+hard/mixed	He yelled "Stop!" — and then, silently, he left…	hˌi jˈɛld “stˈɑp!” — ænd ðˈɛn, sˈIləntli, hi lˈɛft…
+hard/mixed	It was 20°C, or 68°F, in São Paulo; naïve café owners agreed.	ˌɪt wʌz twˈɛnti❓ sˈi, ɔɹ sˈɪksti ˈAt❓ ˈɛf, ˈɪn ❓ ❓; ❓ ❓ ˈOnəɹz əɡɹˈid.
+hard/mixed	WHAT ARE YOU DOING? NO! I said STOP.	wˈʌt ˈɑɹ jˈu dˈuɪŋ? nˈO! ˌI sˈɛd stˈɑp.
+hard/mixed	Is it 5 o'clock yet? No, it's half past four.	ˌɪz ɪt fˈIv əklˈɑk jˈɛt? nˈO, ɪts hˈæf pˈæst fˈɔɹ.
+hard/mixed	Rock 'n' roll, R&D, Q&A, and AT&T.	ɹˈɑk ən ɹˈOl, ˈɑɹ ænd dˈi, kjˈu ænd ˈA, ænd ˈættˈi.
+hard/mixed	The word antidisestablishmentarianism is long; so is floccinaucinihilipilification.	ðə wˈɜɹd ˌæntidˌɪsəstˌæblɪʃməntˈɛɹiənˌɪzəm ɪz lˈɔŋ; sˌO ɪz flˌɑksinˌɑsinˌɪhəlipˌɪləfəkˈAʃən.
+hard/mixed	Pseudopseudohypoparathyroidism sounds invented, as does glorpnak.	❓ sˈWndz ɪnvˈɛntᵻd, æz dˈʌz ❓.
+prose/pride	“Good gracious!” cried Maria, after a few minutes’ silence, “it seems but a day or two since we first came! and yet how many things have happened!”	“ɡˈʊd ɡɹˈAʃəs!” kɹˈId mˈɑɹiə, ˈæftəɹ ɐ fjˈu mˈɪnəts” sˈIləns, “ɪt sˈimz bˌʌt ɐ dˈA ɔɹ tˈu sˈɪns wi fˈɜɹst kˈAm! ænd jˈɛt hˌW mˈɛni θˈɪŋz hæv hˈæpənd!”
+prose/pride	They were not the only objects of Mr. Collins’s admiration.	ðˌA wɜɹ nˌɑt ði ˈOnli ˈɑbʤəkts ʌv mˈɪstəɹ kˈɑlənzᵻz ˌædməɹˈAʃən.
+prose/pride	Had they no apprehension of anything before the elopement took place?	hˌæd ðA nˈO ˌæpɹəhˈɛnʃən ʌv ˈɛniθˌɪŋ bəfˈɔɹ ði əlˈOpmᵊnt tˈʊk plˈAs?
+prose/pride	Who could have imagined that we should receive an invitation to dine there (an invitation, moreover, including the whole party) so immediately after your arrival?”	hˌu kʊd hæv ɪmˈæʤᵊnd ðæt wi ʃˌʊd ɹəsˈiv ɐn ˌɪnvətˈAʃən tə dˈIn ðɛɹ (ɐn ˌɪnvətˈAʃən, mɔɹˈOvəɹ, ɪnklˈudɪŋ ðə hˈOl pˈɑɹTi) sˌO ɪmˈidiətli ˈæftəɹ jʊɹ əɹˈIvəl?”
+prose/pride	“But perhaps you would like to read it”	“bˌʌt pəɹhˈæps ju wʊd lˈIk tə ɹˈid ɪt”
+prose/pride	Their mutual affection will steady them; and I flatter myself they will settle so quietly, and live in so rational a manner, as may in time make their past imprudence forgotten.”	ðˌɛɹ mjˈuʧəwəl əfˈɛkʃən wɪl stˈɛdi ðˌɛm; ænd ˌI flˈæTəɹ mIsˈɛlf ðA wɪl sˈɛTᵊl sˌO kwˈIətli, ænd lˈɪv ɪn sˌO ɹˈæʃᵊnəl ɐ mˈænəɹ, æz mˈA ɪn tˈIm mˌAk ðɛɹ pˈæst ɪmpɹˈudᵊns fəɹɡˈɑtn.”
+prose/pride	“He made a little mistake, to be sure; but it is to the credit of his modesty.”	“hˌi mˌAd ɐ lˈɪTᵊl məstˈAk, tə bi ʃˈʊɹ; bˌʌt ɪt ɪz tə ðə kɹˈɛdət ʌv hɪz mˈɑdəsti.”
+prose/pride	You have done all this! and yet you can treat the mention of his misfortunes with contempt and ridicule.”	jˌu hæv dˈʌn ˈɔl ðˈɪs! ænd jˈɛt ju kæn tɹˈit ðə mˈɛnʧᵊn ʌv hɪz mˌɪsfˈɔɹʧᵊnz wɪð kəntˈɛmpt ænd ɹˈɪdəkjˌul.”
+prose/pride	Other schemes, too, came into her head.	ˈʌðəɹ skˈimz, tˈu, kˈAm ˈɪntu hɜɹ hˈɛd.
+prose/pride	“But how did he account for it?”	“bˌʌt hˌW dˈɪd hi əkˈWnt fɔɹ ɪt?”
+prose/pride	Mr. Wickham did not play at whist, and with ready delight was he received at the other table between Elizabeth and Lydia.	mˈɪstəɹ ❓ dˈɪd nˌɑt plˈA æt wˈɪst, ænd wɪð ɹˈɛdi dəlˈIt wʌz hi ɹəsˈivd æt ði ˈʌðəɹ tˈAbᵊl bətwˈin əlˈɪzəbəθ ænd lˈɪdiə.
+prose/pride	On the following Monday, Mrs. Bennet had the pleasure of receiving her brother and his wife, who came, as usual, to spend the Christmas at Longbourn.	ˌɔn ðə fˈɑlOɪŋ mˈʌndˌA, mˈɪsɪz ❓ hæd ðə plˈɛʒəɹ ʌv ɹᵻsˈivɪŋ hɜɹ bɹˈʌðəɹ ænd hɪz wˈIf, hˌu kˈAm, æz jˈuʒəwəl, tə spˈɛnd ðə kɹˈɪsməs æt ❓.
+prose/pride	“Ay, that is because you have the right disposition.	“❓, ðˈæt ɪz bəkˈʌz ju hæv ðə ɹˈIt dˌɪspəzˈɪʃən.
+prose/pride	But Mrs. Bennet was not so well pleased with it.	bˌʌt mˈɪsɪz ❓ wʌz nˌɑt sˌO wˈɛl plˈizd wɪð ɪt.
+prose/pride	Elizabeth smiled at the recollection of all that she had heard of its inhabitants.	əlˈɪzəbəθ smˈIld æt ðə ɹˌɛkəlˈɛkʃən ʌv ˈɔl ðæt ʃi hæd hˈɜɹd ʌv ɪts ɪnhˈæbəTənts.
+prose/pride	The picturesque would be spoilt by admitting a fourth.	ðə pˌɪkʧəɹˈɛsk wʊd bi spˈYlt bI ədmˈɪTɪŋ ɐ fˈɔɹθ.
+prose/pride	This son was to join in cutting off the entail, as soon as he should be of age, and the widow and younger children would by that means be provided for.	ðˌɪs sˈʌn wʌz tə ʤˈYn ˈɪn kˈʌTɪŋ ˈɔf ði ˈɛntˌAl, æz sˈun æz hi ʃˌʊd bi ʌv ˈAʤ, ænd ðə wˈɪdO ænd jˈʌŋɡəɹ ʧˈɪldɹᵊn wʊd bI ðˈæt mˈinz bi pɹəvˈIdᵻd fɔɹ.
+prose/pride	Lady Catherine was generally speaking--stating the mistakes of the three others, or relating some anecdote of herself.	lˈAdi ❓ wʌz ʤˈɛnəɹəli spˈikɪŋstˈATɪŋ ðə məstˈAks ʌv ðə θɹˈi ˈʌðəɹz, ɔɹ ɹᵻlˈATɪŋ sˌʌm ˈænəkdˌOt ʌv həɹsˈɛlf.
+prose/pride	I thought Miss Elizabeth Bennet looked remarkably well when she came into the room this morning.	ˌI θˈɔt mˈɪs əlˈɪzəbəθ ❓ lˈʊkt ɹəmˈɑɹkəbli wˈɛl wˌɛn ʃi kˈAm ˈɪntu ðə ɹˈum ðɪs mˈɔɹnɪŋ.
+prose/pride	It convinced her that accident only could discover to Mr. Bingley her sister’s being in town.	ˌɪt kənvˈɪnst hɜɹ ðˈæt ˈæksədᵊnt ˈOnli kʊd dəskˈʌvəɹ tə mˈɪstəɹ ❓ hɜɹ sˈɪstəɹz bˈiɪŋ ɪn tˈWn.
+prose/pride	He bore it, however, with admirable calmness.	hˌi bˈɔɹ ɪt, hWˈɛvəɹ, wɪð ˈædməɹəbᵊl kˈɑmnəs.
+prose/pride	His countenance rather gained in austerity; and he scarcely opened his lips.	hˌɪz kˈWntᵊnəns ɹˈæðəɹ ɡˈAnd ɪn ɔstˈɛɹəTi; ænd hi skˈɛɹsli ˈOpᵊnd hɪz lˈɪps.
+prose/pride	They found Mary, as usual, deep in the study of thorough bass and human nature; and had some new extracts to admire and some new observations of threadbare morality to listen to.	ðˌA fˈWnd mˈɛɹi, æz jˈuʒəwəl, dˈip ɪn ðə stˈʌdi ʌv θˈɜɹO bˈæs ænd hjˈumən nˈAʧəɹ; ænd hæd sˌʌm nˈu ˈɛkstɹˌækts tʊ ədmˈIəɹ ænd sˌʌm nˈu ˌɑbzəɹvˈAʃənz ʌv θɹˈɛdbˌɛɹ məɹˈæləTi tə lˈɪsᵊn tu.
+prose/pride	Their fortune on both sides is splendid.	ðˌɛɹ fˈɔɹʧən ˌɔn bˈOθ sˈIdz ɪz splˈɛndəd.
+prose/pride	I knew how it would be--I knew he would manage everything.	ˌI nˈu hˌW ɪt wʊd biˌI nˈu hi wʊd mˈænɪʤ ˈɛvəɹiθˌɪŋ.
+prose/pride	If that had been nearer, she would not have gone so soon.”	ˌɪf ðˈæt hæd bɪn nˈɪɹəɹ, ʃi wʊd nˌɑt hæv ɡɔn sˌO sˈun.”
+prose/pride	Her aunt now called her to look at a picture.	hˌɜɹ ˈænt nˈW kˈɔld hɜɹ tə lˈʊk æt ɐ pˈɪkʧəɹ.
+prose/pride	She is upstairs, and will have great satisfaction in seeing you all.	ʃˌi ɪz ˌʌpstˈɛɹz, ænd wɪl hæv ɡɹˈAt sˌæTəsfˈækʃən ɪn sˈiɪŋ ju ˈɔl.
+prose/pride	It was exactly a scene, and exactly among people, where he had apparently least to do, and least temptation to go.	ˌɪt wʌz ɪɡzˈæktli ɐ sˈin, ænd ɪɡzˈæktli əmˈʌŋ pˈipᵊl, wˌɛɹ hi hæd əpˈɛɹəntli lˈist tə dˈu, ænd lˈist tɛmptˈAʃən tə ɡˌO.
+prose/pride	It is, in short, impossible for us to conjecture the causes or circumstances which may have alienated them, without actual blame on either side.”	ˌɪt ɪz, ɪn ʃˈɔɹt, ɪmpˈɑsəbᵊl fɔɹ ˌʌs tə kənʤˈɛkʧəɹ ðə kˈɔzᵻz ɔɹ sˈɜɹkəmstˌænsᵻz wˌɪʧ mˈA hæv ˈAliənˌATᵻd ðˌɛm, wɪðˈWt ˈækʧəwəl blˈAm ˌɔn ˈiðəɹ sˈId.”
+prose/pride	Elizabeth soon saw that she was herself closely watched by Miss Bingley, and that she could not speak a word, especially to Miss Darcy, without calling her attention.	əlˈɪzəbəθ sˈun sˈɔ ðæt ʃi wʌz həɹsˈɛlf klˈOsli wˈɑʧt bI mˈɪs ❓, ænd ðæt ʃi kʊd nˌɑt spˈik ɐ wˈɜɹd, əspˈɛʃəli tə mˈɪs ❓, wɪðˈWt kˈɔlɪŋ hɜɹ ətˈɛnʧən.
+prose/pride	You have withheld the advantages which you must know to have been designed for him.	jˌu hæv ❓ ði ədvˈæntɪʤᵻz wˌɪʧ ju mˈʌst nˈO tə hæv bɪn dəzˈInd fɔɹ hˌɪm.
+prose/pride	The party then gathered round the fire to hear Lady Catherine determine what weather they were to have on the morrow.	ðə pˈɑɹTi ðˈɛn ɡˈæðəɹd ɹˈWnd ðə fˈIəɹ tə hˈɪɹ lˈAdi ❓ dətˈɜɹmən wˌʌt wˈɛðəɹ ðA wɜɹ tə hæv ˌɔn ðə mˈɔɹO.
+prose/pride	“Lizzy,” cried her mother, “remember where you are, and do not run on in the wild manner that you are suffered to do at home.”	“❓,” kɹˈId hɜɹ mˈʌðəɹ, “ɹəmˈɛmbəɹ wˌɛɹ ju ɑɹ, ænd dˈu nˌɑt ɹˈʌn ˌɔn ɪn ðə wˈIld mˈænəɹ ðæt ju ɑɹ sˈʌfəɹd tə dˈu æt hˈOm.”
+prose/pride	Elizabeth took the letter from his writing-table, and they went upstairs together.	əlˈɪzəbəθ tˈʊk ðə lˈɛTəɹ fɹʌm hɪz ɹˌITɪŋtˈAbᵊl, ænd ðA wˈɛnt ˌʌpstˈɛɹz təɡˈɛðəɹ.
+prose/pride	Bingley met them with hopes that Mrs. Bennet had not found Miss Bennet worse than she expected.	❓ mˈɛt ðˌɛm wɪð hˈOps ðæt mˈɪsɪz ❓ hæd nˌɑt fˈWnd mˈɪs ❓ wˈɜɹs ðən ʃi ɪkspˈɛktᵻd.
+prose/pride	How earnestly did she then wish that her former opinions had been more reasonable, her expressions more moderate!	hˌW ˈɜɹnəstli dˈɪd ʃi ðˈɛn wˈɪʃ ðæt hɜɹ fˈɔɹməɹ əpˈɪnjᵊnz hæd bɪn mˈɔɹ ɹˈizənəbᵊl, hɜɹ ɪkspɹˈɛʃənz mˈɔɹ mˈɑdəɹət!
+prose/pride	“It must be something particular to take him there at this time of year.”	“ˌɪt mˈʌst bi sˈʌmθˌɪŋ pəɹtˈɪkjələɹ tə tˈAk hˌɪm ðɛɹ æt ðɪs tˈIm ʌv jˈɪɹ.”
+prose/pride	Elizabeth could not but smile at such a conclusion of such a beginning; but Mrs. Bennet, who had persuaded herself that her husband regarded the affair as she wished, was excessively disappointed.	əlˈɪzəbəθ kʊd nˌɑt bˌʌt smˈIl æt sˈʌʧ ɐ kənklˈuʒən ʌv sˈʌʧ ɐ bəɡˈɪnɪŋ; bˌʌt mˈɪsɪz ❓, hˌu hæd pəɹswˈAdᵻd həɹsˈɛlf ðæt hɜɹ hˈʌzbᵊnd ɹəɡˈɑɹdᵻd ði əfˈɛɹ æz ʃi wˈɪʃt, wʌz ɪksˈɛsəvli dˌɪsəpˈYntᵻd.
+prose/pride	I know no harm of her.”	ˌI nˈO nˈO hˈɑɹm ʌv hˌɜɹ.”
+prose/pride	Was it merely to ride to Longbourn and be embarrassed? or had you intended any more serious consequences?”	wˌʌz ɪt mˈɪɹli tə ɹˈId tʊ ❓ ænd bi əmbˈɛɹəst? ɔɹ hæd ju ɪntˈɛndᵻd ˈɛni mˈɔɹ sˈɪɹiəs kˈɑnsəkwənsᵻz?”
+prose/pride	I have not the smallest hope.	ˌI hæv nˌɑt ðə smˈɔlᵻst hˈOp.
+prose/pride	Let us hope, therefore, that her being there may teach her her own insignificance.	lˈɛt ˌʌs hˈOp, ðˈɛɹfˌɔɹ, ðæt hɜɹ bˈiɪŋ ðɛɹ mˈA tˈiʧ hɜɹ hɜɹ ˈOn ˌɪnsəɡnˈɪfəkᵊns.
+prose/pride	“And your assurance of it, I suppose, carried immediate conviction to him.”	“ˌænd jʊɹ əʃˈʊɹəns ʌv ɪt, ˌI səpˈOz, kˈɛɹid ɪmˈidiət kənvˈɪkʃən tə hˌɪm.”
+prose/pride	The whist party soon afterwards breaking up, the players gathered round the other table, and Mr. Collins took his station between his cousin Elizabeth and Mrs. Philips.	ðə wˈɪst pˈɑɹTi sˈun ˈæftəɹwəɹdz bɹˈAkɪŋ ˌʌp, ðə plˈAəɹz ɡˈæðəɹd ɹˈWnd ði ˈʌðəɹ tˈAbᵊl, ænd mˈɪstəɹ kˈɑlənz tˈʊk hɪz stˈAʃən bətwˈin hɪz kˈʌzᵊn əlˈɪzəbəθ ænd mˈɪsɪz fˈɪləps.
+prose/pride	“Did you go by the village of Kympton?”	“dˈɪd ju ɡˌO bI ðə vˈɪlɪʤ ʌv ❓?”
+prose/pride	Nothing occurred between them that could justify the hopes of his sister.	nˈʌθɪŋ əkˈɜɹd bətwˈin ðˌɛm ðæt kʊd ʤˈʌstəfˌI ðə hˈOps ʌv hɪz sˈɪstəɹ.
+prose/pride	I never saw such a long chin in my life.	ˌI nˈɛvəɹ sˈɔ sˈʌʧ ɐ lˈɔŋ ʧˈɪn ɪn mI lˈIf.
+prose/pride	“No, no; stay where you are”	“nˈO, nˈO; stˈA wˌɛɹ ju ɑɹ”
+prose/pride	To my fancy, it is only because he does not rattle away like other young men.”	tə mI fˈænsi, ɪt ɪz ˈOnli bəkˈʌz hi dˈʌz nˌɑt ɹˈæTᵊl əwˈA lˈIk ˈʌðəɹ jˈʌŋ mˈɛn.”
+prose/pride	I only hope they may have half my good luck.	ˌI ˈOnli hˈOp ðA mˈA hæv hˈæf mI ɡˈʊd lˈʌk.
+prose/pride	When alone with Elizabeth afterwards, she spoke more on the subject.	wˌɛn əlˈOn wɪð əlˈɪzəbəθ ˈæftəɹwəɹdz, ʃi spˈOk mˈɔɹ ˌɔn ðə sˈʌbʤɛkt.
+prose/pride	When first Mr. Bennet had married, economy was held to be perfectly useless; for, of course, they were to have a son.	wˌɛn fˈɜɹst mˈɪstəɹ ❓ hæd mˈɛɹid, ikˈɑnəmi wʌz hˈɛld tə bi pˈɜɹfəktli jˈusləs; fɔɹ, ʌv kˈɔɹs, ðA wɜɹ tə hæv ɐ sˈʌn.
+prose/pride	“And men take care that they should.”	“ˌænd mˈɛn tˈAk kˈɛɹ ðæt ðA ʃˌʊd.”
+prose/pride	Elizabeth now expected that she would produce a letter for her from Charlotte, as it seemed the only probable motive for her calling.	əlˈɪzəbəθ nˈW ɪkspˈɛktᵻd ðæt ʃi wʊd pɹədˈus ɐ lˈɛTəɹ fɔɹ hɜɹ fɹʌm ʃˈɑɹlət, æz ɪt sˈimd ði ˈOnli pɹˈɑbəbᵊl mˈOTɪv fɔɹ hɜɹ kˈɔlɪŋ.
+prose/pride	Every time they met, it was more decided and remarkable.	ˈɛvəɹi tˈIm ðA mˈɛt, ɪt wʌz mˈɔɹ dəsˈIdᵻd ænd ɹəmˈɑɹkəbᵊl.
+prose/pride	“Lizzy is only headstrong in such matters as these.	“❓ ɪz ˈOnli hˈɛdstɹˌɔŋ ɪn sˈʌʧ mˈæTəɹz æz ðˈiz.
+prose/pride	“These are home questions--and perhaps I cannot say that I have experienced many hardships of that nature.	“ðˌiz ɑɹ hˈOm kwˈɛsʧᵊnzænd pəɹhˈæps ˌI kənˈɑt sˈA ðæt ˌI hæv ɪkspˈɪɹiənst mˈɛni hˈɑɹdʃˌɪps ʌv ðˈæt nˈAʧəɹ.
+prose/pride	“My style of writing is very different from yours.”	“mˌI stˈIl ʌv ɹˈITɪŋ ɪz vˈɛɹi dˈɪfəɹənt fɹʌm jˈɔɹz.”
+prose/pride	They now walked on in silence; each of them deep in thought.	ðˌA nˈW wˈɔkt ˌɔn ɪn sˈIləns; ˈiʧ ʌv ðˌɛm dˈip ɪn θˈɔt.
+prose/pride	But to be guarded at such a time is very difficult.	bˌʌt tə bi ɡˈɑɹdᵻd æt sˈʌʧ ɐ tˈIm ɪz vˈɛɹi dˈɪfəkəlt.
+prose/pride	“No, that I am sure I shall not: and I think it was very impertinent of him to write to you at all, and very hypocritical.	“nˈO, ðæt ˌI ɐm ʃˈʊɹ ˌI ʃˌæl nˌɑt: ænd ˌI θˈɪŋk ɪt wʌz vˈɛɹi ɪmpˈɜɹtᵊnənt ʌv hˌɪm tə ɹˈIt tə ju æt ˈɔl, ænd vˈɛɹi hˌɪpəkɹˈɪTəkᵊl.
+prose/pride	But do not deceive yourself into a belief that I will ever recede.	bˌʌt dˈu nˌɑt dəsˈiv jəɹsˈɛlf ˈɪntu ɐ bəlˈif ðæt ˌI wɪl ˈɛvəɹ ɹəsˈid.
+prose/pride	“But you--how are you?” cried Elizabeth.	“bˌʌt juhˌW ɑɹ ju?” kɹˈId əlˈɪzəbəθ.
+prose/pride	In anticipating the happiness of Bingley, which of course was to be inferior only to his own, he continued the conversation till they reached the house.	ɪn æntˈɪsᵻpˌATɪŋ ðə hˈæpinəs ʌv ❓, wˌɪʧ ʌv kˈɔɹs wʌz tə bi ɪnfˈɪɹiəɹ ˈOnli tə hɪz ˈOn, hi kəntˈɪnjud ðə kˌɑnvəɹsˈAʃən tˈɪl ðA ɹˈiʧt ðə hˈWs.
+prose/pride	Elizabeth took up some needlework, and was sufficiently amused in attending to what passed between Darcy and his companion.	əlˈɪzəbəθ tˈʊk ˌʌp sˌʌm nˈidᵊlwˌɜɹk, ænd wʌz səfˈɪʃəntli əmjˈuzd ɪn ətˈɛndɪŋ tə wˌʌt pˈæst bətwˈin ❓ ænd hɪz kəmpˈænjən.
+prose/pride	Mrs. Bennet chose to consider it as given in compliment to her eldest daughter, and was particularly flattered by receiving the invitation from Mr. Bingley himself, instead of a ceremonious card.	mˈɪsɪz ❓ ʧˈOz tə kənsˈɪdəɹ ɪt æz ɡˈɪvən ɪn kˈɑmpləmənt tə hɜɹ ˈɛldᵻst dˈɔTəɹ, ænd wʌz pəɹtˈɪkjələɹli flˈæTəɹd bI ɹᵻsˈivɪŋ ði ˌɪnvətˈAʃən fɹʌm mˈɪstəɹ ❓ hɪmsˈɛlf, ɪnstˈɛd ʌv ɐ sˌɛɹəmˈOniəs kˈɑɹd.
+prose/pride	“I cannot be so easily reconciled to myself.	“ˌI kənˈɑt bi sˌO ˈizᵊli ɹˈɛkənsˌIld tə mIsˈɛlf.
+prose/pride	If you mention my name at the Bell, you will be attended to.”	ˌɪf ju mˈɛnʧᵊn mI nˈAm æt ðə bˈɛl, ju wɪl bi ətˈɛndᵻd tu.”
+prose/pride	Lady Catherine was a tall, large woman, with strongly-marked features, which might once have been handsome.	lˈAdi ❓ wʌz ɐ tˈɔl, lˈɑɹʤ wˈʊmən, wɪð stɹˈɔŋlimˌɑɹkt fˈiʧəɹz, wˌɪʧ mˌIt wˈʌns hæv bɪn hˈænsəm.
+prose/alice	“Oh, do let me help to undo it!”	“ˈO, dˈu lˈɛt mˌi hˈɛlp tʊ ˌʌndˈu ɪt!”
+prose/alice	“I think you might do something better with the time,” she said, “than waste it in asking riddles that have no answers.”	“ˌI θˈɪŋk ju mˌIt dˈu sˈʌmθˌɪŋ bˈɛTəɹ wɪð ðə tˈIm,” ʃi sˈɛd, “ðən wˈAst ɪt ɪn ˈæskɪŋ ɹˈɪdᵊlz ðæt hæv nˈO ˈænsəɹz.”
+prose/alice	But I’ve got to see that the mouse doesn’t get out.’ Only I don’t think,”	bˌʌt ˌIv ɡɑt tə sˈi ðæt ðə mˈWs dˈʌzᵊnt ɡɛt ˈWt.” ˈOnli ˌI dˈOnt θˈɪŋk,”
+prose/alice	“Come, let’s try the first figure!” said the Mock Turtle to the Gryphon.	“kˈʌm, lˈɛts tɹˈI ðə fˈɜɹst fˈɪɡjəɹ!” sˈɛd ðə mˈɑk tˈɜɹTᵊl tə ðə ɡɹˈɪfən.
+prose/alice	Alice did not quite know what to say to this: so she helped herself to some tea and bread-and-butter, and then turned to the Dormouse, and repeated her question.	ˈælɪs dˈɪd nˌɑt kwˈIt nˈO wˌʌt tə sˈA tə ðˈɪs: sˌO ʃi hˈɛlpt həɹsˈɛlf tə sˌʌm tˈi ænd bɹˈɛdændbˈʌTəɹ, ænd ðˈɛn tˈɜɹnd tə ðə dˈɔɹmˌWs, ænd ɹəpˈiTᵻd hɜɹ kwˈɛsʧᵊn.
+prose/alice	“I never went to him,” the Mock Turtle said with a sigh: “he taught Laughing and Grief, they used to say.”	“ˌI nˈɛvəɹ wˈɛnt tə hˌɪm,” ðə mˈɑk tˈɜɹTᵊl sˈɛd wɪð ɐ sˈI: “hi tˈɔt lˈæfɪŋ ænd ɡɹˈif, ðA jˈust tə sˈA.”
+prose/alice	“I beg your pardon!” said the Mouse, frowning, but very politely: “Did you speak?”	“ˌI bˈɛɡ jʊɹ pˈɑɹdᵊn!” sˈɛd ðə mˈWs, fɹˈWnɪŋ, bˌʌt vˈɛɹi pəlˈItli: “dˈɪd ju spˈik?”
+prose/alice	“I make you a present of everything I’ve said as yet.”	“ˌI mˌAk ju ɐ pɹˈɛzᵊnt ʌv ˈɛvəɹiθˌɪŋ ˌIv sˈɛd æz jˈɛt.”
+prose/alice	“What size do you want to be?” it asked.	“wˌʌt sˈIz dˈu ju wˈɑnt tə bˈi?” ɪt ˈæskt.
+prose/alice	“I shall do nothing of the sort,” said the Mouse, getting up and walking away.	“ˌI ʃˌæl dˈu nˈʌθɪŋ ʌv ðə sˈɔɹt,” sˈɛd ðə mˈWs, ɡˈɛTɪŋ ˌʌp ænd wˈɔkɪŋ əwˈA.
+prose/alice	Alice said very politely, “if I had it written down: but I can’t quite follow it as you say it.”	ˈælɪs sˈɛd vˈɛɹi pəlˈItli, “ɪf ˌI hæd ɪt ɹˈɪtn dˌWn: bˌʌt ˌI kˈænt kwˈIt fˈɑlO ɪt æz ju sˈA ɪt.”
+prose/alice	“Come, that finished the guinea-pigs!” thought Alice.	“kˈʌm, ðæt fˈɪnəʃt ðə ɡˌɪnipˈɪɡz!” θˈɔt ˈælɪs.
+prose/alice	Alice looked down at them, and considered a little before she gave her answer.	ˈælɪs lˈʊkt dˌWn æt ðˌɛm, ænd kənsˈɪdəɹd ɐ lˈɪTᵊl bəfˈɔɹ ʃi ɡˈAv hɜɹ ˈænsəɹ.
+prose/alice	“I couldn’t help it,” said Five, in a sulky tone; “Seven jogged my elbow.”	“ˌI kˌʊdᵊnt hˈɛlp ɪt,” sˈɛd fˈIv, ɪn ɐ sˈʌlki tˈOn; “sˈɛvən ʤˈɑɡd mI ˈɛlbˌO.”
+prose/alice	“Is that the reason so many tea-things are put out here?” she asked.	“ˌɪz ðˈæt ðə ɹˈizᵊn sˌO mˈɛni tˌiθˈɪŋz ɑɹ pˌʊt ˈWt hˈɪɹ?” ʃi ˈæskt.
+prose/alice	“There’s certainly too much pepper in that soup!”	“ðˌɛɹz sˈɜɹtnli tˈu mˈʌʧ pˈɛpəɹ ɪn ðˈæt sˈup!”
+prose/alice	The master was an old Turtle—we used to call him Tortoise—”	ðə mˈæstəɹ wʌz ɐn ˈOld tˈɜɹTᵊl—wi jˈust tə kˈɔl hˌɪm tˈɔɹTəs—”
+prose/alice	“Suppose we change the subject,” the March Hare interrupted, yawning.	“səpˈOz wi ʧˈAnʤ ðə sˈʌbʤɛkt,” ðə mˈɑɹʧ hˈɛɹ ˌɪntəɹˈʌptᵻd, jˈɔnɪŋ.
+prose/alice	You see, she came rather late, and the Queen said—”	jˌu sˈi, ʃi kˈAm ɹˈæðəɹ lˈAt, ænd ðə kwˈin sˈɛd—”
+prose/alice	“Then it doesn’t matter which way you go,” said the Cat.	“ðˈɛn ɪt dˈʌzᵊnt mˈæTəɹ wˌɪʧ wˈA ju ɡˌO,” sˈɛd ðə kˈæt.
+prose/alice	“I want a clean cup,” interrupted the Hatter: “let’s all move one place on.”	“ˌI wˈɑnt ɐ klˈin kˈʌp,” ˌɪntəɹˈʌptᵻd ðə hˈæTəɹ: “lˈɛts ˈɔl mˈuv wˈʌn plˈAs ˌɔn.”
+prose/alice	And then a voice she had never heard before, “Sure then I’m here!	ˌænd ðˈɛn ɐ vˈYs ʃi hæd nˈɛvəɹ hˈɜɹd bəfˈɔɹ, “ʃˈʊɹ ðˈɛn ˌIm hˈɪɹ!
+prose/alice	“There’s more evidence to come yet, please your Majesty,” said the White Rabbit, jumping up in a great hurry; “this paper has just been picked up.”	“ðˌɛɹz mˈɔɹ ˈɛvədᵊns tə kˈʌm jˈɛt, plˈiz jʊɹ mˈæʤəsti,” sˈɛd ðə wˈIt ɹˈæbət, ʤˈʌmpɪŋ ˌʌp ɪn ɐ ɡɹˈAt hˈɜɹi; “ðɪs pˈApəɹ hæz ʤˈʌst bɪn pˈɪkt ˌʌp.”
+prose/alice	The Gryphon lifted up both its paws in surprise.	ðə ɡɹˈɪfən lˈɪftᵻd ˌʌp bˈOθ ɪts pˈɔz ɪn səɹpɹˈIz.
+prose/alice	“In that case,” said the Dodo solemnly, rising to its feet, “I move that the meeting adjourn, for the immediate adoption of more energetic remedies—”	“ɪn ðˈæt kˈAs,” sˈɛd ðə dˈOdˌO sˈɑləmli, ɹˈIzɪŋ tʊ ɪts fˈit, “ˌI mˈuv ðæt ðə mˈiTɪŋ əʤˈɜɹn, fɔɹ ði ɪmˈidiət ədˈɑpʃən ʌv mˈɔɹ ˌɛnəɹʤˈɛTɪk ɹˈɛmədiz—”
+prose/alice	“That’s the most important piece of evidence we’ve heard yet,” said the King, rubbing his hands; “so now let the jury—”	“ðˈæts ðə mˈOst ɪmpˈɔɹtᵊnt pˈis ʌv ˈɛvədᵊns wiv hˈɜɹd jˈɛt,” sˈɛd ðə kˈɪŋ, ɹˈʌbɪŋ hɪz hˈændz; “sˌO nˈW lˈɛt ðə ʤˈʊɹi—”
+prose/alice	“I wasn’t asleep,” he said in a hoarse, feeble voice: “I heard every word you fellows were saying.”	“ˌI wˈʌzᵊnt əslˈip,” hi sˈɛd ɪn ɐ hˈɔɹs, fˈibᵊl vˈYs: “ˌI hˈɜɹd ˈɛvəɹi wˈɜɹd ju fˈɛlOz wɜɹ sˈAɪŋ.”
+prose/alice	“You’ll get used to it in time,” said the Caterpillar; and it put the hookah into its mouth and began smoking again.	“jˌul ɡɛt jˈuzd tʊ ɪt ɪn tˈIm,” sˈɛd ðə kˈæTəɹpˌɪləɹ; ænd ɪt pˌʊt ðə hˈʊkə ˈɪntu ɪts mˈWθ ænd bəɡˈæn smˈOkɪŋ əɡˈɛn.
+prose/alice	“And what are they made of?”	“ˌænd wˌʌt ɑɹ ðA mˌAd ʌv?”
+prose/alice	“I never said I didn’t!” interrupted Alice.	“ˌI nˈɛvəɹ sˈɛd ˌI dˈɪdᵊnt!” ˌɪntəɹˈʌptᵻd ˈælɪs.
+prose/alice	“What is his sorrow?” she asked the Gryphon, and the Gryphon answered, very nearly in the same words as before, “It’s all his fancy, that: he hasn’t got no sorrow, you know.	“wˌʌt ɪz hɪz sˈɔɹO?” ʃi ˈæskt ðə ɡɹˈɪfən, ænd ðə ɡɹˈɪfən ˈænsəɹd, vˈɛɹi nˈɪɹli ɪn ðə sˈAm wˈɜɹdz æz bəfˈɔɹ, “ˌɪts ˈɔl hɪz fˈænsi, ðˈæt: hi hˈæzᵊnt ɡɑt nˈO sˈɔɹO, ju nˈO.
+prose/alice	“It’s no use speaking to it,” she thought, “till its ears have come, or at least one of them.”	“ˌɪts nˈO jˈus spˈikɪŋ tʊ ɪt,” ʃi θˈɔt, “tˈɪl ɪts ˈɪɹz hæv kˈʌm, ɔɹ æt lˈist wˈʌn ʌv ðˌɛm.”
+prose/alice	“I should like to hear her try and repeat something now.	“ˌI ʃˌʊd lˈIk tə hˈɪɹ hɜɹ tɹˈI ænd ɹəpˈit sˈʌmθˌɪŋ nˈW.
+prose/alice	The poor little Lizard, Bill, was in the middle, being held up by two guinea-pigs, who were giving it something out of a bottle.	ðə pˈʊɹ lˈɪTᵊl lˈɪzəɹd, bˈɪl, wʌz ɪn ðə mˈɪdᵊl, bˈiɪŋ hˈɛld ˌʌp bI tˈu ɡˌɪnipˈɪɡz, hˌu wɜɹ ɡˈɪvɪŋ ɪt sˈʌmθˌɪŋ ˈWt ʌv ɐ bˈɑTəl.
+prose/alice	Alice said to herself, as well as she could for sneezing.	ˈælɪs sˈɛd tə həɹsˈɛlf, æz wˈɛl æz ʃi kʊd fɔɹ snˈizɪŋ.
+prose/alice	Alice whispered, “that it’s done by everybody minding their own business!”	ˈælɪs wˈɪspəɹd, “ðæt ɪts dˈʌn bI ˈɛvɹibədi mˈIndɪŋ ðɛɹ ˈOn bˈɪznəs!”
+prose/alice	The Rabbit started violently, dropped the white kid gloves and the fan, and skurried away into the darkness as hard as he could go.	ðə ɹˈæbət stˈɑɹTᵻd vˈIᵊləntli, dɹˈɑpt ðə wˈIt kˈɪd ɡlˈʌvz ænd ðə fˈæn, ænd ❓ əwˈA ˈɪntu ðə dˈɑɹknəs æz hˈɑɹd æz hi kʊd ɡˌO.
+prose/alice	So they went up to the Mock Turtle, who looked at them with large eyes full of tears, but said nothing.	sˌO ðA wˈɛnt ˌʌp tə ðə mˈɑk tˈɜɹTᵊl, hˌu lˈʊkt æt ðˌɛm wɪð lˈɑɹʤ ˈIz fˈʊl ʌv tˈɪɹz, bˌʌt sˈɛd nˈʌθɪŋ.
+prose/alice	“But she must have a prize herself, you know,” said the Mouse.	“bˌʌt ʃi mˈʌst hæv ɐ pɹˈIz həɹsˈɛlf, ju nˈO,” sˈɛd ðə mˈWs.
+prose/alice	“Oh, you’re sure to do that,” said the Cat, “if you only walk long enough.”	“ˈO, jʊɹ ʃˈʊɹ tə dˈu ðˈæt,” sˈɛd ðə kˈæt, “ɪf ju ˈOnli wˈɔk lˈɔŋ ɪnˈʌf.”
+prose/alice	“Do you play croquet with the Queen to-day?”	“dˈu ju plˈA kɹOkˈA wɪð ðə kwˈin tədˈA?”
+prose/alice	“You might just as well say that ‘I see what I eat’ is the same thing as ‘I eat what I see’!”	“jˌu mˌIt ʤˈʌst æz wˈɛl sˈA ðæt “ˌI sˈi wˌʌt ˌI ˈit” ɪz ðə sˈAm θˈɪŋ æz “ˌI ˈit wˌʌt ˌI sˈi”!”
+prose/alice	“Of course it was,” said the Mock Turtle.	“ˌʌv kˈɔɹs ɪt wʌz,” sˈɛd ðə mˈɑk tˈɜɹTᵊl.
+prose/alice	“I beg pardon, your Majesty,” he began, “for bringing these in: but I hadn’t quite finished my tea when I was sent for.”	“ˌI bˈɛɡ pˈɑɹdᵊn, jʊɹ mˈæʤəsti,” hi bəɡˈæn, “fɔɹ bɹˈɪŋɪŋ ðiz ˈɪn: bˌʌt ˌI hˈædᵊnt kwˈIt fˈɪnəʃt mI tˈi wˌɛn ˌI wʌz sˈɛnt fɔɹ.”
+prose/alice	“I shall sit here,” the Footman remarked, “till tomorrow—”	“ˌI ʃˌæl sˈɪt hˈɪɹ,” ðə fˈʊtmən ɹəmˈɑɹkt, “tˈɪl təmˈɑɹO—”
+prose/alice	She had quite forgotten the Duchess by this time, and was a little startled when she heard her voice close to her ear.	ʃˌi hæd kwˈIt fəɹɡˈɑtn ðə dˈʌʧəs bI ðɪs tˈIm, ænd wʌz ɐ lˈɪTᵊl stˈɑɹTᵊld wˌɛn ʃi hˈɜɹd hɜɹ vˈYs klˈOs tə hɜɹ ˈɪɹ.
+prose/alice	The three soldiers wandered about for a minute or two, looking for them, and then quietly marched off after the others.	ðə θɹˈi sˈOlʤəɹz wˈɑndəɹd əbˈWt fɔɹ ɐ mˈɪnət ɔɹ tˈu, lˈʊkɪŋ fɔɹ ðˌɛm, ænd ðˈɛn kwˈIətli mˈɑɹʧt ˈɔf ˈæftəɹ ði ˈʌðəɹz.
+prose/alice	“So he did, so he did,” said the Gryphon, sighing in his turn; and both creatures hid their faces in their paws.	“sˌO hi dˈɪd, sˌO hi dˈɪd,” sˈɛd ðə ɡɹˈɪfən, sˈIɪŋ ɪn hɪz tˈɜɹn; ænd bˈOθ kɹˈiʧəɹz hˈɪd ðɛɹ fˈAsᵻz ɪn ðɛɹ pˈɔz.
+prose/alice	“So you did, old fellow!” said the others.	“sˌO ju dˈɪd, ˈOld fˈɛlO!” sˈɛd ði ˈʌðəɹz.
+prose/alice	I suppose Dinah’ll be sending me on messages next!”	ˌI səpˈOz ❓ˈɛl bi sˈɛndɪŋ mˌi ˌɔn mˈɛsɪʤᵻz nˈɛkst!”
+prose/alice	The King’s argument was, that anything that had a head could be beheaded, and that you weren’t to talk nonsense.	ðə kˈɪŋz ˈɑɹɡjəmənt wʌz, ðæt ˈɛniθˌɪŋ ðæt hæd ɐ hˈɛd kʊd bi bəhˈɛdᵻd, ænd ðæt ju wˌɜɹnt tə tˈɔk nˈɑnsˌɛns.
+prose/alice	Why, I haven’t had a wink of sleep these three weeks!”	wˌI, ˌI hˈævᵊnt hæd ɐ wˈɪŋk ʌv slˈip ðiz θɹˈi wˈiks!”
+prose/alice	The miserable Hatter dropped his teacup and bread-and-butter, and went down on one knee.	ðə mˈɪzəɹəbᵊl hˈæTəɹ dɹˈɑpt hɪz tˈikˌʌp ænd bɹˈɛdændbˈʌTəɹ, ænd wˈɛnt dˌWn ˌɔn wˈʌn nˈi.
+prose/alice	“Are their heads off?” shouted the Queen.	“ˌɑɹ ðɛɹ hˈɛdz ˈɔf?” ʃˈWTᵻd ðə kwˈin.
+prose/alice	For the Mouse was swimming away from her as hard as it could go, and making quite a commotion in the pool as it went.	fˌɔɹ ðə mˈWs wʌz swˈɪmɪŋ əwˈA fɹʌm hɜɹ æz hˈɑɹd æz ɪt kʊd ɡˌO, ænd mˈAkɪŋ kwˈIt ɐ kəmˈOʃən ɪn ðə pˈul æz ɪt wˈɛnt.
+prose/alice	“I told you butter wouldn’t suit the works!” he added looking angrily at the March Hare.	“ˌI tˈOld ju bˈʌTəɹ wˈʊdᵊnt sˈut ðə wˈɜɹks!” hi ˈædᵻd lˈʊkɪŋ ˈæŋɡɹəli æt ðə mˈɑɹʧ hˈɛɹ.
+prose/alice	“I don’t know what you mean,” said Alice.	“ˌI dˈOnt nˈO wˌʌt ju mˈin,” sˈɛd ˈælɪs.
+prose/alice	It was opened by another footman in livery, with a round face, and large eyes like a frog; and both footmen, Alice noticed, had powdered hair that curled all over their heads.	ˌɪt wʌz ˈOpᵊnd bI ənˈʌðəɹ fˈʊtmən ɪn lˈɪvəɹi, wɪð ɐ ɹˈWnd fˈAs, ænd lˈɑɹʤ ˈIz lˈIk ɐ fɹˈɔɡ; ænd bˈOθ fˈʊtmɛn, ˈælɪs nˈOTəst, hæd pˈWdəɹd hˈɛɹ ðæt kˈɜɹld ˈɔl ˈOvəɹ ðɛɹ hˈɛdz.
+prose/alice	“What do you know about this business?” the King said to Alice.	“wˌʌt dˈu ju nˈO əbˈWt ðɪs bˈɪznəs?” ðə kˈɪŋ sˈɛd tʊ ˈælɪs.
+prose/alice	“She’s in prison,” the Queen said to the executioner: “fetch her here.”	“ʃˌiz ɪn pɹˈɪzᵊn,” ðə kwˈin sˈɛd tə ði ˌɛksəkjˈuʃᵊnəɹ: “fˈɛʧ hɜɹ hˈɪɹ.”
+prose/alice	Soo—oop of the e—e—evening, Beautiful, beautiful Soup!	❓—❓ ʌv ði ˈi—ˈi—ˈivnɪŋ, bjˈuTəfəl, bjˈuTəfəl sˈup!
+prose/alice	“Just about as much right,” said the Duchess, “as pigs have to fly; and the m—”	“ʤˈʌst əbˈWt æz mˈʌʧ ɹˈIt,” sˈɛd ðə dˈʌʧəs, “æz pˈɪɡz hæv tə flˈI; ænd ði ˈɛm—”
+prose/alice	“Wake up, Alice dear!” said her sister; “Why, what a long sleep you’ve had!”	“wˈAk ˌʌp, ˈælɪs dˈɪɹ!” sˈɛd hɜɹ sˈɪstəɹ; “wˌI, wˌʌt ɐ lˈɔŋ slˈip juv hˌæd!”
+prose/alice	“Each with a lobster as a partner!” cried the Gryphon.	“ˈiʧ wɪð ɐ lˈɑbstəɹ æz ɐ pˈɑɹtnəɹ!” kɹˈId ðə ɡɹˈɪfən.
+prose/alice	The soldiers were silent, and looked at Alice, as the question was evidently meant for her.	ðə sˈOlʤəɹz wɜɹ sˈIlənt, ænd lˈʊkt æt ˈælɪs, æz ðə kwˈɛsʧᵊn wʌz ˈɛvədᵊntli mˈɛnt fɔɹ hˌɜɹ.
+prose/alice	“Cheshire Puss,” she began, rather timidly, as she did not at all know whether it would like the name: however, it only grinned a little wider.	“ʧˈɛʃəɹ pˈʊs,” ʃi bəɡˈæn, ɹˈæðəɹ tˈɪmədli, æz ʃi dˈɪd nˌɑt æt ˈɔl nˈO wˈɛðəɹ ɪt wʊd lˈIk ðə nˈAm: hWˈɛvəɹ, ɪt ˈOnli ɡɹˈɪnd ɐ lˈɪTᵊl wˈIdəɹ.
+prose/alice	“She boxed the Queen’s ears—” the Rabbit began.	“ʃˌi bˈɑkst ðə kwˈinz ˈɪɹz—” ðə ɹˈæbət bəɡˈæn.
+prose/alice	“You couldn’t have wanted it much,” said Alice; “living at the bottom of the sea.”	“jˌu kˌʊdᵊnt hæv wˈɑntᵻd ɪt mˈʌʧ,” sˈɛd ˈælɪs; “lˈɪvɪŋ æt ðə bˈɑTəm ʌv ðə sˈi.”
+prose/alice	Everything is so out-of-the-way down here, that I should think very likely it can talk: at any rate, there’s no harm in trying.”	ˈɛvəɹiθˌɪŋ ɪz sˌO ˈWtʌvðəwˈA dˌWn hˈɪɹ, ðæt ˌI ʃˌʊd θˈɪŋk vˈɛɹi lˈIkli ɪt kæn tˈɔk: æt ˈɛni ɹˈAt, ðɛɹz nˈO hˈɑɹm ɪn tɹˈIɪŋ.”
+prose/alice	And she began fancying the sort of thing that would happen: “‘Miss Alice!	ˌænd ʃi bəɡˈæn fˈænsiɪŋ ðə sˈɔɹt ʌv θˈɪŋ ðæt wʊd hˈæpən: ““mˈɪs ˈælɪs!
+prose/holmes	He shook hands with us and took his leave.	hˌi ʃˈʊk hˈændz wɪð ˌʌs ænd tˈʊk hɪz lˈiv.
+prose/holmes	Now her marriage would mean, of course, the loss of a hundred a year, so what does her stepfather do to prevent it?	nˈW hɜɹ mˈɛɹɪʤ wʊd mˈin, ʌv kˈɔɹs, ðə lˈɔs ʌv ɐ hˈʌndɹəd ɐ jˈɪɹ, sˌO wˌʌt dˈʌz hɜɹ stˈɛpfˌɑðəɹ dˈu tə pɹivˈɛnt ɪt?
+prose/holmes	My friend tore it open, and we all three read it together.	mˌI fɹˈɛnd tˈɔɹ ɪt ˈOpᵊn, ænd wi ˈɔl θɹˈi ɹˈɛd ɪt təɡˈɛðəɹ.
+prose/holmes	The will is very clear upon that point.	ðə wɪl ɪz vˈɛɹi klˈɪɹ əpˈɑn ðˈæt pˈYnt.
+prose/holmes	Ryder passed his tongue over his parched lips.	❓ pˈæst hɪz tˈʌŋ ˈOvəɹ hɪz pˈɑɹʧt lˈɪps.
+prose/holmes	“A day which has saved England from a great public scandal,” said the banker, rising.	“ɐ dˈA wˌɪʧ hæz sˈAvd ˈɪŋɡlənd fɹʌm ɐ ɡɹˈAt pˈʌblɪk skˈændᵊl,” sˈɛd ðə bˈæŋkəɹ, ɹˈIzɪŋ.
+prose/holmes	He was kind to her also in his bluff, boisterous fashion, and on the whole they seemed to be a happy couple.	hˌi wʌz kˈInd tə hɜɹ ˈɔlsO ɪn hɪz blˈʌf, bˈYstəɹəs fˈæʃən, ænd ˌɔn ðə hˈOl ðA sˈimd tə bi ɐ hˈæpi kˈʌpᵊl.
+prose/holmes	This business has had a very bad effect upon him.	ðˌɪs bˈɪznəs hæz hæd ɐ vˈɛɹi bˈæd əfˈɛkt əpˈɑn hˌɪm.
+prose/holmes	“I am surprised that Lord St. Simon has not already arrived.	“ˌI ɐm səɹpɹˈIzd ðæt lˈɔɹd ❓ ❓ hæz nˌɑt ˌɔlɹˈɛdi əɹˈIvd.
+prose/holmes	The landlady informed me that he had left the house shortly after eight o’clock in the morning.	ðə lˈændlˌAdi ɪnfˈɔɹmd mˌi ðæt hi hæd lˈɛft ðə hˈWs ʃˈɔɹtli ˈæftəɹ ˈAt əklˈɑk ɪn ðə mˈɔɹnɪŋ.
+prose/holmes	He took the more chivalrous view, however, and preserved her secret.”	hˌi tˈʊk ðə mˈɔɹ ʃˈɪvəlɹəs vjˈu, hWˈɛvəɹ, ænd pɹəzˈɜɹvd hɜɹ sˈikɹət.”
+prose/holmes	I could see at a glance that she was sick with fear, and the sight sent a chill to my own heart.	ˌI kʊd sˈi æt ɐ ɡlˈæns ðæt ʃi wʌz sˈɪk wɪð fˈɪɹ, ænd ðə sˈIt sˈɛnt ɐ ʧˈɪl tə mI ˈOn hˈɑɹt.
+prose/holmes	We can do nothing until seven o’clock.	wˌi kæn dˈu nˈʌθɪŋ ˌʌntˈɪl sˈɛvən əklˈɑk.
+prose/holmes	“And now it is time that we arranged our little plans.	“ˌænd nˈW ɪt ɪz tˈIm ðæt wi əɹˈAnʤd ˌWəɹ lˈɪTᵊl plˈænz.
+prose/holmes	“Now then, Mr. Cocksure,” said the salesman, “I thought that I was out of geese, but before I finish you’ll find that there is still one left in my shop.	“nˈW ðˈɛn, mˈɪstəɹ kˌɑkʃˈʊɹ,” sˈɛd ðə sˈAlzmən, “ˌI θˈɔt ðæt ˌI wʌz ˈWt ʌv ɡˈis, bˌʌt bəfˈɔɹ ˌI fˈɪnəʃ jul fˈInd ðæt ðɛɹ ɪz stˈɪl wˈʌn lˈɛft ɪn mI ʃˈɑp.
+prose/holmes	Gone was the coarse brown tint!	ɡˌɔn wʌz ðə kˈɔɹs bɹˈWn tˈɪnt!
+prose/holmes	I cried; “pull yourself together!” and I poured out some water from a caraffe.	ˌI kɹˈId; “pˈʊl jəɹsˈɛlf təɡˈɛðəɹ!” ænd ˌI pˈɔɹd ˈWt sˌʌm wˈɔTəɹ fɹʌm ɐ ❓.
+prose/holmes	The crudest of writers could invent nothing more crude.”	ðə kɹˈudɪst ʌv ɹˈITəɹz kʊd ɪnvˈɛnt nˈʌθɪŋ mˈɔɹ kɹˈud.”
+prose/holmes	There is a date, you see, but no superscription except Leadenhall Street, which is rather vague.	ðˌɛɹ ɪz ɐ dˈAt, ju sˈi, bˌʌt nˈO sˌupəɹskɹˈɪpʃən ɪksˈɛpt ❓ stɹˈit, wˌɪʧ ɪz ɹˈæðəɹ vˈAɡ.
+prose/holmes	“There is but one thing to do.	“ðˌɛɹ ɪz bˌʌt wˈʌn θˈɪŋ tə dˈu.
+prose/holmes	I have heard of you before.	ˌI hæv hˈɜɹd ʌv ju bəfˈɔɹ.
+prose/holmes	“Witness: It is really impossible for me to tell you.	“wˈɪtnəs: ˌɪt ɪz ɹˈiᵊli ɪmpˈɑsəbᵊl fɔɹ mˌi tə tˈɛl ju.
+prose/holmes	“What have you to say now?”	“wˌʌt hæv ju tə sˈA nˈW?”
+prose/holmes	“Really, Mr. Holmes,” said Mr. Merryweather as we followed them from the cellar, “I do not know how the bank can thank you or repay you.	“ɹˈiᵊli, mˈɪstəɹ hˈOmz,” sˈɛd mˈɪstəɹ ❓ æz wi fˈɑlOd ðˌɛm fɹʌm ðə sˈɛləɹ, “ˌI dˈu nˌɑt nˈO hˌW ðə bˈæŋk kæn θˈæŋk ju ɔɹ ɹipˈA ju.
+prose/holmes	I nodded to show that I had heard.	ˌI nˈɑdᵻd tə ʃˈO ðæt ˌI hæd hˈɜɹd.
+prose/holmes	“I am for west,” remarked the plain-clothes man.	“ˌI ɐm fɔɹ wˈɛst,” ɹəmˈɑɹkt ðə plˌAnklˈOðz mˈæn.
+prose/holmes	“She was as bright as possible—at least until after the ceremony.”	“ʃˌi wʌz æz bɹˈIt æz pˈɑsəbᵊl—æt lˈist ˌʌntˈɪl ˈæftəɹ ðə sˈɛɹəmˌOni.”
+prose/holmes	We used always to get what we wanted for ourselves.”	wˌi jˈuzd ˈɔlwˌAz tə ɡɛt wˌʌt wi wˈɑntᵻd fɔɹ Wɹsˈɛlvz.”
+prose/holmes	His whole face sharpened away into nose and chin, and the skin of his cheeks was drawn quite tense over his outstanding bones.	hˌɪz hˈOl fˈAs ʃˈɑɹpənd əwˈA ˈɪntu nˈOz ænd ʧˈɪn, ænd ðə skˈɪn ʌv hɪz ʧˈiks wʌz dɹˈɔn kwˈIt tˈɛns ˈOvəɹ hɪz ˌWtstˈændɪŋ bˈOnz.
+prose/holmes	“Have you dragged the basin of Trafalgar Square fountain?” he asked.	“hˌæv ju dɹˈæɡd ðə bˈAsᵊn ʌv ❓ skwˈɛɹ fˈWntᵊn?” hi ˈæskt.
+prose/holmes	When you drove home after the concert I called upon Scotland Yard and upon the chairman of the bank directors, with the result that you have seen.”	wˌɛn ju dɹˈOv hˈOm ˈæftəɹ ðə kˈɑnsəɹt ˌI kˈɔld əpˈɑn skˈɑtlənd jˈɑɹd ænd əpˈɑn ðə ʧˈɛɹmən ʌv ðə bˈæŋk dəɹˈɛktəɹz, wɪð ðə ɹəzˈʌlt ðæt ju hæv sˈin.”
+prose/holmes	Perhaps it was thoughtless of me to say so.	pəɹhˈæps ɪt wʌz θˈɔtləs ʌv mˌi tə sˈA sˌO.
+prose/holmes	One night—it was in June, ’89—there came a ring to my bell, about the hour when a man gives his first yawn and glances at the clock.	wˈʌn nˈIt—ɪt wʌz ɪn ʤˈun, ”ˈATi nˈIn—ðɛɹ kˈAm ɐ ɹˈɪŋ tə mI bˈɛl, əbˈWt ði ˈWəɹ wˌɛn ɐ mˈæn ɡˈɪvz hɪz fˈɜɹst jˈɔn ænd ɡlˈænsᵻz æt ðə klˈɑk.
+prose/holmes	And then, as a second thought, why should she come at all?	ˌænd ðˈɛn, æz ɐ sˈɛkənd θˈɔt, wˌI ʃˌʊd ʃi kˈʌm æt ˈɔl?
+prose/holmes	It’s not a very large affair, and of late years it has not done more than just give me a living.	ˌɪts nˌɑt ɐ vˈɛɹi lˈɑɹʤ əfˈɛɹ, ænd ʌv lˈAt jˈɪɹz ɪt hæz nˌɑt dˈʌn mˈɔɹ ðən ʤˈʌst ɡˈɪv mˌi ɐ lˈɪvɪŋ.
+prose/holmes	He had ceased to strike and was gazing up at the ventilator when suddenly there broke from the silence of the night the most horrible cry to which I have ever listened.	hˌi hæd sˈist tə stɹˈIk ænd wʌz ɡˈAzɪŋ ˌʌp æt ðə vˈɛntəlˌATəɹ wˌɛn sˈʌdᵊnli ðɛɹ bɹˈOk fɹʌm ðə sˈIləns ʌv ðə nˈIt ðə mˈOst hˈɔɹəbᵊl kɹˈI tə wˌɪʧ ˌI hæv ˈɛvəɹ lˈɪsᵊnd.
+prose/holmes	K.’; and then ‘Put the papers on the sundial.’”	kˈA”; ænd ðˈɛn “pˌʊt ðə pˈApəɹz ˌɔn ðə sˈʌndˌIəl.””
+prose/holmes	“Well, I followed you to your door, and so made sure that I was really an object of interest to the celebrated Mr. Sherlock Holmes.	“wˈɛl, ˌI fˈɑlOd ju tə jʊɹ dˈɔɹ, ænd sˌO mˌAd ʃˈʊɹ ðæt ˌI wʌz ɹˈiᵊli ɐn ˈɑbʤəkt ʌv ˈɪntɹəst tə ðə sˈɛləbɹˌATᵻd mˈɪstəɹ ʃˈɜɹlˌɑk hˈOmz.
+prose/holmes	“Small, stout-built, very quick in his ways, no hair on his face, though he’s not short of thirty.	“smˈɔl, stˈWtbˌɪlt, vˈɛɹi kwˈɪk ɪn hɪz wˈAz, nˈO hˈɛɹ ˌɔn hɪz fˈAs, ðˌO hiz nˌɑt ʃˈɔɹt ʌv θˈɜɹTi.
+prose/holmes	“Thank you!” said Holmes, folding up the paper and returning it to our visitor.	“θˈæŋk ju!” sˈɛd hˈOmz, fˈOldɪŋ ˌʌp ðə pˈApəɹ ænd ɹᵻtˈɜɹnɪŋ ɪt tʊ ˌWəɹ vˈɪzəTəɹ.
+prose/holmes	“But they listened to my story with a smile.	“bˌʌt ðA lˈɪsᵊnd tə mI stˈɔɹi wɪð ɐ smˈIl.
+prose/holmes	“It’s no use, John Clay,” said Holmes blandly.	“ˌɪts nˈO jˈus, ʤˈɑn klˈA,” sˈɛd hˈOmz blˈændli.
+prose/holmes	I took the letters in in the morning, so there was no need for father to know.”	ˌI tˈʊk ðə lˈɛTəɹz ˈɪn ɪn ðə mˈɔɹnɪŋ, sˌO ðɛɹ wʌz nˈO nˈid fɔɹ fˈɑðəɹ tə nˈO.”
+prose/holmes	“Have you an order to see him in prison?”	“hˌæv ju ɐn ˈɔɹdəɹ tə sˈi hˌɪm ɪn pɹˈɪzᵊn?”
+prose/holmes	But you will find that all I say is really to the point.	bˌʌt ju wɪl fˈInd ðæt ˈɔl ˌI sˈA ɪz ɹˈiᵊli tə ðə pˈYnt.
+prose/holmes	I have no doubt that she loved you, but there are women in whom the love of a lover extinguishes all other loves, and I think that she must have been one.	ˌI hæv nˈO dˈWt ðæt ʃi lˈʌvd ju, bˌʌt ðɛɹ ɑɹ wˈɪmən ɪn hˈum ðə lˈʌv ʌv ɐ lˈʌvəɹ ɪkstˈɪŋɡwɪʃᵻz ˈɔl ˈʌðəɹ lˈʌvz, ænd ˌI θˈɪŋk ðæt ʃi mˈʌst hæv bɪn wˈʌn.
+prose/holmes	He was quietly dressed in a suit of heather tweed with a soft cloth cap which he had laid down upon my books.	hˌi wʌz kwˈIətli dɹˈɛst ɪn ɐ sˈut ʌv hˈɛðəɹ twˈid wɪð ɐ sˈɔft klˈɔθ kˈæp wˌɪʧ hi hæd lˈAd dˌWn əpˈɑn mI bˈʊks.
+prose/holmes	For the rest, it was cracked, exceedingly dusty, and spotted in several places, although there seemed to have been some attempt to hide the discoloured patches by smearing them with ink.	fˌɔɹ ðə ɹˈɛst, ɪt wʌz kɹˈækt, ɪksˈidɪŋli dˈʌsti, ænd spˈɑTᵻd ɪn sˈɛvəɹəl plˈAsᵻz, ɔlðˈO ðɛɹ sˈimd tə hæv bɪn sˌʌm ətˈɛmpt tə hˈId ðə dɪskˈʌləɹd pˈæʧᵻz bI smˈɪɹɪŋ ðˌɛm wɪð ˈɪŋk.
+prose/holmes	“You have been cruelly used,” said Holmes.	“jˌu hæv bɪn kɹˈuᵊli jˈuzd,” sˈɛd hˈOmz.
+prose/holmes	But if it were the maids, why should your son allow himself to be accused in their place?	bˌʌt ɪf ɪt wɜɹ ðə mˈAdz, wˌI ʃˌʊd jʊɹ sˈʌn əlˈW hɪmsˈɛlf tə bi əkjˈuzd ɪn ðɛɹ plˈAs?
+prose/holmes	I understand that you have already managed several delicate cases of this sort, sir, though I presume that they were hardly from the same class of society.”	ˌI ˌʌndəɹstˈænd ðæt ju hæv ˌɔlɹˈɛdi mˈænɪʤd sˈɛvəɹəl dˈɛləkət kˈAsᵻz ʌv ðɪs sˈɔɹt, sˌɜɹ, ðˌO ˌI pɹizˈum ðæt ðA wɜɹ hˈɑɹdli fɹʌm ðə sˈAm klˈæs ʌv səsˈIəTi.”
+prose/holmes	“We never thought that she would have been so carried away.”	“wˌi nˈɛvəɹ θˈɔt ðæt ʃi wʊd hæv bɪn sˌO kˈɛɹid əwˈA.”
+prose/holmes	If not, why should you come to consult me?”	ˌɪf nˌɑt, wˌI ʃˌʊd ju kˈʌm tə kənsˈʌlt mˌi?”
+prose/holmes	“Has he come with you to-night?”	“hˌæz hi kˈʌm wɪð ju tənˈIt?”
+prose/holmes	His manner was brisk, and yet his general appearance gave an undue impression of age, for he had a slight forward stoop and a little bend of the knees as he walked.	hˌɪz mˈænəɹ wʌz bɹˈɪsk, ænd jˈɛt hɪz ʤˈɛnəɹəl əpˈɪɹəns ɡˈAv ɐn ˌʌndˈu ɪmpɹˈɛʃən ʌv ˈAʤ, fɔɹ hi hæd ɐ slˈIt fˈɔɹwəɹd stˈup ænd ɐ lˈɪTᵊl bˈɛnd ʌv ðə nˈiz æz hi wˈɔkt.
+prose/holmes	We had hardly reached the hall when we heard the baying of a hound, and then a scream of agony, with a horrible worrying sound which it was dreadful to listen to.	wˌi hæd hˈɑɹdli ɹˈiʧt ðə hˈɔl wˌɛn wi hˈɜɹd ðə bˈAɪŋ ʌv ɐ hˈWnd, ænd ðˈɛn ɐ skɹˈim ʌv ˈæɡəni, wɪð ɐ hˈɔɹəbᵊl wˈɜɹiɪŋ sˈWnd wˌɪʧ ɪt wʌz dɹˈɛdfᵊl tə lˈɪsᵊn tu.
+prose/holmes	It was a small, office-like room, with a huge ledger upon the table, and a telephone projecting from the wall.	ˌɪt wʌz ɐ smˈɔl, ˌɔfəslˈIk ɹˈum, wɪð ɐ hjˈuʤ lˈɛʤəɹ əpˈɑn ðə tˈAbᵊl, ænd ɐ tˈɛləfˌOn pɹəʤˈɛktɪŋ fɹʌm ðə wˈɔl.
+prose/holmes	My companion noiselessly closed the shutters, moved the lamp onto the table, and cast his eyes round the room.	mˌI kəmpˈænjən nˈYzləsli klˈOzd ðə ʃˈʌTəɹz, mˈuvd ðə lˈæmp ˈɑntˌu ðə tˈAbᵊl, ænd kˈæst hɪz ˈIz ɹˈWnd ðə ɹˈum.
+prose/holmes	Two attempts of the sort have already been made.	tˈu ətˈɛmpts ʌv ðə sˈɔɹt hæv ˌɔlɹˈɛdi bɪn mˌAd.
+prose/holmes	There were four of them in a row, three of which were simply dirty, while the fourth was shuttered up.	ðˌɛɹ wɜɹ fˈɔɹ ʌv ðˌɛm ɪn ɐ ɹˈO, θɹˈi ʌv wˌɪʧ wɜɹ sˈɪmpli dˈɜɹTi, wˌIl ðə fˈɔɹθ wʌz ʃˈʌTəɹd ˌʌp.
+prose/holmes	You remember that the affair of the blue carbuncle, which appeared to be a mere whim at first, developed into a serious investigation.	jˌu ɹəmˈɛmbəɹ ðæt ði əfˈɛɹ ʌv ðə blˈu kˈɑɹbˌʌŋkᵊl, wˌɪʧ əpˈɪɹd tə bi ɐ mˈɪɹ wˈɪm æt fˈɜɹst, dəvˈɛləpt ˈɪntu ɐ sˈɪɹiəs ɪnvˌɛstəɡˈAʃən.
+prose/holmes	“Yes, it is all we can do to make him wash his hands, and his face is as black as a tinker’s.	“jˈɛs, ɪt ɪz ˈɔl wi kæn dˈu tə mˌAk hˌɪm wˈɔʃ hɪz hˈændz, ænd hɪz fˈAs ɪz æz blˈæk æz ɐ tˈɪŋkəɹ”ˈɛs.
+prose/holmes	He said a few words to each candidate as he came up, and then he always managed to find some fault in them which would disqualify them.	hˌi sˈɛd ɐ fjˈu wˈɜɹdz tʊ ˈiʧ kˈændədˌAt æz hi kˈAm ˌʌp, ænd ðˈɛn hi ˈɔlwˌAz mˈænɪʤd tə fˈInd sˌʌm fˈɔlt ɪn ðˌɛm wˌɪʧ wʊd dɪskwˈɑləfˌI ðˌɛm.
+prose/holmes	“But I am so sure that he is innocent.	“bˌʌt ˌI ɐm sˌO ʃˈʊɹ ðæt hi ɪz ˈɪnəsᵊnt.
+prose/holmes	Well, a cheetah is just a big cat, and yet a saucer of milk does not go very far in satisfying its wants, I daresay.	wˈɛl, ɐ ʧˈiTə ɪz ʤˈʌst ɐ bˈɪɡ kˈæt, ænd jˈɛt ɐ sˈɔsəɹ ʌv mˈɪlk dˈʌz nˌɑt ɡˌO vˈɛɹi fˈɑɹ ɪn sˈæTəsfˌIɪŋ ɪts wˈɑnts, ˌI dˈɛɹsA.
+prose/holmes	“If I may give an opinion,” remarked the strange gentleman, “we’ve had just a little too much secrecy over this business already.	“ˌɪf ˌI mˈA ɡˈɪv ɐn əpˈɪnjᵊn,” ɹəmˈɑɹkt ðə stɹˈAnʤ ʤˈɛntəlmən, “wiv hæd ʤˈʌst ɐ lˈɪTᵊl tˈu mˈʌʧ sˈikɹəsi ˈOvəɹ ðɪs bˈɪznəs ˌɔlɹˈɛdi.
+prose/holmes	“And now, Lord St. Simon, I think that I have nearly all my data.	“ˌænd nˈW, lˈɔɹd ❓ ❓, ˌI θˈɪŋk ðæt ˌI hæv nˈɪɹli ˈɔl mI dˈATə.
+prose/holmes	“About sixty; but his constitution has been shattered by his life abroad, and he has been in failing health for some time.	“əbˈWt sˈɪksti; bˌʌt hɪz kˌɑnstətˈuʃən hæz bɪn ʃˈæTəɹd bI hɪz lˈIf əbɹˈɔd, ænd hi hæz bɪn ɪn fˈAlɪŋ hˈɛlθ fɔɹ sˌʌm tˈIm.
+prose/holmes	I never hear of such a case as this that I do not think of Baxter’s words, and say, ‘There, but for the grace of God, goes Sherlock Holmes.’”	ˌI nˈɛvəɹ hˈɪɹ ʌv sˈʌʧ ɐ kˈAs æz ðɪs ðæt ˌI dˈu nˌɑt θˈɪŋk ʌv ❓s wˈɜɹdz, ænd sˈA, “ðˈɛɹ, bˌʌt fɔɹ ðə ɡɹˈAs ʌv ɡˈɑd, ɡˈOz ʃˈɜɹlˌɑk hˈOmz.””
+prose/holmes	“‘No excuse will avail,’ said Mr. Duncan Ross; ‘neither sickness nor business nor anything else.	““nˈO ɪkskjˈus wɪl əvˈAl,” sˈɛd mˈɪstəɹ ❓ ❓; “nˈiðəɹ sˈɪknəs nˈɔɹ bˈɪznəs nˈɔɹ ˈɛniθˌɪŋ ˈɛls.
+prose/twocities	Sydney Carton paused in the street, not quite decided where to go.	sˈɪdni kˈɑɹtᵊn pˈɔzd ɪn ðə stɹˈit, nˌɑt kwˈIt dəsˈIdᵻd wˌɛɹ tə ɡˌO.
+prose/twocities	Who brought her father to life?”	hˌu bɹˈɔt hɜɹ fˈɑðəɹ tə lˈIf?”
+prose/twocities	“What of your husband, the forester?	“wˌʌt ʌv jʊɹ hˈʌzbᵊnd, ðə fˈɔɹəstəɹ?
+prose/twocities	Royalty was gone; had been besieged in its Palace and “suspended,” when the last tidings came over.	ɹˈYᵊlti wʌz ɡˈɔn; hæd bɪn bəsˈiʤd ɪn ɪts pˈæləs ænd “səspˈɛndᵻd,” wˌɛn ðə lˈæst tˈIdɪŋz kˈAm ˈOvəɹ.
+prose/twocities	I have gone aside from my purpose; I was speaking about our being friends.	ˌI hæv ɡɔn əsˈId fɹʌm mI pˈɜɹpəs; ˌI wʌz spˈikɪŋ əbˈWt ˌWəɹ bˈiɪŋ fɹˈɛndz.
+prose/twocities	“I am in my seventy-eighth year.”	“ˌI ɐm ɪn mI sˈɛvəntiˌAθ jˈɪɹ.”
+prose/twocities	“A young lady’s walking shoe,” he muttered, without looking up.	“ɐ jˈʌŋ lˈAdiz wˈɔkɪŋ ʃˈu,” hi mˈʌTəɹd, wɪðˈWt lˈʊkɪŋ ˌʌp.
+prose/twocities	For some minutes after he had emerged into the outer presence of Saint Antoine, the husband and wife remained exactly as he had left them, lest he should come back.	fˌɔɹ sˌʌm mˈɪnəts ˈæftəɹ hi hæd əmˈɜɹʤd ˈɪntu ði ˈWTəɹ pɹˈɛzᵊns ʌv sˈAnt ❓, ðə hˈʌzbᵊnd ænd wˈIf ɹəmˈAnd ɪɡzˈæktli æz hi hæd lˈɛft ðˌɛm, lˈɛst hi ʃˌʊd kˈʌm bˈæk.
+prose/twocities	A slight frown and a laconic “Yes,” were the answer.	ɐ slˈIt fɹˈWn ænd ɐ ləkˈɑnɪk “jˈɛs,” wɜɹ ði ˈænsəɹ.
+prose/twocities	It was The Vengeance who, amidst the warm commendations of the audience, thus assisted the proceedings.	ˌɪt wʌz ðə vˈɛnʤəns hˌu, əmˈɪdst ðə wˈɔɹm kˌɑməndˈAʃənz ʌv ði ˈɔdiəns, ðˈʌs əsˈɪstᵻd ðə pɹəsˈidɪŋz.
+prose/twocities	And you are looking forward with so much pleasure to seeing him once more to-morrow!”	ˌænd ju ɑɹ lˈʊkɪŋ fˈɔɹwəɹd wɪð sˌO mˈʌʧ plˈɛʒəɹ tə sˈiɪŋ hˌɪm wˈʌns mˈɔɹ təmˈɔɹO!”
+prose/twocities	Every one of those had perished in the massacre; every human creature he had since cared for and parted with, had died on the scaffold.	ˈɛvəɹi wˈʌn ʌv ðOz hæd pˈɛɹɪʃt ɪn ðə mˈæsəkəɹ; ˈɛvəɹi hjˈumən kɹˈiʧəɹ hi hæd sˈɪns kˈɛɹd fɔɹ ænd pˈɑɹTᵻd wɪð, hæd dˈId ˌɔn ðə skˈæfəld.
+prose/twocities	She was too much occupied then with fears for the brother who so little deserved her affection, and with Sydney’s friendly reassurances, adequately to heed what she observed.	ʃˌi wʌz tˈu mˈʌʧ ˈɑkjəpˌId ðˈɛn wɪð fˈɪɹz fɔɹ ðə bɹˈʌðəɹ hˌu sˌO lˈɪTᵊl dəzˈɜɹvd hɜɹ əfˈɛkʃən, ænd wɪð sˈɪdniz fɹˈɛndli ɹˌiəʃˈʊɹənsᵻz, ˈædəkwətli tə hˈid wˌʌt ʃi əbzˈɜɹvd.
+prose/twocities	“I had no intention, in the words I used, to claim it yet.	“ˌI hæd nˈO ɪntˈɛnʧən, ɪn ðə wˈɜɹdz ˌI jˈuzd, tə klˈAm ɪt jˈɛt.
+prose/twocities	Mr. Carton’s manner was so careless as to be almost insolent.	mˈɪstəɹ kˈɑɹtᵊnz mˈænəɹ wʌz sˌO kˈɛɹləs æz tə bi ˈɔlmOst ˈɪnsələnt.
+prose/twocities	Do you want to be the death of me?” asked the man, in a furtive, frightened way.	dˈu ju wˈɑnt tə bi ðə dˈɛθ ʌv mˌi?” ˈæskt ðə mˈæn, ɪn ɐ fˈɜɹTɪv, fɹˈItnd wˈA.
+prose/twocities	“Do you believe that he thinks of it much?”	“dˈu ju bəlˈiv ðæt hi θˈɪŋks ʌv ɪt mˈʌʧ?”
+prose/twocities	He now gave me a rouleau of gold.	hˌi nˈW ɡˈAv mˌi ɐ ɹulˈO ʌv ɡˈOld.
+prose/twocities	“May I ask, sir, if you think she is--”	“mˈA ˌI ˈæsk, sˌɜɹ, ɪf ju θˈɪŋk ʃi ɪz”
+prose/twocities	As to me--will you never understand that I am incorrigible?”	ˌæz tə mˌiwɪl ju nˈɛvəɹ ˌʌndəɹstˈænd ðæt ˌI ɐm ˌɪnkˈɔɹəʤəbᵊl?”
+prose/twocities	“Among us!” from the universal throat again.	“əmˈʌŋ ˌʌs!” fɹʌm ðə jˌunəvˈɜɹsᵊl θɹˈOt əɡˈɛn.
+prose/twocities	Don’t be a moment behind them, for I want you to take the verdict back to the bank.	dˈOnt bi ɐ mˈOmᵊnt bəhˈInd ðˌɛm, fɔɹ ˌI wˈɑnt ju tə tˈAk ðə vˈɜɹdɪkt bˈæk tə ðə bˈæŋk.
+prose/twocities	Monsieur the Marquis ran his eyes over them all, as if they had been mere rats come out of their holes.	❓ ðə mɑɹkˈi ɹˈæn hɪz ˈIz ˈOvəɹ ðˌɛm ˈɔl, æz ɪf ðA hæd bɪn mˈɪɹ ɹˈæts kˈʌm ˈWt ʌv ðɛɹ hˈOlz.
+prose/twocities	He has not relinquished her patient hand in getting out, but still holds it as he promised.	hˌi hæz nˌɑt ɹəlˈɪŋkwɪʃt hɜɹ pˈAʃənt hˈænd ɪn ɡˈɛTɪŋ ˈWt, bˌʌt stˈɪl hˈOldz ɪt æz hi pɹˈɑməst.
+prose/twocities	“This lasted twenty-six hours from the time when I first saw her.	“ðˌɪs lˈæstᵻd twˈɛntisˌɪks ˈWəɹz fɹʌm ðə tˈIm wˌɛn ˌI fˈɜɹst sˈɔ hˌɜɹ.
+prose/twocities	“I was returning from France a few days afterwards, and, at Calais, the prisoner came on board the packet-ship in which I returned, and made the voyage with me.”	“ˌI wʌz ɹᵻtˈɜɹnɪŋ fɹʌm fɹˈæns ɐ fjˈu dˈAz ˈæftəɹwəɹdz, ænd, æt kælˈA, ðə pɹˈɪzᵊnəɹ kˈAm ˌɔn bˈɔɹd ðə pˈækətʃˌɪp ɪn wˌɪʧ ˌI ɹətˈɜɹnd, ænd mˌAd ðə vˈYɪʤ wɪð mˌi.”
+prose/twocities	“It is what I meant to say.”	“ˌɪt ɪz wˌʌt ˌI mˈɛnt tə sˈA.”
+prose/twocities	Miss Pross, with a terrified face, was at his ear.	mˈɪs ❓, wɪð ɐ tˈɛɹəfˌId fˈAs, wʌz æt hɪz ˈɪɹ.
+prose/twocities	It will suit you to a marvel.”	ˌɪt wɪl sˈut ju tə ɐ mˈɑɹvəl.”
+prose/twocities	Among these, accordingly, much discoursing with spirits went on--and it did a world of good which never became manifest.	əmˈʌŋ ðˈiz, əkˈɔɹdɪŋli, mˈʌʧ dɪskˈɔɹsɪŋ wɪð spˈɪɹəts wˈɛnt ˌɔnænd ɪt dˈɪd ɐ wˈɜɹld ʌv ɡˈʊd wˌɪʧ nˈɛvəɹ bəkˈAm mˈænəfˌɛst.
+prose/twocities	Fifty-two were to roll that afternoon on the life-tide of the city to the boundless everlasting sea.	fˈɪftitˌu wɜɹ tə ɹˈOl ðˈæt ˌæftəɹnˈun ˌɔn ðə lˌIftˈId ʌv ðə sˈɪTi tə ðə bˈWndləs ˌɛvəɹlˈæstɪŋ sˈi.
+prose/twocities	“Carton, there is no escaping from this place; it never can be done.	“kˈɑɹtᵊn, ðɛɹ ɪz nˈO ɛskˈApɪŋ fɹʌm ðɪs plˈAs; ɪt nˈɛvəɹ kæn bi dˈʌn.
+prose/twocities	He expressed great gentleness and kindness for my father’s state, and I am sure he felt it.	hˌi ɪkspɹˈɛst ɡɹˈAt ʤˈɛntəlnəs ænd kˈIndnəs fɔɹ mI fˈɑðəɹz stˈAt, ænd ˌI ɐm ʃˈʊɹ hi fˈɛlt ɪt.
+prose/twocities	Mr. Cruncher had by this time taken quite a lunch of rust off his fingers in his following of the evidence.	mˈɪstəɹ kɹˈʌnʧəɹ hæd bI ðɪs tˈIm tˈAkən kwˈIt ɐ lˈʌnʧ ʌv ɹˈʌst ˈɔf hɪz fˈɪŋɡəɹz ɪn hɪz fˈɑlOɪŋ ʌv ði ˈɛvədᵊns.
+prose/twocities	“They are very numerous and very loud, though, are they not?	“ðˌA ɑɹ vˈɛɹi nˈuməɹəs ænd vˈɛɹi lˈWd, ðˌO, ɑɹ ðA nˌɑt?
+prose/twocities	Her father sat silent, with his face bent down.	hˌɜɹ fˈɑðəɹ sˈæt sˈIlənt, wɪð hɪz fˈAs bˈɛnt dˌWn.
+prose/twocities	Young Jerry relieved his father with dutiful interest, and reported No job in his absence.	jˈʌŋ ❓ ɹəlˈivd hɪz fˈɑðəɹ wɪð dˈuTəfᵊl ˈɪntɹəst, ænd ɹəpˈɔɹTᵻd nˈO ʤˈɑb ɪn hɪz ˈæbsəns.
+prose/twocities	He therefore made arrangements to absent himself from Tellson’s for the first time in his life, and took his post by the window in the same room.	hˌi ðˈɛɹfˌɔɹ mˌAd əɹˈAnʤmənts tʊ æbsˈɛnt hɪmsˈɛlf fɹʌm ❓s fɔɹ ðə fˈɜɹst tˈIm ɪn hɪz lˈIf, ænd tˈʊk hɪz pˈOst bI ðə wˈɪndO ɪn ðə sˈAm ɹˈum.
+prose/twocities	Poverty parted us, and she knows nothing of my fate--for I cannot write--and if I could, how should I tell her!	pˈɑvəɹTi pˈɑɹTᵻd ˌʌs, ænd ʃi nˈOz nˈʌθɪŋ ʌv mI fˈAtfɔɹ ˌI kənˈɑt ɹˈItænd ɪf ˌI kˈʊd, hˌW ʃˌʊd ˌI tˈɛl hˌɜɹ!
+prose/twocities	I have observed her to-day, and I have observed her other days.	ˌI hæv əbzˈɜɹvd hɜɹ tədˈA, ænd ˌI hæv əbzˈɜɹvd hɜɹ ˈʌðəɹ dˈAz.
+prose/twocities	“Young Jerry,” said Mr. Cruncher, turning to his offspring, “it’s a buryin’.”	“jˈʌŋ ❓,” sˈɛd mˈɪstəɹ kɹˈʌnʧəɹ, tˈɜɹnɪŋ tə hɪz ˈɔfspɹˌɪŋ, “ɪts ɐ ❓”.”
+prose/twocities	They went up slowly and softly.	ðˌA wˈɛnt ˌʌp slˈOli ænd sˈɔftli.
+prose/twocities	“My name is Defarge, and I keep a wine-shop in the Quarter Saint Antoine.	“mˌI nˈAm ɪz ❓, ænd ˌI kˈip ɐ wˈInʃˌɑp ɪn ðə kwˈɔɹTəɹ sˈAnt ❓.
+prose/twocities	He was a man of about sixty, handsomely dressed, haughty in manner, and with a face like a fine mask.	hˌi wʌz ɐ mˈæn ʌv əbˈWt sˈɪksti, hˈænsəmli dɹˈɛst, hˈɔTi ɪn mˈænəɹ, ænd wɪð ɐ fˈAs lˈIk ɐ fˈIn mˈæsk.
+prose/twocities	There’s not a fork or a spoon in the collection,” said Miss Pross, “that I didn’t cry over, last night after the box came, till I couldn’t see it.”	ðˌɛɹz nˌɑt ɐ fˈɔɹk ɔɹ ɐ spˈun ɪn ðə kəlˈɛkʃən,” sˈɛd mˈɪs ❓, “ðæt ˌI dˈɪdᵊnt kɹˈI ˈOvəɹ, lˈæst nˈIt ˈæftəɹ ðə bˈɑks kˈAm, tˈɪl ˌI kˌʊdᵊnt sˈi ɪt.”
+prose/twocities	If your suit should prosper, if Lucie should love you, you shall tell me on your marriage morning.	ˌɪf jʊɹ sˈut ʃˌʊd pɹˈɑspəɹ, ɪf ❓ ʃˌʊd lˈʌv ju, ju ʃˌæl tˈɛl mˌi ˌɔn jʊɹ mˈɛɹɪʤ mˈɔɹnɪŋ.
+prose/twocities	Madame Defarge looked superciliously at the client, and nodded in confirmation.	mədˈɑm ❓ lˈʊkt sˌupəɹsˈɪliəsli æt ðə klˈIənt, ænd nˈɑdᵻd ɪn kˌɑnfəɹmˈAʃən.
+prose/twocities	“Have you finished your repast, friend?” he asked, in due season.	“hˌæv ju fˈɪnəʃt jʊɹ ɹəpˈæst, fɹˈɛnd?” hi ˈæskt, ɪn dˈu sˈizᵊn.
+prose/twocities	But, before you go, will you, for a moment, steadily attend to me?	bˌʌt, bəfˈɔɹ ju ɡˌO, wɪl ju, fɔɹ ɐ mˈOmᵊnt, stˈɛdəli ətˈɛnd tə mˌi?
+prose/twocities	The village looks at him by stealth, for it is afraid.	ðə vˈɪlɪʤ lˈʊks æt hˌɪm bI stˈɛlθ, fɔɹ ɪt ɪz əfɹˈAd.
+prose/twocities	Models of it were worn on breasts from which the Cross was discarded, and it was bowed down to and believed in where the Cross was denied.	mˈɑdᵊlz ʌv ɪt wɜɹ wˈɔɹn ˌɔn bɹˈɛsts fɹʌm wˌɪʧ ðə kɹˈɔs wʌz dəskˈɑɹdᵻd, ænd ɪt wʌz bˈOd dˌWn tʊ ænd bəlˈivd ɪn wˌɛɹ ðə kɹˈɔs wʌz ❓.
+prose/twocities	Sometimes, we strike into the skirting mud, to avoid the stones that clatter us and shake us; sometimes, we stick in ruts and sloughs there.	sˈʌmtˌImz, wi stɹˈIk ˈɪntu ðə skˈɜɹTɪŋ mˈʌd, tʊ əvˈYd ðə stˈOnz ðæt klˈæTəɹ ˌʌs ænd ʃˈAk ˌʌs; sˈʌmtˌImz, wi stˈɪk ɪn ɹˈʌts ænd slˈuz ðˈɛɹ.
+prose/twocities	There is nothing in you to like; you know that.	ðˌɛɹ ɪz nˈʌθɪŋ ɪn ju tə lˈIk; ju nˈO ðˈæt.
+prose/twocities	I may find a use for it one day.	ˌI mˈA fˈInd ɐ jˈus fɔɹ ɪt wˈʌn dˈA.
+prose/twocities	“Look among those fragments with care, Jacques.	“lˈʊk əmˈʌŋ ðOz fɹˈæɡmənts wɪð kˈɛɹ, ❓.
+prose/twocities	She was--and He was--before the slow years of the North Tower--ages ago.	ʃˌi wʌzænd hˌi wʌzbəfˈɔɹ ðə slˈO jˈɪɹz ʌv ðə nˈɔɹθ tˈWəɹˈAʤᵻz əɡˈO.
+prose/twocities	Her husband smoked at his door, looking after her with admiration.	hˌɜɹ hˈʌzbᵊnd smˈOkt æt hɪz dˈɔɹ, lˈʊkɪŋ ˈæftəɹ hɜɹ wɪð ˌædməɹˈAʃən.
+prose/twocities	Otherwise, the governor would not be marched to the Hotel de Ville for judgment.	ˈʌðəɹwˌIz, ðə ɡˈʌvᵊnəɹ wʊd nˌɑt bi mˈɑɹʧt tə ðə hOtˈɛl ❓ ❓ fɔɹ ʤˈʌʤmənt.
+prose/twocities	“Don’t despond,” said Carton, very gently; “don’t grieve.	“dˈOnt dəspˈɑnd,” sˈɛd kˈɑɹtᵊn, vˈɛɹi ʤˈɛntli; “dˈOnt ɡɹˈiv.
+prose/twocities	Habitations, fences, domesticated animals, men, women, children, and the soil that bore them--all worn out.	hˌæbətˈAʃənz, fˈɛnsᵻz, dəmˈɛstəkˌATᵻd ˈænəmᵊlz, mˈɛn, wˈɪmən, ʧˈɪldɹᵊn, ænd ðə sˈYl ðæt bˈɔɹ ðˌɛmˈɔl wˈɔɹn ˈWt.
+prose/twocities	On these few steps of his dangerous way, Charles Darnay had set his foot according to Doctor Manette’s reiterated instructions.	ˌɔn ðiz fjˈu stˈɛps ʌv hɪz dˈAnʤəɹəs wˈA, ʧˈɑɹlz ❓ hæd sˈɛt hɪz fˈʊt əkˈɔɹdɪŋ tə dˈɑktəɹ ❓s ɹiˈɪTəɹˌATᵻd ɪnstɹˈʌkʃənz.
+prose/twocities	Charles Darnay shook his head and doubtfully smiled, as the carriage rolled away.	ʧˈɑɹlz ❓ ʃˈʊk hɪz hˈɛd ænd dˈWtfəli smˈIld, æz ðə kˈɛɹɪʤ ɹˈOld əwˈA.
+prose/twocities	Is there no old banker, no old business, no old servant, no old time, rising in your mind, Monsieur Manette?”	ˌɪz ðɛɹ nˈO ˈOld bˈæŋkəɹ, nˈO ˈOld bˈɪznəs, nˈO ˈOld sˈɜɹvənt, nˈO ˈOld tˈIm, ɹˈIzɪŋ ɪn jʊɹ mˈInd, ❓ ❓?”
+prose/twocities	“How dreadfully unkind in a brother nothing has ever turned my love away from!” cried Miss Pross, “to give me such a greeting, and show me no affection.”	“hˌW dɹˈɛdfᵊli ˌʌnkˈInd ɪn ɐ bɹˈʌðəɹ nˈʌθɪŋ hæz ˈɛvəɹ tˈɜɹnd mI lˈʌv əwˈA fɹʌm!” kɹˈId mˈɪs ❓, “tə ɡˈɪv mˌi sˈʌʧ ɐ ɡɹˈiTɪŋ, ænd ʃˈO mˌi nˈO əfˈɛkʃən.”
+prose/twocities	People who could lay hold of nothing else, set themselves with bleeding hands to force stones and bricks out of their places in walls.	pˈipᵊl hˌu kʊd lˈA hˈOld ʌv nˈʌθɪŋ ˈɛls, sˈɛt ðəmsˈɛlvz wɪð blˈidɪŋ hˈændz tə fˈɔɹs stˈOnz ænd bɹˈɪks ˈWt ʌv ðɛɹ plˈAsᵻz ɪn wˈɔlz.
+prose/twocities	Never in a debtors’ prison?--Come, once again.	nˈɛvəɹ ɪn ɐ dˈɛTəɹz” pɹˈɪzᵊn❓ kˈʌm, wˈʌns əɡˈɛn.
+prose/twocities	His cry was so like a cry of actual pain, that it rang in Charles Darnay’s ears long after he had ceased.	hˌɪz kɹˈI wʌz sˌO lˈIk ɐ kɹˈI ʌv ˈækʧəwəl pˈAn, ðæt ɪt ɹˈæŋ ɪn ʧˈɑɹlz ❓s ˈɪɹz lˈɔŋ ˈæftəɹ hi hæd sˈist.
+prose/twocities	No. Expect to get anything by this evidence?	nˈO. ɪkspˈɛkt tə ɡɛt ˈɛniθˌɪŋ bI ðɪs ˈɛvədᵊns?
+prose/twocities	“That’s the name for a thousand pound!” cried Jerry.	“ðˈæts ðə nˈAm fɔɹ ɐ θˈWzᵊnd pˈWnd!” kɹˈId ❓.
+prose/twocities	Yes,” was the grim reply of Monsieur Defarge.	jˈɛs,” wʌz ðə ɡɹˈɪm ɹəplˈI ʌv ❓ ❓.
+prose/frankenstein	Am I not shunned and hated by all mankind?	æm ˌI nˌɑt ʃˈʌnd ænd hˈATᵻd bI ˈɔl mˌænkˈInd?
+prose/frankenstein	He asked me several questions concerning my progress in the different branches of science appertaining to natural philosophy.	hˌi ˈæskt mˌi sˈɛvəɹəl kwˈɛsʧᵊnz kənsˈɜɹnɪŋ mI pɹˈɑɡɹəs ɪn ðə dˈɪfəɹənt bɹˈænʧᵻz ʌv sˈIəns əpˈɜɹtAnɪŋ tə nˈæʧəɹᵊl fəlˈɑsəfi.
+prose/frankenstein	Your summits are clear; the sky and lake are blue and placid.	jˌʊɹ sˈʌməts ɑɹ klˈɪɹ; ðə skˈI ænd lˈAk ɑɹ blˈu ænd plˈæsəd.
+prose/frankenstein	I approached this tremendous being; I dared not again raise my eyes to his face, there was something so scaring and unearthly in his ugliness.	ˌI əpɹˈOʧt ðɪs tɹəmˈɛndəs bˈiɪŋ; ˌI dˈɛɹd nˌɑt əɡˈɛn ɹˈAz mI ˈIz tə hɪz fˈAs, ðɛɹ wʌz sˈʌmθˌɪŋ sˌO skˈɛɹɪŋ ænd ˌʌnˈɜɹθli ɪn hɪz ˈʌɡlinəs.
+prose/frankenstein	Poor Justine was very ill; but other trials were reserved for her.	pˈʊɹ ʤˈʌstin wʌz vˈɛɹi ˈɪl; bˌʌt ˈʌðəɹ tɹˈIᵊlz wɜɹ ɹəzˈɜɹvd fɔɹ hˌɜɹ.
+prose/frankenstein	William, Justine, and Henry—they all died by my hands.”	wˈɪljəm, ʤˈʌstin, ænd hˈɛnɹi—ðA ˈɔl dˈId bI mI hˈændz.”
+prose/frankenstein	My future hopes and prospects are entirely bound up in the expectation of our union.”	mˌI fjˈuʧəɹ hˈOps ænd pɹˈɑspˌɛkts ɑɹ əntˈIəɹli bˈWnd ˌʌp ɪn ði ˌɛkspˌɛktˈAʃən ʌv ˌWəɹ jˈunjən.”
+prose/frankenstein	My father looked carelessly at the title page of my book and said, “Ah!	mˌI fˈɑðəɹ lˈʊkt kˈɛɹləsli æt ðə tˈITᵊl pˈAʤ ʌv mI bˈʊk ænd sˈɛd, “ˈɑ!
+prose/frankenstein	Elizabeth had caught the scarlet fever; her illness was severe, and she was in the greatest danger.	əlˈɪzəbəθ hæd kˈɔt ðə skˈɑɹlət fˈivəɹ; hɜɹ ˈɪlnəs wʌz səvˈɪɹ, ænd ʃi wʌz ɪn ðə ɡɹˈATᵻst dˈAnʤəɹ.
+prose/frankenstein	Am I to be thought the only criminal, when all humankind sinned against me?	æm ˌI tə bi θˈɔt ði ˈOnli kɹˈɪmənᵊl, wˌɛn ˈɔl hjˌumənkˈInd sˈɪnd əɡˈɛnst mˌi?
+prose/frankenstein	Strange and harrowing must be his story, frightful the storm which embraced the gallant vessel on its course and wrecked it—thus!	stɹˈAnʤ ænd hˈɛɹOɪŋ mˈʌst bi hɪz stˈɔɹi, fɹˈItfᵊl ðə stˈɔɹm wˌɪʧ əmbɹˈAst ðə ɡˈælənt vˈɛsᵊl ˌɔn ɪts kˈɔɹs ænd ɹˈɛkt ɪt—ðˈʌs!
+prose/frankenstein	One of the best of these I entered, but I had hardly placed my foot within the door before the children shrieked, and one of the women fainted.	wˈʌn ʌv ðə bˈɛst ʌv ðiz ˌI ˈɛntəɹd, bˌʌt ˌI hæd hˈɑɹdli plˈAst mI fˈʊt wɪðˈɪn ðə dˈɔɹ bəfˈɔɹ ðə ʧˈɪldɹᵊn ʃɹˈikt, ænd wˈʌn ʌv ðə wˈɪmən fˈAntᵻd.
+prose/frankenstein	The deep grief which this scene had at first excited quickly gave way to rage and despair.	ðə dˈip ɡɹˈif wˌɪʧ ðɪs sˈin hæd æt fˈɜɹst ɪksˈITᵻd kwˈɪkli ɡˈAv wˈA tə ɹˈAʤ ænd dəspˈɛɹ.
+prose/frankenstein	The pang is over, his sufferings are at an end for ever.	ðə pˈæŋ ɪz ˈOvəɹ, hɪz sˈʌfəɹɪŋz ɑɹ æt ɐn ˈɛnd fɔɹ ˈɛvəɹ.
+prose/frankenstein	One inscription that he left was in these words: “Prepare!	wˈʌn ɪnskɹˈɪpʃən ðæt hi lˈɛft wʌz ɪn ðiz wˈɜɹdz: “pɹipˈɛɹ!
+prose/frankenstein	“Devil, cease; and do not poison the air with these sounds of malice.	“dˈɛvəl, sˈis; ænd dˈu nˌɑt pˈYzᵊn ði ˈɛɹ wɪð ðiz sˈWndz ʌv mˈæləs.
+prose/frankenstein	It was a strong effort of the spirit of good, but it was ineffectual.	ˌɪt wʌz ɐ stɹˈɔŋ ˈɛfəɹt ʌv ðə spˈɪɹət ʌv ɡˈʊd, bˌʌt ɪt wʌz ˌɪnəfˈɛkʧəwəl.
+prose/frankenstein	I learned, from the views of social life which it developed, to admire their virtues and to deprecate the vices of mankind.	ˌI lˈɜɹnd, fɹʌm ðə vjˈuz ʌv sˈOʃᵊl lˈIf wˌɪʧ ɪt dəvˈɛləpt, tʊ ədmˈIəɹ ðɛɹ vˈɜɹʧuz ænd tə dˈɛpɹəkˌAt ðə vˈIsᵻz ʌv mˌænkˈInd.
+prose/frankenstein	I dared not ask the fatal question, but I was known, and the officer guessed the cause of my visit.	ˌI dˈɛɹd nˌɑt ˈæsk ðə fˈATᵊl kwˈɛsʧᵊn, bˌʌt ˌI wʌz nˈOn, ænd ði ˈɔfəsəɹ ɡˈɛst ðə kˈɔz ʌv mI vˈɪzət.
+prose/frankenstein	She hesitated some time, but at length she formed her determination.	ʃˌi hˈɛzətˌATᵻd sˌʌm tˈIm, bˌʌt æt lˈɛŋθ ʃi fˈɔɹmd hɜɹ dətˌɜɹmənˈAʃən.
+prose/frankenstein	“Nothing indeed could be more unfortunate and agonising than the strange chances that have lately occurred.	“nˈʌθɪŋ ɪndˈid kʊd bi mˈɔɹ ˌʌnfˈɔɹʧᵊnət ænd ˈæɡənˌIzɪŋ ðən ðə stɹˈAnʤ ʧˈænsᵻz ðæt hæv lˈAtli əkˈɜɹd.
+prose/frankenstein	I could now almost fancy myself among the Swiss mountains.	ˌI kʊd nˈW ˈɔlmOst fˈænsi mIsˈɛlf əmˈʌŋ ðə swˈɪs mˈWntᵊnz.
+prose/frankenstein	The young man was constantly employed out of doors, and the girl in various laborious occupations within.	ðə jˈʌŋ mˈæn wʌz kˈɑnstᵊntli ɪmplˈYd ˈWt ʌv dˈɔɹz, ænd ðə ɡˈɜɹl ɪn vˈɛɹiəs ləbˈɔɹiəs ˌɑkjəpˈAʃənz wɪðˈɪn.
+prose/frankenstein	“Maybe you are come to a place that will not prove much to your taste, but you will not be consulted as to your quarters, I promise you.”	“mˈAbi ju ɑɹ kˈʌm tə ɐ plˈAs ðæt wɪl nˌɑt pɹˈuv mˈʌʧ tə jʊɹ tˈAst, bˌʌt ju wɪl nˌɑt bi kənsˈʌltᵻd æz tə jʊɹ kwˈɔɹTəɹz, ˌI pɹˈɑməs ju.”
+prose/frankenstein	Do you dare to break your promise?	dˈu ju dˈɛɹ tə bɹˈAk jʊɹ pɹˈɑməs?
+prose/frankenstein	The difference of manners which he observed was to him an inexhaustible source of instruction and amusement.	ðə dˈɪfəɹəns ʌv mˈænəɹz wˌɪʧ hi əbzˈɜɹvd wʌz tə hˌɪm ɐn ˌɪnɪɡzˈɔstəbᵊl sˈɔɹs ʌv ɪnstɹˈʌkʃən ænd əmjˈuzmənt.
+prose/frankenstein	This was the forest near Ingolstadt; and here I lay by the side of a brook resting from my fatigue, until I felt tormented by hunger and thirst.	ðˌɪs wʌz ðə fˈɔɹəst nˌɪɹ ❓; ænd hˈɪɹ ˌI lˈA bI ðə sˈId ʌv ɐ bɹˈʊk ɹˈɛstɪŋ fɹʌm mI fətˈiɡ, ˌʌntˈɪl ˌI fˈɛlt tɔɹmˈɛntᵻd bI hˈʌŋɡəɹ ænd θˈɜɹst.
+prose/frankenstein	During our walk, Clerval endeavoured to say a few words of consolation; he could only express his heartfelt sympathy.	dˈʊɹɪŋ ˌWəɹ wˈɔk, ❓ ɪndˈɛvəɹd tə sˈA ɐ fjˈu wˈɜɹdz ʌv kˌɑnsəlˈAʃən; hi kʊd ˈOnli ɪkspɹˈɛs hɪz hˈɑɹtfˌɛlt sˈɪmpəθi.
+prose/frankenstein	The agonies of remorse poison the luxury there is otherwise sometimes found in indulging the excess of grief.	ði ˈæɡəniz ʌv ɹəmˈɔɹs pˈYzᵊn ðə lˈʌkʃəɹi ðɛɹ ɪz ˈʌðəɹwˌIz sˈʌmtˌImz fˈWnd ɪn ɪndˈʌlʤɪŋ ði ɛksˈɛs ʌv ɡɹˈif.
+prose/frankenstein	The die is cast; I have consented to return if we are not destroyed.	ðə dˈI ɪz kˈæst; ˌI hæv kənsˈɛntᵻd tə ɹətˈɜɹn ɪf wi ɑɹ nˌɑt dəstɹˈYd.
+prose/frankenstein	Yet she was meanly dressed, a coarse blue petticoat and a linen jacket being her only garb; her fair hair was plaited but not adorned: she looked patient yet sad.	jˈɛt ʃi wʌz mˈinli dɹˈɛst, ɐ kˈɔɹs blˈu pˈɛTikˌOt ænd ɐ lˈɪnən ʤˈækət bˈiɪŋ hɜɹ ˈOnli ɡˈɑɹb; hɜɹ fˈɛɹ hˈɛɹ wʌz plˈATᵻd bˌʌt nˌɑt ədˈɔɹnd: ʃi lˈʊkt pˈAʃənt jˈɛt sˈæd.
+prose/frankenstein	As he hung over the coffin, his face was concealed by long locks of ragged hair; but one vast hand was extended, in colour and apparent texture like that of a mummy.	ˌæz hi hˈʌŋ ˈOvəɹ ðə kˈɔfən, hɪz fˈAs wʌz kənsˈild bI lˈɔŋ lˈɑks ʌv ɹˈæɡɪd hˈɛɹ; bˌʌt wˈʌn vˈæst hˈænd wʌz ɪkstˈɛndᵻd, ɪn kˈʌləɹ ænd əpˈɛɹənt tˈɛksʧəɹ lˈIk ðˈæt ʌv ɐ mˈʌmi.
+prose/frankenstein	I read and studied the wild fancies of these writers with delight; they appeared to me treasures known to few besides myself.	ˌI ɹˈɛd ænd stˈʌdid ðə wˈIld fˈænsiz ʌv ðiz ɹˈITəɹz wɪð dəlˈIt; ðA əpˈɪɹd tə mˌi tɹˈɛʒəɹz nˈOn tə fjˈu bəsˈIdz mIsˈɛlf.
+prose/frankenstein	Krempe with warmth, “every instant that you have wasted on those books is utterly and entirely lost.	❓ wɪð wˈɔɹmθ, “ˈɛvəɹi ˈɪnstᵊnt ðæt ju hæv wˈAstᵻd ˌɔn ðOz bˈʊks ɪz ˈʌTəɹli ænd əntˈIəɹli lˈɔst.
+prose/frankenstein	You and your family are the friends whom I seek.	jˌu ænd jʊɹ fˈæmᵊli ɑɹ ðə fɹˈɛndz hˈum ˌI sˈik.
+prose/frankenstein	“The old man, leaning on his son, walked each day at noon, when it did not rain, as I found it was called when the heavens poured forth its waters.	“ði ˈOld mˈæn, lˈinɪŋ ˌɔn hɪz sˈʌn, wˈɔkt ˈiʧ dˈA æt nˈun, wˌɛn ɪt dˈɪd nˌɑt ɹˈAn, æz ˌI fˈWnd ɪt wʌz kˈɔld wˌɛn ðə hˈɛvᵊnz pˈɔɹd fˈɔɹθ ɪts wˈɔTəɹz.
+prose/frankenstein	On every point of general literature he displays unbounded knowledge and a quick and piercing apprehension.	ˌɔn ˈɛvəɹi pˈYnt ʌv ʤˈɛnəɹəl lˈɪTəɹəʧəɹ hi dəsplˈAz ˌʌnbˈWndᵻd nˈɑləʤ ænd ɐ kwˈɪk ænd pˈɪɹsɪŋ ˌæpɹəhˈɛnʃən.
+prose/frankenstein	Their melancholy is soothing, and their joy elevating, to a degree I never experienced in studying the authors of any other country.	ðˌɛɹ mˈɛlᵊnkˌɑli ɪz sˈuðɪŋ, ænd ðɛɹ ʤˈY ˈɛlɪvˌATɪŋ, tə ɐ dəɡɹˈi ˌI nˈɛvəɹ ɪkspˈɪɹiənst ɪn stˈʌdiɪŋ ði ˈɔθəɹz ʌv ˈɛni ˈʌðəɹ kˈʌntɹi.
+prose/frankenstein	What can I say that will enable you to understand the depth of my sorrow?	wˌʌt kæn ˌI sˈA ðˈæt wɪl ɪnˈAbᵊl ju tʊ ˌʌndəɹstˈænd ðə dˈɛpθ ʌv mI sˈɔɹO?
+prose/frankenstein	I thank you and accept your generous offer.	ˌI θˈæŋk ju ænd əksˈɛpt jʊɹ ʤˈɛnəɹəs ˈɔfəɹ.
+prose/frankenstein	“Do not let this letter disturb you; do not answer tomorrow, or the next day, or even until you come, if it will give you pain.	“dˈu nˌɑt lˈɛt ðɪs lˈɛTəɹ dəstˈɜɹb ju; dˈu nˌɑt ˈænsəɹ təmˈɑɹO, ɔɹ ðə nˈɛkst dˈA, ɔɹ ˈivən ˌʌntˈɪl ju kˈʌm, ɪf ɪt wɪl ɡˈɪv ju pˈAn.
+prose/frankenstein	What is the cause of all this?”	wˌʌt ɪz ðə kˈɔz ʌv ˈɔl ðˈɪs?”
+prose/frankenstein	A fiend had snatched from me every hope of future happiness; no creature had ever been so miserable as I was; so frightful an event is single in the history of man.	ɐ fˈind hæd snˈæʧt fɹʌm mˌi ˈɛvəɹi hˈOp ʌv fjˈuʧəɹ hˈæpinəs; nˈO kɹˈiʧəɹ hæd ˈɛvəɹ bɪn sˌO mˈɪzəɹəbᵊl æz ˌI wʌz; sˌO fɹˈItfᵊl ɐn əvˈɛnt ɪz sˈɪŋɡᵊl ɪn ðə hˈɪstəɹi ʌv mˈæn.
+prose/frankenstein	I recollected my threat and resolved that it should be accomplished.	ˌI ɹˌɛkəlˈɛktᵻd mI θɹˈɛt ænd ɹəzˈɔlvd ðæt ɪt ʃˌʊd bi əkˈɑmplɪʃt.
+prose/frankenstein	Often, when most miserable, I sank to repose, and my dreams lulled me even to rapture.	ˈɔfᵊn, wˌɛn mˈOst mˈɪzəɹəbᵊl, ˌI sˈæŋk tə ɹəpˈOz, ænd mI dɹˈimz lˈʌld mˌi ˈivən tə ɹˈæpʧəɹ.
+prose/frankenstein	I felt emotions of gentleness and pleasure, that had long appeared dead, revive within me.	ˌI fˈɛlt əmˈOʃənz ʌv ʤˈɛntəlnəs ænd plˈɛʒəɹ, ðæt hæd lˈɔŋ əpˈɪɹd dˈɛd, ɹəvˈIv wɪðˈɪn mˌi.
+prose/frankenstein	I thought of the occurrences of the day.	ˌI θˈɔt ʌv ði əkˈɜɹənsᵻz ʌv ðə dˈA.
+prose/frankenstein	He had endeavoured to persuade his father to permit him to accompany me and to become my fellow student, but in vain.	hˌi hæd ɪndˈɛvəɹd tə pəɹswˈAd hɪz fˈɑðəɹ tə pəɹmˈɪt hˌɪm tʊ əkˈʌmpᵊni mˌi ænd tə bəkˈʌm mI fˈɛlO stˈudᵊnt, bˌʌt ɪn vˈAn.
+prose/frankenstein	The materials at present within my command hardly appeared adequate to so arduous an undertaking, but I doubted not that I should ultimately succeed.	ðə mətˈɪɹiəlz æt pɹˈɛzᵊnt wɪðˈɪn mI kəmˈænd hˈɑɹdli əpˈɪɹd ˈædəkwət tə sˌO ˈɑɹʤəwəs ɐn ˈʌndəɹtˌAkɪŋ, bˌʌt ˌI dˈWTᵻd nˌɑt ðæt ˌI ʃˌʊd ˈʌltəmətli səksˈid.
+prose/frankenstein	Yet mine shall not be the submission of abject slavery.	jˈɛt mˈIn ʃˌæl nˌɑt bi ðə səbmˈɪʃən ʌv ˈæbʤˌɛkt slˈAvəɹi.
+prose/frankenstein	Immense and rugged mountains of ice often barred up my passage, and I often heard the thunder of the ground sea, which threatened my destruction.	ɪmˈɛns ænd ɹˈʌɡɪd mˈWntᵊnz ʌv ˈIs ˈɔfᵊn bˈɑɹd ˌʌp mI pˈæsɪʤ, ænd ˌI ˈɔfᵊn hˈɜɹd ðə θˈʌndəɹ ʌv ðə ɡɹˈWnd sˈi, wˌɪʧ θɹˈɛtnd mI dəstɹˈʌkʃən.
+prose/frankenstein	Clerval then put the following letter into my hands.	❓ ðˈɛn pˌʊt ðə fˈɑlOɪŋ lˈɛTəɹ ˈɪntu mI hˈændz.
+prose/frankenstein	The very winds whispered in soothing accents, and maternal Nature bade me weep no more.	ðə vˈɛɹi wˈɪndz wˈɪspəɹd ɪn sˈuðɪŋ ˈæksˌɛnts, ænd mətˈɜɹnᵊl nˈAʧəɹ bˈAd mˌi wˈip nˈO mˈɔɹ.
+prose/frankenstein	But even if I were condemned to suffer on the scaffold for the same crimes, I would not change places with such a wretch.”	bˌʌt ˈivən ɪf ˌI wɜɹ kəndˈɛmd tə sˈʌfəɹ ˌɔn ðə skˈæfəld fɔɹ ðə sˈAm kɹˈImz, ˌI wʊd nˌɑt ʧˈAnʤ plˈAsᵻz wɪð sˈʌʧ ɐ ɹˈɛʧ.”
+prose/frankenstein	Nothing, at this moment, could have given me greater pleasure than the arrival of my father.	nˈʌθɪŋ, æt ðɪs mˈOmᵊnt, kʊd hæv ɡˈɪvən mˌi ɡɹˈATəɹ plˈɛʒəɹ ðən ði əɹˈIvəl ʌv mI fˈɑðəɹ.
+prose/frankenstein	Felix replied in a cheerful accent, and the old man was recommencing his music when someone tapped at the door.	❓ ɹᵻplˈId ɪn ɐ ʧˈɪɹfᵊl ˈæksˌɛnt, ænd ði ˈOld mˈæn wʌz ɹˌikəmˈɛnsɪŋ hɪz mjˈuzɪk wˌɛn sˈʌmwˌʌn tˈæpt æt ðə dˈɔɹ.
+prose/frankenstein	After passing some months in London, we received a letter from a person in Scotland who had formerly been our visitor at Geneva.	ˈæftəɹ pˈæsɪŋ sˌʌm mˈʌnθs ɪn lˈʌndən, wi ɹəsˈivd ɐ lˈɛTəɹ fɹʌm ɐ pˈɜɹsᵊn ɪn skˈɑtlənd hˌu hæd fˈɔɹməɹli bɪn ˌWəɹ vˈɪzəTəɹ æt ʤənˈivə.
+prose/frankenstein	When I found so astonishing a power placed within my hands, I hesitated a long time concerning the manner in which I should employ it.	wˌɛn ˌI fˈWnd sˌO əstˈɑnɪʃɪŋ ɐ pˈWəɹ plˈAst wɪðˈɪn mI hˈændz, ˌI hˈɛzətˌATᵻd ɐ lˈɔŋ tˈIm kənsˈɜɹnɪŋ ðə mˈænəɹ ɪn wˌɪʧ ˌI ʃˌʊd ɪmplˈY ɪt.
+prose/frankenstein	But here were books, and here were men who had penetrated deeper and knew more.	bˌʌt hˈɪɹ wɜɹ bˈʊks, ænd hˈɪɹ wɜɹ mˈɛn hˌu hæd pˈɛnətɹˌATᵻd dˈipəɹ ænd nˈu mˈɔɹ.
+prose/frankenstein	It was surely that I might fulfil my destiny, which is now drawing to a close.	ˌɪt wʌz ʃˈʊɹli ðæt ˌI mˌIt fʊlfˈɪl mI dˈɛstəni, wˌɪʧ ɪz nˈW dɹˈYŋ tə ɐ klˈOz.
+prose/frankenstein	Clerval had never sympathised in my tastes for natural science; and his literary pursuits differed wholly from those which had occupied me.	❓ hæd nˈɛvəɹ sˈɪmpəθˌIzd ɪn mI tˈAsts fɔɹ nˈæʧəɹᵊl sˈIəns; ænd hɪz lˈɪTəɹˌɛɹi pəɹsˈuts dˈɪfəɹd hˈOlli fɹʌm ðOz wˌɪʧ hæd ˈɑkjəpˌId mˌi.
+prose/frankenstein	Waldman, whom I had never seen, as he had hitherto been out of town.	❓, hˈum ˌI hæd nˈɛvəɹ sˈin, æz hi hæd hˌɪðəɹtˈu bɪn ˈWt ʌv tˈWn.
+prose/frankenstein	I tried to calm Ernest; I enquired more minutely concerning my father, and here I named my cousin.	ˌI tɹˈId tə kˈɑm ˈɜɹnɪst; ˌI ɛŋkwˈIəɹd mˈɔɹ mInˈutli kənsˈɜɹnɪŋ mI fˈɑðəɹ, ænd hˈɪɹ ˌI nˈAmd mI kˈʌzᵊn.
+prose/frankenstein	I have lost my hopes of utility and glory; I have lost my friend.	ˌI hæv lˈɔst mI hˈOps ʌv jutˈɪləTi ænd ɡlˈɔɹi; ˌI hæv lˈɔst mI fɹˈɛnd.
+prose/frankenstein	The mild exhortations of the old man and the lively conversation of the loved Felix were not for me.	ðə mˈIld ˌɛɡzˌɔɹtˈAʃənz ʌv ði ˈOld mˈæn ænd ðə lˈIvli kˌɑnvəɹsˈAʃən ʌv ðə lˈʌvd ❓ wɜɹ nˌɑt fɔɹ mˌi.
+prose/frankenstein	Man, you shall repent of the injuries you inflict.”	mˈæn, ju ʃˌæl ɹəpˈɛnt ʌv ði ˈɪnʤəɹiz ju ɪnflˈɪkt.”
+prose/frankenstein	My father yielded at length to my desire to avoid society and strove by various arguments to banish my despair.	mˌI fˈɑðəɹ jˈildᵻd æt lˈɛŋθ tə mI dəzˈIəɹ tʊ əvˈYd səsˈIəTi ænd stɹˈOv bI vˈɛɹiəs ˈɑɹɡjəmənts tə bˈænɪʃ mI dəspˈɛɹ.
+prose/frankenstein	The guilty are allowed, by human laws, bloody as they are, to speak in their own defence before they are condemned.	ðə ɡˈɪlti ɑɹ əlˈWd, bI hjˈumən lˈɔz, blˈʌdi æz ðA ɑɹ, tə spˈik ɪn ðɛɹ ˈOn dəfˈɛns bəfˈɔɹ ðA ɑɹ kəndˈɛmd.
+prose/frankenstein	The light became more and more oppressive to me, and the heat wearying me as I walked, I sought a place where I could receive shade.	ðə lˈIt bəkˈAm mˈɔɹ ænd mˈɔɹ əpɹˈɛsɪv tə mˌi, ænd ðə hˈit wˈɪɹiɪŋ mˌi æz ˌI wˈɔkt, ˌI sˈɔt ɐ plˈAs wˌɛɹ ˌI kʊd ɹəsˈiv ʃˈAd.
+prose/frankenstein	This was a strange tale, but it did not shake my faith; and I replied earnestly, “You are all mistaken; I know the murderer.	ðˌɪs wʌz ɐ stɹˈAnʤ tˈAl, bˌʌt ɪt dˈɪd nˌɑt ʃˈAk mI fˈAθ; ænd ˌI ɹᵻplˈId ˈɜɹnəstli, “jˌu ɑɹ ˈɔl məstˈAkən; ˌI nˈO ðə mˈɜɹdəɹəɹ.
+prose/moby	Gurry, so called, is a term properly belonging to right whalemen, but sometimes incidentally used by the sperm fishermen.	ɡˈɜɹi, sˌO kˈɔld, ɪz ɐ tˈɜɹm pɹˈɑpəɹli bəlˈɔŋɪŋ tə ɹˈIt wˈAlmɛn, bˌʌt sˈʌmtˌImz ˌɪnsədˈɛntəli jˈuzd bI ðə spˈɜɹm fˈɪʃəɹmˌɛn.
+prose/moby	And so they’ll say in the resurrection, when they come to fish up this old mast, and find a doubloon lodged in it, with bedded oysters for the shaggy bark.	ˌænd sˌO ðAl sˈA ɪn ðə ɹˌɛzəɹˈɛkʃən, wˌɛn ðA kˈʌm tə fˈɪʃ ˌʌp ðɪs ˈOld mˈæst, ænd fˈInd ɐ dəblˈun lˈɑʤd ɪn ɪt, wɪð bˈɛdᵻd ˈYstəɹz fɔɹ ðə ʃˈæɡi bˈɑɹk.
+prose/moby	“Aye, and that’s because the lid there’s a sounding-board; and what in all things makes the sounding-board is this—there’s naught beneath.	“ˈI, ænd ðˈæts bəkˈʌz ðə lˈɪd ðɛɹz ɐ sˈWndɪŋbˌɔɹd; ænd wˌʌt ɪn ˈɔl θˈɪŋz mˌAks ðə sˈWndɪŋbˌɔɹd ɪz ðˈɪs—ðɛɹz nˈɔt bənˈiθ.
+prose/moby	The Captain came aboard last night.”	ðə kˈæptᵊn kˈAm əbˈɔɹd lˈæst nˈIt.”
+prose/moby	Delight is to him—a far, far upward, and inward delight—who against the proud gods and commodores of this earth, ever stands forth his own inexorable self.	dəlˈIt ɪz tə hˌɪm—ɐ fˈɑɹ, fˈɑɹ ˈʌpwəɹd, ænd ˈɪnwəɹd dəlˈIt—hˌu əɡˈɛnst ðə pɹˈWd ɡˈɑdz ænd kˈɑmədˌɔɹz ʌv ðɪs ˈɜɹθ, ˈɛvəɹ stˈændz fˈɔɹθ hɪz ˈOn ɪnˈɛksəɹəbᵊl sˈɛlf.
+prose/moby	Human madness is oftentimes a cunning and most feline thing.	hjˈumən mˈædnəs ɪz ˈɔfᵊntˌImz ɐ kˈʌnɪŋ ænd mˈOst fˈilˌIn θˈɪŋ.
+prose/moby	The fibres in the upper and lower layers, are long and horizontal; those of the middle one, very short, and running crosswise between the outside layers.	ðə fˈIbəɹz ɪn ði ˈʌpəɹ ænd lˈOəɹ lˈAəɹz, ɑɹ lˈɔŋ ænd hˌɔɹəzˈɑntᵊl; ðOz ʌv ðə mˈɪdᵊl wˈʌn, vˈɛɹi ʃˈɔɹt, ænd ɹˈʌnɪŋ kɹˈɔswˌIz bətwˈin ði ˌWtsˈId lˈAəɹz.
+prose/moby	“La! la!” she cried, “I thought something must be the matter.	“lˌɑ! lˌɑ!” ʃi kɹˈId, “ˌI θˈɔt sˈʌmθˌɪŋ mˈʌst bi ðə mˈæTəɹ.
+prose/moby	“I am, sir, if it should be positively indispensable to do so; not to be got rid of, that is; which I don’t take to be the fact.”	“ˌI æm, sˌɜɹ, ɪf ɪt ʃˌʊd bi pˈɑzəTəvli ˌɪndəspˈɛnsəbᵊl tə dˈu sˌO; nˌɑt tə bi ɡɑt ɹˈɪd ʌv, ðæt ɪz; wˌɪʧ ˌI dˈOnt tˈAk tə bi ðə fˈækt.”
+prose/moby	They fence with their long lower jaws, sometimes locking them together, and so striving for the supremacy like elks that warringly interweave their antlers.	ðˌA fˈɛns wɪð ðɛɹ lˈɔŋ lˈOəɹ ʤˈɔz, sˈʌmtˌImz lˈɑkɪŋ ðˌɛm təɡˈɛðəɹ, ænd sˌO stɹˈIvɪŋ fɔɹ ðə səpɹˈɛməsi lˈIk ˈɛlks ðæt ❓ ˌɪntəɹwˈiv ðɛɹ ˈæntləɹz.
+prose/moby	Father Mapple rose, and in a mild voice of unassuming authority ordered the scattered people to condense.	fˈɑðəɹ ❓ ɹˈOz, ænd ɪn ɐ mˈIld vˈYs ʌv ˌʌnəsˈumɪŋ əθˈɔɹəTi ˈɔɹdəɹd ðə skˈæTəɹd pˈipᵊl tə kəndˈɛns.
+prose/moby	“Blast it!”—but slipping backward on the deck, his uplifted eyes caught the flames; and immediately shifting his tone he cried—“The corpusants have mercy on us all!”	“blˈæst ɪt❓❓❓ bˌʌt slˈɪpɪŋ bˈækwəɹd ˌɔn ðə dˈɛk, hɪz ˌʌplˈɪftᵻd ˈIz kˈɔt ðə flˈAmz; ænd ɪmˈidiətli ʃˈɪftɪŋ hɪz tˈOn hi kɹˈId❓❓ ðə ❓ hæv mˈɜɹsi ˌɔn ˌʌs ˈɔl!”
+prose/moby	Some pretend to see a difference between the Greenland whale of the English and the right whale of the Americans.	sˌʌm pɹitˈɛnd tə sˈi ɐ dˈɪfəɹəns bətwˈin ðə ɡɹˈinlənd wˈAl ʌv ði ˈɪŋɡlɪʃ ænd ðə ɹˈIt wˈAl ʌv ði əmˈɛɹəkᵊnz.
+prose/moby	That, now, is what old Bowditch in his Epitome calls the zodiac, and what my almanac below calls ditto.	ðˈæt, nˈW, ɪz wˌʌt ˈOld ❓ ɪn hɪz əpˈɪTəmi kˈɔlz ðə zˈOdiˌæk, ænd wˌʌt mI ˈɔlmənˌæk bəlˈO kˈɔlz dˈɪTO.
+prose/moby	In thoughts of the visions of the night, I saw long rows of angels in paradise, each with his hands in a jar of spermaceti.	ɪn θˈɔts ʌv ðə vˈɪʒənz ʌv ðə nˈIt, ˌI sˈɔ lˈɔŋ ɹˈOz ʌv ˈAnʤəlz ɪn pˈɛɹədˌIs, ˈiʧ wɪð hɪz hˈændz ɪn ɐ ʤˈɑɹ ʌv spˌɜɹməsˈɛTi.
+prose/moby	I’ve changed my mind about that harpooneer.—I shan’t sleep with him.	ˌIv ʧˈAnʤd mI mˈInd əbˈWt ðˈæt ❓❓ ˈI ʃˌænt slˈip wɪð hˌɪm.
+prose/moby	“Well, Captain Bildad,” interrupted Peleg, “what d’ye say, what lay shall we give this young man?”	“wˈɛl, kˈæptᵊn ❓,” ˌɪntəɹˈʌptᵻd ❓, “wˌʌt ❓ˈi sˈA, wˌʌt lˈA ʃˌæl wi ɡˈɪv ðɪs jˈʌŋ mˈæn?”
+prose/moby	“Hold on, hold on, won’t ye?” cried Stubb to the body, “don’t be in such a devil of a hurry to sink!	“hˈOld ˌɔn, hˈOld ˌɔn, wOnt jˈi?” kɹˈId ❓ tə ðə bˈɑdi, “dˈOnt bi ɪn sˈʌʧ ɐ dˈɛvəl ʌv ɐ hˈɜɹi tə sˈɪŋk!
+prose/moby	Owing to the density of the crowd of reposing whales, more immediately surrounding the embayed axis of the herd, no possible chance of escape was at present afforded us.	ˈOwɪŋ tə ðə dˈɛnsəTi ʌv ðə kɹˈWd ʌv ɹᵻpˈOzɪŋ wˈAlz, mˈɔɹ ɪmˈidiətli səɹˈWndɪŋ ði əmbˈAd ˈæksɪs ʌv ðə hˈɜɹd, nˈO pˈɑsəbᵊl ʧˈæns ʌv əskˈAp wʌz æt pɹˈɛzᵊnt əfˈɔɹdᵻd ˌʌs.
+prose/moby	For the height of this sort of deliciousness is to have nothing but the blanket between you and your snugness and the cold of the outer air.	fˌɔɹ ðə hˈIt ʌv ðɪs sˈɔɹt ʌv dəlˈɪʃəsnəs ɪz tə hæv nˈʌθɪŋ bˌʌt ðə blˈæŋkət bətwˈin ju ænd jʊɹ snˈʌɡnəs ænd ðə kˈOld ʌv ði ˈWTəɹ ˈɛɹ.
+prose/moby	So, so; he travels fast, and I must down.	sˌO, sˌO; hi tɹˈævᵊlz fˈæst, ænd ˌI mˈʌst dˌWn.
+prose/moby	But war is pain, and hate is woe.	bˌʌt wˈɔɹ ɪz pˈAn, ænd hˈAt ɪz wˈO.
+prose/moby	Steering north-eastward from the Crozetts, we fell in with vast meadows of brit, the minute, yellow substance, upon which the Right Whale largely feeds.	stˈɪɹɪŋ nˌɔɹθˈistwəɹd fɹʌm ðə ❓, wi fˈɛl ˈɪn wɪð vˈæst mˈɛdOz ʌv bɹˈɪt, ðə mˈɪnət, jˈɛlO sˈʌbstəns, əpˈɑn wˌɪʧ ðə ɹˈIt wˈAl lˈɑɹʤli fˈidz.
+prose/moby	The burning ship drove on, as if remorselessly commissioned to some vengeful deed.	ðə bˈɜɹnɪŋ ʃˈɪp dɹˈOv ˌɔn, æz ɪf ɹəmˈɔɹsləsli kəmˈɪʃənd tə sˌʌm vˈɛnʤfəl dˈid.
+prose/moby	Hence the queer ways about him, though now some time from home.	hˈɛns ðə kwˈɪɹ wˈAz əbˈWt hˌɪm, ðˌO nˈW sˌʌm tˈIm fɹʌm hˈOm.
+prose/moby	O Nature, and O soul of man! how far beyond all utterance are your linked analogies! not the smallest atom stirs or lives on matter, but has its cunning duplicate in mind.”	ˈO nˈAʧəɹ, ænd ˈO sˈOl ʌv mˈæn! hˌW fˈɑɹ bijˈɑnd ˈɔl ˈʌTəɹəns ɑɹ jʊɹ lˈɪŋkt ənˈæləʤiz! nˌɑt ðə smˈɔlᵻst ˈæTəm stˈɜɹz ɔɹ lˈɪvz ˌɔn mˈæTəɹ, bˌʌt hæz ɪts kˈʌnɪŋ dˈupləkət ɪn mˈInd.”
+prose/moby	Like most sea-terms, this one is very happy and significant.	lˈIk mˈOst sˌitˈɜɹmz, ðɪs wˈʌn ɪz vˈɛɹi hˈæpi ænd səɡnˈɪfəkᵊnt.
+prose/moby	But I doubt not, that leathern tally, meant for man, was taken off in Heaven, when the white fowl flew to join the wing-folding, the invoking, and adoring cherubim!	bˌʌt ˌI dˈWt nˌɑt, ðˈæt lˈɛðəɹn tˈæli, mˈɛnt fɔɹ mˈæn, wʌz tˈAkən ˈɔf ɪn hˈɛvᵊn, wˌɛn ðə wˈIt fˈWl flˈu tə ʤˈYn ðə wˌɪŋfˈOldɪŋ, ði ɪnvˈOkɪŋ, ænd ədˈɔɹɪŋ ʧˈɛɹəbɪm!
+prose/moby	Seeing me so determined, he expressed his willingness to ship me.	sˈiɪŋ mˌi sˌO dətˈɜɹmənd, hi ɪkspɹˈɛst hɪz wˈɪlɪŋnəs tə ʃˈɪp mˌi.
+prose/moby	“Good! he will travel slower now ’tis night.	“ɡˈʊd! hi wɪl tɹˈævᵊl slˈOəɹ nˈW ”tˈiz nˈIt.
+prose/moby	With back to the stranger ship, and face set like a flint to his own, Ahab stood upright till alongside of the Pequod.	wˌɪð bˈæk tə ðə stɹˈAnʤəɹ ʃˈɪp, ænd fˈAs sˈɛt lˈIk ɐ flˈɪnt tə hɪz ˈOn, ❓ stˈʊd ˈʌpɹˌIt tˈɪl əlˌɔŋsˈId ʌv ðə ❓.
+prose/moby	Scroll-wise coiled forwards beneath the body, and then rapidly sprung backwards, it is this which gives that singular darting, leaping motion to the monster when furiously swimming.	skɹˈOlwˌIz kˈYld fˈɔɹwəɹdz bənˈiθ ðə bˈɑdi, ænd ðˈɛn ɹˈæpədli spɹˈʌŋ bˈækwəɹdz, ɪt ɪz ðɪs wˌɪʧ ɡˈɪvz ðˈæt sˈɪŋɡjələɹ dˈɑɹTɪŋ, lˈipɪŋ mˈOʃən tə ðə mˈɑnstəɹ wˌɛn fjˈʊɹiəsli swˈɪmɪŋ.
+prose/moby	Look not too long in the face of the fire, O man!	lˈʊk nˌɑt tˈu lˈɔŋ ɪn ðə fˈAs ʌv ðə fˈIəɹ, ˈO mˈæn!
+prose/moby	Here!” whipping out the sharp knife from his girdle; “every mother’s son of ye draw his knife, and pull with the blade between his teeth.	hˈɪɹ!” wˈɪpɪŋ ˈWt ðə ʃˈɑɹp nˈIf fɹʌm hɪz ɡˈɜɹdᵊl; “ˈɛvəɹi mˈʌðəɹz sˈʌn ʌv ji dɹˈɔ hɪz nˈIf, ænd pˈʊl wɪð ðə blˈAd bətwˈin hɪz tˈiθ.
+prose/moby	There are those sharks now over the side, don’t you see they prefer it tough and rare?	ðˌɛɹ ɑɹ ðOz ʃˈɑɹks nˈW ˈOvəɹ ðə sˈId, dˈOnt ju sˈi ðA pɹifˈɜɹ ɪt tˈʌf ænd ɹˈɛɹ?
+prose/moby	Some hands now jumped into a boat alongside, and pushed a little off from the ship.	sˌʌm hˈændz nˈW ʤˈʌmpt ˈɪntu ɐ bˈOt əlˌɔŋsˈId, ænd pˈʊʃt ɐ lˈɪTᵊl ˈɔf fɹʌm ðə ʃˈɪp.
+prose/moby	“In good time, the Town-Ho reached her port—a savage, solitary place—where no civilized creature resided.	“ɪn ɡˈʊd tˈIm, ðə tˈWnhˌO ɹˈiʧt hɜɹ pˈɔɹt—ɐ sˈævɪʤ, sˈɑlətˌɛɹi plˈAs—wˌɛɹ nˈO sˈɪvəlˌIzd kɹˈiʧəɹ ɹəzˈIdᵻd.
+prose/moby	“Wall,” said the landlord, fetching a long breath, “that’s a purty long sarmon for a chap that rips a little now and then.	“wˈɔl,” sˈɛd ðə lˈændlˌɔɹd, fˈɛʧɪŋ ɐ lˈɔŋ bɹˈɛθ, “ðˈæts ɐ pˈɜɹTi lˈɔŋ ❓ fɔɹ ɐ ʧˈæp ðæt ɹˈɪps ɐ lˈɪTᵊl nˈW ænd ðˈɛn.
+prose/moby	Caw! caw! caw! caw! caw! caw!	kˈɔ! kˈɔ! kˈɔ! kˈɔ! kˈɔ! kˈɔ!
+prose/moby	A touch, and Starbuck may survive to hug his wife and child again.—Oh Mary!	ɐ tˈʌʧ, ænd ❓ mˈA səɹvˈIv tə hˈʌɡ hɪz wˈIf ænd ʧˈIld əɡˈɛn❓ ˈO mˈɛɹi!
+prose/moby	Aye, aye,” cried Queequeg, and seizing the carpenter’s heavy hatchet, he leaned out of a porthole, and steel to iron, began slashing at the largest fluke-chains.	ˈI, ˈI,” kɹˈId ❓, ænd sˈizɪŋ ðə kˈɑɹpəntəɹz hˈɛvi hˈæʧət, hi lˈind ˈWt ʌv ɐ pˈɔɹthˌOl, ænd stˈil tʊ ˈIəɹn, bəɡˈæn slˈæʃɪŋ æt ðə lˈɑɹʤᵻst flˌukʧˈAnz.
+prose/moby	The largest, a middle one, is in width something less than three feet, and in depth more than four.	ðə lˈɑɹʤᵻst, ɐ mˈɪdᵊl wˈʌn, ɪz ɪn wˈɪdθ sˈʌmθˌɪŋ lˈɛs ðən θɹˈi fˈit, ænd ɪn dˈɛpθ mˈɔɹ ðən fˈɔɹ.
+prose/moby	In three minutes, a whole mile of shoreless ocean was between Pip and Stubb.	ɪn θɹˈi mˈɪnəts, ɐ hˈOl mˈIl ʌv ʃˈɔɹləs ˈOʃən wʌz bətwˈin pˈɪp ænd ❓.
+prose/moby	I opine, that it is plainly traceable to the first arrival of the Greenland whaling ships in London, more than two centuries ago.	ˌI OpˈIn, ðæt ɪt ɪz plˈAnli tɹˈAsəbᵊl tə ðə fˈɜɹst əɹˈIvəl ʌv ðə ɡɹˈinlənd wˈAlɪŋ ʃˈɪps ɪn lˈʌndən, mˈɔɹ ðən tˈu sˈɛnʧəɹiz əɡˈO.
+prose/moby	Who had darted that stone lance?	hˌu hæd dˈɑɹTᵻd ðˈæt stˈOn lˈæns?
+prose/moby	Besides, they would exchange the whaling news, and have an agreeable chat.	bəsˈIdz, ðA wʊd ɪksʧˈAnʤ ðə wˈAlɪŋ nˈuz, ænd hæv ɐn əɡɹˈiəbəl ʧˈæt.
+prose/moby	Look now at the wondrous traditional story of how this island was settled by the red-men.	lˈʊk nˈW æt ðə wˈʌndɹəs tɹədˈɪʃᵊnəl stˈɔɹi ʌv hˌW ðɪs ˈIlənd wʌz sˈɛTᵊld bI ðə ɹˌɛdmˈɛn.
+prose/moby	A dreadful storm comes on, the ship is like to break.	ɐ dɹˈɛdfᵊl stˈɔɹm kˈʌmz ˌɔn, ðə ʃˈɪp ɪz lˈIk tə bɹˈAk.
+prose/moby	And this is the Bibliographical system here adopted; and it is the only one that can possibly succeed, for it alone is practicable.	ˌænd ðɪs ɪz ðə bˌɪbliəɡɹˈæfəkᵊl sˈɪstəm hˈɪɹ ədˈɑptᵻd; ænd ɪt ɪz ði ˈOnli wˈʌn ðæt kæn pˈɑsəbli səksˈid, fɔɹ ɪt əlˈOn ɪz pɹˈæktəkəbᵊl.
+prose/moby	We must watch for a breach in the living wall that hemmed us in; the wall that had only admitted us in order to shut us up.	wˌi mˈʌst wˈɑʧ fɔɹ ɐ bɹˈiʧ ɪn ðə lˈɪvɪŋ wˈɔl ðæt hˈɛmd ˌʌs ˈɪn; ðə wˈɔl ðæt hæd ˈOnli ədmˈɪTᵻd ˌʌs ɪn ˈɔɹdəɹ tə ʃˈʌt ˌʌs ˌʌp.
+prose/moby	Almost invariably it is all over obliquely crossed and re-crossed with numberless straight marks in thick array, something like those in the finest Italian line engravings.	ˈɔlmOst ˌɪnvˈɛɹiəbli ɪt ɪz ˈɔl ˈOvəɹ əblˈikli kɹˈɔst ænd ɹˌikɹˈɔst wɪð nˈʌmbəɹləs stɹˈAt mˈɑɹks ɪn θˈɪk əɹˈA, sˈʌmθˌɪŋ lˈIk ðOz ɪn ðə fˈInᵻst ɪtˈæljən lˈIn ɪnɡɹˈAvɪŋz.
+prose/moby	I was reinforced in this opinion by seeing that it was the production of one “Fitz Swackhammer.”	ˌI wʌz ɹˌiənfˈɔɹst ɪn ðɪs əpˈɪnjᵊn bI sˈiɪŋ ðæt ɪt wʌz ðə pɹədˈʌkʃən ʌv wˈʌn “fˈɪts ❓.”
+prose/moby	Again the phantom went down, but on re-appearing once more, with a stiletto-like cry that startled every man from his nod, the negro yelled out—“There! there again! there she breaches! right ahead!	əɡˈɛn ðə fˈæntəm wˈɛnt dˌWn, bˌʌt ˌɔn ɹˌiəpˈɪɹɪŋ wˈʌns mˈɔɹ, wɪð ɐ stəlˈɛTOlˌIk kɹˈI ðæt stˈɑɹTᵊld ˈɛvəɹi mˈæn fɹʌm hɪz nˈɑd, ðə nˈiɡɹO jˈɛld ˈWt❓❓ ðˈɛɹ! ðɛɹ əɡˈɛn! ðɛɹ ʃi bɹˈiʧᵻz! ɹˈIt əhˈɛd!
+prose/moby	He really did this in not only a civil but a really kind and charitable way.	hˌi ɹˈiᵊli dˈɪd ðɪs ɪn nˌɑt ˈOnli ɐ sˈɪvəl bˌʌt ɐ ɹˈiᵊli kˈInd ænd ʧˈɛɹəTəbᵊl wˈA.
+prose/moby	The loose coils rapidly straightened out in a long dragging line astern, and then, instantly, the reel began to whirl.	ðə lˈus kˈYlz ɹˈæpədli stɹˈAtᵊnd ˈWt ɪn ɐ lˈɔŋ dɹˈæɡɪŋ lˈIn əstˈɜɹn, ænd ðˈɛn, ˈɪnstəntli, ðə ɹˈil bəɡˈæn tə wˈɜɹl.
+prose/moby	It seemed as though, by some nameless, interior volition, he would fain have shocked into them the same fiery emotion accumulated within the Leyden jar of his own magnetic life.	ˌɪt sˈimd æz ðˌO, bI sˌʌm nˈAmləs, ɪntˈɪɹiəɹ vOlˈɪʃən, hi wʊd fˈAn hæv ʃˈɑkt ˈɪntu ðˌɛm ðə sˈAm fˈIəɹi əmˈOʃən əkjˈumjəlˌATᵻd wɪðˈɪn ðə ❓ ʤˈɑɹ ʌv hɪz ˈOn mæɡnˈɛTɪk lˈIf.
+prose/moby	Whereas, we have already seen, that the tape-measure gives seventy-two feet for the skeleton of a large sized modern whale.	wəɹˈæz, wi hæv ˌɔlɹˈɛdi sˈin, ðæt ðə tˌApmˈɛʒəɹ ɡˈɪvz sˈɛvəntitˌu fˈit fɔɹ ðə skˈɛlətᵊn ʌv ɐ lˈɑɹʤ sˈIzd mˈɑdəɹn wˈAl.
+prose/moby	To escape his terrible flailings, I seized hold of my harpoon-pole sticking in him, and for a moment clung to that like a sucking fish.	tʊ əskˈAp hɪz tˈɛɹəbᵊl flˈAlɪŋz, ˌI sˈizd hˈOld ʌv mI hˌɑɹpˈunpˌOl stˈɪkɪŋ ɪn hˌɪm, ænd fɔɹ ɐ mˈOmᵊnt klˈʌŋ tə ðˈæt lˈIk ɐ sˈʌkɪŋ fˈɪʃ.
+prose/moby	“I say, Queequeg! why don’t you speak?	“ˌI sˈA, ❓! wˌI dˈOnt ju spˈik?
+prose/moby	“Am I a cannon-ball, Stubb,” said Ahab, “that thou wouldst wad me that fashion?	“æm ˌI ɐ kˈænənbˌɔl, ❓,” sˈɛd ❓, “ðæt ðˈW wʊdst wˈɑd mˌi ðæt fˈæʃən?
+prose/moby	This vigilance was not long without reward.	ðˌɪs vˈɪʤələns wʌz nˌɑt lˈɔŋ wɪðˈWt ɹəwˈɔɹd.
+prose/moby	“Look ye; when Captain Ahab is all right, then this left arm of mine will be all right; not before.”	“lˈʊk jˈi; wˌɛn kˈæptᵊn ❓ ɪz ˈɔl ɹˈIt, ðˈɛn ðɪs lˈɛft ˈɑɹm ʌv mˈIn wɪl bi ˈɔl ɹˈIt; nˌɑt bəfˈɔɹ.”
+prose/moby	Finally: It was stated at the outset, that this system would not be here, and at once, perfected.	fˈInᵊli: ˌɪt wʌz stˈATᵻd æt ði ˈWtsˌɛt, ðæt ðɪs sˈɪstəm wʊd nˌɑt bi hˈɪɹ, ænd æt wˈʌns, pəɹfˈɛktᵻd.
+prose/moby	“Did’st thou cross his wake again?”	“dˈɪdztˌi ðˈW kɹˈɔs hɪz wˈAk əɡˈɛn?”
+prose/moby	Here are my razors—the best of steel; here, and make the barbs sharp as the needle-sleet of the Icy Sea.”	hˈɪɹ ɑɹ mI ɹˈAzəɹz—ðə bˈɛst ʌv stˈil; hˈɪɹ, ænd mˌAk ðə bˈɑɹbz ʃˈɑɹp æz ðə nˈidᵊlslˌit ʌv ði ˈIsi sˈi.”
+prose/moby	Dashing his forehead against her hull, he so stove her in, that in less than “ten minutes” she settled down and fell over.	dˈæʃɪŋ hɪz fˈɔɹhˌɛd əɡˈɛnst hɜɹ hˈʌl, hi sˌO stˈOv hɜɹ ˈɪn, ðæt ɪn lˈɛs ðən “tˈɛn mˈɪnəts” ʃi sˈɛTᵊld dˌWn ænd fˈɛl ˈOvəɹ.
+prose/moby	Nor was the pulpit itself without a trace of the same sea-taste that had achieved the ladder and the picture.	nˈɔɹ wʌz ðə pˈʌlpət ɪtsˈɛlf wɪðˈWt ɐ tɹˈAs ʌv ðə sˈAm sˌitˈAst ðæt hæd əʧˈivd ðə lˈædəɹ ænd ðə pˈɪkʧəɹ.
+prose/moby	From that hour I clove to Queequeg like a barnacle; yea, till poor Queequeg took his last long dive.	fɹˌʌm ðˈæt ˈWəɹ ˌI klˈOv tə ❓ lˈIk ɐ bˈɑɹnəkᵊl; jˈA, tˈɪl pˈʊɹ ❓ tˈʊk hɪz lˈæst lˈɔŋ dˈIv.
+prose/moby	I protested my innocence of these things.	ˌI pɹˈOtˌɛstᵻd mI ˈɪnəsᵊns ʌv ðiz θˈɪŋz.
+prose/moby	There’s a soft shower to leeward.	ðˌɛɹz ɐ sˈɔft ʃˈWəɹ tə lˈiwəɹd.
