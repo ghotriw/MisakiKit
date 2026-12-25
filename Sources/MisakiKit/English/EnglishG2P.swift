@@ -66,7 +66,7 @@ final public class EnglishG2P {
     let tokenizer: any EnglishTokenizer
     switch tagger {
     case .system: tokenizer = SystemTokenizer()
-    case .bundled: tokenizer = try BundledTokenizer()
+    case .bundled: tokenizer = try BundledTokenizer(british: british)
     }
     self.init(british: british, tokenizer: tokenizer, unk: unk, fallback: fallback)
   }

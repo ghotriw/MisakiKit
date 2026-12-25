@@ -4,9 +4,12 @@ import NaturalLanguage
 struct BundledTokenizer: EnglishTokenizer {
   let recognizesNumericTokens = true
   private let tagger: PerceptronTagger
+  private let isPlainWord: (String) -> Bool
 
-  init() throws {
+  init(british: Bool = false) throws {
     tagger = try PerceptronTagger.shared.get()
+    let golds = PronunciationDictionary.shared(british: british).golds
+    isPlainWord = { golds[$0] == nil && golds[$0.lowercased()] != nil }
   }
 
   // Preserve original string indices and whitespace for pronunciation annotations and timing.
@@ -88,11 +91,11 @@ struct BundledTokenizer: EnglishTokenizer {
         AbbreviationRules.apply(to: token, preceding: tokens[start...].dropLast(), following: text[index...])
       }
       if token.endsSentence || (tag == .punctuation && ".!?".contains(first)) {
-        tagger.classify(tokens[start...])
+        tagger.classify(tokens[start...], isPlainWord: isPlainWord)
         start = tokens.count
       }
     }
-    tagger.classify(tokens[start...])
+    tagger.classify(tokens[start...], isPlainWord: isPlainWord)
     return tokens
   }
 }

@@ -118,3 +118,33 @@ func articlesContinueThePhrase(bundled: Bool) throws {
   #expect(g2p.phonemize(text: "He has a...").0.contains(" hæz "))
   #expect(g2p.phonemize(text: "It could be a... surprise").0.contains(" bi "))
 }
+
+/// Capitals can stress a word or fill a headline. They must not turn common words into acronyms.
+@Test(arguments: [false, true])
+func wordsInCapitalsAreNotSpelledOut(bundled: Bool) throws {
+  for british in [false, true] {
+    let g2p = try engine(bundled, british: british)
+    func plain(_ text: String) -> String { g2p.phonemize(text: text).0.filter { !"ˈˌ".contains($0) } }
+    for text in ["What are you doing?", "We will go with them.", "She said that they were here.", "You have what I had."] {
+      #expect(plain(text.uppercased()) == plain(text), "\(text)")
+    }
+    #expect(plain("You ARE right, do NOT touch it.") == plain("You are right, do not touch it."))
+  }
+}
+
+@Test(arguments: [false, true])
+func acronymsAreStillSpelledOut(bundled: Bool) throws {
+  let g2p = try engine(bundled)
+  var acronyms = [("BBC", "bˌibˌisˈi"), ("UK", "jˌukˈA"), ("USA", "jˌuˌɛsˈA"), ("US", "jˌuˈɛs"), ("FBI", "ˌɛfbˌiˈI"),
+                  ("CEO", "sˌiˌiˈO"), ("HR", "ˌAʧˈɑɹ")]
+  if bundled {
+    // The system tagger does not see names here. "aws" and "gis" also look like plurals of dictionary words.
+    acronyms += [("IT", "ˌItˈi"), ("ACH", "ˌAsˌiˈAʧ"), ("AWS", "ˌAdˌʌbᵊljuˈɛs"), ("GIS", "ʤˌiˌIˈɛs"), ("SOS", "ˌɛsˌOˈɛs"),
+                 ("AT&T", "ˌAtˈi ænd tˈi")]
+  }
+  for (acronym, letters) in acronyms {
+    for text in ["The \(acronym) is here.", "WHAT IS THE \(acronym)?"] {
+      #expect(g2p.phonemize(text: text).0.contains(letters), "\(text)")
+    }
+  }
+}

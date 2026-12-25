@@ -48,7 +48,8 @@ struct PerceptronTagger: Sendable {
     }
   }
 
-  func classify(_ tokens: ArraySlice<MToken>) {
+  /// - Parameter isPlainWord: whether a word in capitals is an ordinary word, and not another one such as "US" or "IT".
+  func classify(_ tokens: ArraySlice<MToken>, isPlainWord: (String) -> Bool) {
     guard !tokens.isEmpty else { return }
     let words = tokens.map { token -> String in
       let word = token.text
@@ -57,10 +58,22 @@ struct PerceptronTagger: Sendable {
       if token.tag == .number { return "!DIGITS" }
       return word.lowercased()
     }
+    // Such capitals are a part of a name: "AT&T".
+    func isJoinedToSymbol(_ i: Int) -> Bool {
+      let next = tokens.startIndex + i + 1
+      return next < tokens.endIndex && tokens[next - 1].whitespace.isEmpty && Lexicon.symbolSet[tokens[next].text] != nil
+    }
     let context = ["-START-", "-START2-"] + words + ["-END-", "-END2-"]
     var prev = "-START-", prev2 = "-START2-"
     for (i, token) in tokens.enumerated() {
       var tag = predict(token.text, context, i + 2, prev, prev2)
+      // Capitals alone make a word look like a name ("WHAT ARE YOU"). Ask about its usual spelling, and
+      // believe the answer only for word classes that acronyms do not have.
+      if tag.hasPrefix("NNP"), token.text.count > 1, token.text.allSatisfy(\.isUppercase), isPlainWord(token.text),
+         !isJoinedToSymbol(i) {
+        let usual = predict(token.text.lowercased(), context, i + 2, prev, prev2)
+        if !["NN", "JJ", "FW", "CD"].contains(where: usual.hasPrefix) { tag = usual }
+      }
       // A single capital at the end of a phrase is a label ("Plan A").
       // A determiner requires a following nominal.
       if tag == "DT", token.text.count == 1, token.text.first?.isUppercase == true,
