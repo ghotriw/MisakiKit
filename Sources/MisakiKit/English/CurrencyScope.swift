@@ -1,0 +1,67 @@
+/// Decides which numbers a currency sign applies to, while `retokenize` walks over the tokens of a text.
+///
+/// A sign belongs to one amount ("$5, 10 people"), or to both ends of a range ("$5-10").
+struct CurrencyScope {
+  static let dashes: Set<String> = ["-", "‐", "‑", "–", "—"]
+
+  private let tokens: [MToken]
+  private var sign: String?
+  private var isRange = false  // the sign waits for the second end of a range
+
+  init(tokens: [MToken]) {
+    self.tokens = tokens
+  }
+
+  /// Whether a sign still waits for an amount.
+  var isOpen: Bool { sign != nil }
+
+  mutating func open(_ sign: String) {
+    self.sign = sign
+    isRange = false
+  }
+
+  /// Outside a range a dash is a pause, except for the minus of "$-5".
+  mutating func passDash(_ dash: MToken, at i: Int) {
+    if Self.dashes.contains(dash.text), !isRange, !isMinus(dash, at: i) { sign = nil }
+  }
+
+  /// A sign without an amount does not cross a pause: "The symbol is $. 10 people came."
+  mutating func passPunctuation(_ text: String) {
+    if !Self.dashes.contains(text), text.contains(where: EnglishG2P.nonQuotePunctuations.contains) { sign = nil }
+  }
+
+  /// Returns the sign if `part` of the token at `i` completes an amount.
+  mutating func take(for part: MToken, at i: Int, isAmountEnd: Bool) -> String? {
+    guard Self.isNumeric(part) else {
+      sign = nil
+      return nil
+    }
+    guard isAmountEnd, i + 1 == tokens.count || !Self.isNumeric(tokens[i + 1]) else { return nil }
+    let taken = sign
+    // A spaced em dash separates phrases: "It costs $5 — 10 people came."
+    isRange = i + 2 < tokens.count && Self.isNumeric(tokens[i + 2])
+      && Self.dashes.contains(tokens[i + 1].text) && (tokens[i + 1].text != "—" || part.whitespace.isEmpty)
+    if !isRange { sign = nil }
+    return taken
+  }
+
+  /// The part of a token that takes the currency: "k" in "$100k", but "20" in "$20'll".
+  static func amountEnd(of parts: [MToken]) -> Int {
+    let last = parts.count - 1
+    let isContraction = last >= 2 && EnglishG2P.isApostrophe(parts[last - 1].text) && parts[last].text.allSatisfy(\.isLetter)
+    return isContraction ? last - 2 : last
+  }
+
+  private func isMinus(_ dash: MToken, at i: Int) -> Bool {
+    let followsSign = i > 0 && tokens[i - 1].whitespace.isEmpty && Lexicon.currencies[tokens[i - 1].text] != nil
+    return (dash.text == "-" || (dash.text == "–" && followsSign)) && dash.whitespace.isEmpty
+      && i + 1 < tokens.count && Self.isNumeric(tokens[i + 1])
+  }
+
+  // The system tagger labels "4.99", "1,250" and "1'000" as other words, so check the text as well.
+  private static func isNumeric(_ token: MToken) -> Bool {
+    if token.tag == .number { return true }
+    return token.text.contains(where: \.isNumber)
+      && token.text.allSatisfy { $0.isNumber || $0 == "," || $0 == "." || EnglishG2P.isApostrophe(String($0)) }
+  }
+}

@@ -438,15 +438,7 @@ final public class EnglishG2P {
     case compound([MToken])
   }
 
-  // The system tagger labels "4.99", "1,250" and "1'000" as other words, so check the text as well.
-  private static func isNumeric(_ token: MToken) -> Bool {
-    if token.tag == .number { return true }
-    return token.text.contains(where: \.isNumber) && token.text.allSatisfy { $0.isNumber || $0 == "," || $0 == "." || isApostrophe(String($0)) }
-  }
-
-  private static let dashes: Set<String> = ["-", "‐", "‑", "–", "—"]
-
-  private static func isApostrophe(_ text: String) -> Bool {
+  static func isApostrophe(_ text: String) -> Bool {
     ["'", "\u{2018}", "\u{2019}"].contains(text)
   }
 
@@ -456,8 +448,7 @@ final public class EnglishG2P {
   
   func retokenize(_ tokens: [MToken], in text: String) -> [Word] {
     var words: [Word] = []
-    var currency: String? = nil
-    var isRange = false  // `currency` waits for the second end of a range
+    var currency = CurrencyScope(tokens: tokens)
     
     for (i, token) in tokens.enumerated() {
       let needsSplit = (token.`_`.alias == nil && token.phonemes == nil)
@@ -481,25 +472,16 @@ final public class EnglishG2P {
         subtokens = [token]
       }
       subtokens.last?.whitespace = token.whitespace
-      // The sub-token that takes the currency: "k" in "$100k", but "20" in "$20'll".
-      var amountEnd = subtokens.count - 1
-      if amountEnd >= 2, Self.isApostrophe(subtokens[amountEnd - 1].text), subtokens[amountEnd].text.allSatisfy(\.isLetter) {
-        amountEnd -= 2
-      }
+      let amountEnd = CurrencyScope.amountEnd(of: subtokens)
           
       for j in 0..<subtokens.count {
         let token = subtokens[j]
-
-        // Outside a range a dash is a pause, except for the minus of "$-5".
-        let followsSign = i > 0 && tokens[i - 1].whitespace.isEmpty && Lexicon.currencies[tokens[i - 1].text] != nil
-        let isMinus = (token.text == "-" || (token.text == "–" && followsSign)) && token.whitespace.isEmpty && i + 1 < tokens.count && Self.isNumeric(tokens[i + 1])
-        if Self.dashes.contains(token.text), !isRange, !isMinus { currency = nil }
+        currency.passDash(token, at: i)
       
         if token.`_`.alias != nil || token.phonemes != nil {
           // Do nothing at his point
         } else if Lexicon.currencies[token.text] != nil {
-          currency = token.text
-          isRange = false
+          currency.open(token.text)
           token.phonemes = ""
           token.`_`.rating = 4
         } else if token.text == "/", token.whitespace.isEmpty || j + 1 < subtokens.count,
@@ -518,7 +500,7 @@ final public class EnglishG2P {
                   let next = tokens[i + 1].text.first, next.isLetter || next.isNumber {
           // Prefixes such as "non-" and "re-" have entries of their own. Inside a compound the same letters
           // are another word ("coup-de-grace").
-          let startsCompound = i < 2 || !tokens[i - 2].whitespace.isEmpty || !Self.dashes.contains(tokens[i - 2].text)
+          let startsCompound = i < 2 || !tokens[i - 2].whitespace.isEmpty || !CurrencyScope.dashes.contains(tokens[i - 2].text)
           if startsCompound, case .compound(let parts)? = words.last, parts.count == 1, lexicon.isPrefix(parts[0].text) {
             parts[0].`_`.alias = parts[0].text + "-"
           }
@@ -534,20 +516,10 @@ final public class EnglishG2P {
           } else {
             token.phonemes = token.text.filter { EnglishG2P.punctuactions.contains($0) }
           }
-          // A sign without an amount does not cross a pause: "The symbol is $. 10 people came."
-          if !Self.dashes.contains(token.text), token.text.contains(where: EnglishG2P.nonQuotePunctuations.contains) { currency = nil }
+          currency.passPunctuation(token.text)
           token.`_`.rating = 4
-        } else if currency != nil {
-          if !Self.isNumeric(token) {
-            currency = nil
-          } else if j == amountEnd && (i + 1 == tokens.count || !Self.isNumeric(tokens[i + 1])) {
-            token.`_`.currency = currency
-            // The sign belongs to one amount, or to both ends of a range such as "$5-10" or "$5 – 10".
-            // A spaced em dash separates phrases: "It costs $5 — 10 people came."
-            isRange = i + 2 < tokens.count && Self.isNumeric(tokens[i + 2])
-              && Self.dashes.contains(tokens[i + 1].text) && (tokens[i + 1].text != "—" || token.whitespace.isEmpty)
-            if !isRange { currency = nil }
-          }
+        } else if currency.isOpen {
+          token.`_`.currency = currency.take(for: token, at: i, isAmountEnd: j == amountEnd)
         } else if j > 0 && j < subtokens.count - 1 && token.text == "2" {
           let prev = subtokens[j - 1].text
           let next = subtokens[j + 1].text
