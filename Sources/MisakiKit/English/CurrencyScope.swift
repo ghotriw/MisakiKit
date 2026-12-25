@@ -20,9 +20,10 @@ struct CurrencyScope {
     isRange = false
   }
 
-  /// Outside a range a dash is a pause, except for the minus of "$-5".
+  /// Outside a range a dash is a pause, except for the minus of "$-5" and "$ -5".
   mutating func passDash(_ dash: MToken, at i: Int) {
-    if Self.dashes.contains(dash.text), !isRange, !isMinus(dash, at: i) { sign = nil }
+    guard Self.dashes.contains(dash.text), !isRange, !isNegativeSign(at: i) else { return }
+    if dash.text != "-" || !dash.whitespace.isEmpty || !isAmount(at: i + 1) { sign = nil }
   }
 
   /// A sign without an amount does not cross a pause: "The symbol is $. 10 people came."
@@ -68,12 +69,6 @@ struct CurrencyScope {
   }
 
   private func isSign(_ token: MToken) -> Bool { Lexicon.currencies[token.text] != nil }
-
-  private func isMinus(_ dash: MToken, at i: Int) -> Bool {
-    let followsSign = i > 0 && tokens[i - 1].whitespace.isEmpty && isSign(tokens[i - 1])
-    return (dash.text == "-" || (dash.text == "–" && followsSign)) && dash.whitespace.isEmpty
-      && i + 1 < tokens.count && Self.isNumeric(tokens[i + 1])
-  }
 
   /// Next to a sign, "100k" and "5m" are amounts too. The system tagger often labels them as other words.
   private func isAmount(at i: Int) -> Bool {

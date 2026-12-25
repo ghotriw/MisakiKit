@@ -105,7 +105,8 @@ func pricesWithALetterSuffix(bundled: Bool) throws {
     for (amount, words) in [
       ("$100k", "wˈʌn hˈʌndɹəd kˈA dˈɑləɹz"), ("$5m", "fˈIv ˈɛm dˈɑləɹz"), ("$1.5M", "wˈʌn pYnt fˈIv ˈɛm dˈɑləɹz"),
       ("-$100k", "mˈInəs wˈʌn hˈʌndɹəd kˈA dˈɑləɹz"), ("$-100k", "mˈInəs wˈʌn hˈʌndɹəd kˈA dˈɑləɹz"),
-      ("\u{2212}$5m", "mˈInəs fˈIv ˈɛm dˈɑləɹz"), ("-$.50", "mˈInəs fˈɪfti sˈɛnts")
+      ("$-5m", "mˈInəs fˈIv ˈɛm dˈɑləɹz"), ("\u{2212}$5m", "mˈInəs fˈIv ˈɛm dˈɑləɹz"),
+      ("$\u{2212}5m", "mˈInəs fˈIv ˈɛm dˈɑləɹz"), ("-$.50", "mˈInəs fˈɪfti sˈɛnts")
     ] {
       let text = sentence.replacing("*", with: amount)
       let actual = g2p.phonemize(text: text).0
