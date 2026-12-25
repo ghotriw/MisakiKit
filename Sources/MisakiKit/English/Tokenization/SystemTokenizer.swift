@@ -52,6 +52,8 @@ final class SystemTokenizer: EnglishTokenizer {
     }
 
     Self.recoverWordClasses(mutableTokens, in: text)
+    // The tagger takes "%", "&" and "@" for punctuation, which is silent. They are read as words.
+    for token in mutableTokens where Lexicon.symbolSet[token.text] != nil { token.tag = .otherWord }
     // NLTagger may already have grouped some or all of a time. Merge only
     // complete spans so adjacent punctuation and the final whitespace survive.
     var result: [MToken] = []

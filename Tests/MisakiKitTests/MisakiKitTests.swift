@@ -105,11 +105,27 @@ private struct GoldenSentence: Decodable {
         expected[i][1] = .string(phones.split(separator: " ").joined(separator: " "))
       }
     }
+    // 1.0.5 dropped "%", "&" and "@". They are words now, and join the tokens that they touch.
+    for (parts, reading) in Self.spokenSymbols["\(id)/\(acc)"] ?? [] {
+      if let i = expected.indices.first(where: { expected[$0...].prefix(parts.count).map { $0[0].string } == parts }) {
+        expected.replaceSubrange(i..<(i + parts.count), with: [[.string(parts.joined()), .string(reading), .int(3)]])
+      }
+    }
     for (word, reading) in Self.correctedReadings["\(id)/\(acc)"] ?? [] {
       if let i = expected.firstIndex(where: { $0[0].string == word }) { expected[i][1] = .string(reading) }
     }
     return expected
   }
+
+  /// "org" is missing from the British dictionary.
+  static let spokenSymbols: [String: [([String], String)]] = [
+    "h011/us": [(["45", "%"], "fˈɔɹTi fˈIv pəɹsˈɛnt")],
+    "h011/gb": [(["45", "%"], "fˈɔːti fˈIv pəsˈɛnt")],
+    "h073/us": [(["anna", "@", "example.org"], "ˈɑnə æt ɪɡzˈæmpəl ˈɔɹɡ")],
+    "h073/gb": [(["anna", "@", "example.org"], "ˈanə at ɪɡzˈɑːmpᵊl❓")],
+    "h080/us": [(["R", "&", "D"], "ˈɑɹ ænd dˈi"), (["Q", "&", "A"], "kjˈu ænd ɐ"), (["AT", "&", "T"], "ˈæt ænd tˈi")],
+    "h080/gb": [(["R", "&", "D"], "ˈɑː and dˈiː"), (["Q", "&", "A"], "kjˈuː and ɐ"), (["AT", "&", "T"], "ˈat and tˈiː")]
+  ]
 
   /// Readings that 1.0.5 gets wrong, checked by hand: numbers, and function words that end a phrase
   /// ("a day like this.") and therefore take the dictionary's stressed "None" form.

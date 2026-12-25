@@ -48,3 +48,14 @@ func combiningAccentsSoundLikeComposedLetters(bundled: Bool) throws {
     #expect(tokens.map { $0.text + $0.whitespace }.joined() == decomposed)
   }
 }
+
+@Test(arguments: [false, true])
+func symbolsAreReadAsWords(bundled: Bool) throws {
+  let g2p = try engine(bundled)
+  for (text, words) in [
+    ("It rose 5% today.", "It rose 5 percent today."), ("It rose 12.5%.", "It rose 12.5 percent."),
+    ("Fish & chips", "Fish and chips"), ("2 + 2", "2 plus 2"), ("me @ home", "me at home")
+  ] {
+    #expect(g2p.phonemize(text: text).0 == g2p.phonemize(text: words).0, "\(text)")
+  }
+}
