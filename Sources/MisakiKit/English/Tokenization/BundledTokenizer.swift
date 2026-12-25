@@ -6,6 +6,14 @@ struct BundledTokenizer: EnglishTokenizer {
   private let tagger: PerceptronTagger
   private let isPlainWord: (String) -> Bool
 
+  // Stored, because a regex literal inside `tokenize` would be parsed again on every call.
+  // Keep recognized titles, dotted initials and temperatures intact through retokenization.
+  private let abbreviation = #/((?:(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St)\.|(?:[A-Z]\.){2,}|[ap]\.m\.|(?:[Vv]s|[Ee]tc|[Aa]pprox)\.|[Ee]\.g\.|[Ii]\.e\.)(?![\p{L}\d])|No\.(?=[ \t\u{A0}]?\d))/#
+  // A grouping comma or apostrophe must introduce exactly three digits. Match the unit separately
+  // so temperatures and standalone numbers use the same numeric grammar.
+  private let number = #/-?(?:(?:\d{1,3}(?:(?:,\d{3}(?!\d))+|(?:['’]\d{3}(?!\d))+)|\d+)(?:\.\d+)?|\.\d+)/#
+  private let unit = #/°[CF](?![\p{L}\d])/#
+
   init(british: Bool = false) throws {
     tagger = try PerceptronTagger.shared.get()
     let golds = PronunciationDictionary.shared(british: british).golds
@@ -14,12 +22,6 @@ struct BundledTokenizer: EnglishTokenizer {
 
   // Preserve original string indices and whitespace for pronunciation annotations and timing.
   func tokenize(_ text: String) -> [MToken] {
-    // Keep recognized titles, dotted initials and temperatures intact through retokenization.
-    let abbreviation = #/((?:(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St)\.|(?:[A-Z]\.){2,}|[ap]\.m\.|(?:[Vv]s|[Ee]tc|[Aa]pprox)\.|[Ee]\.g\.|[Ii]\.e\.)(?![\p{L}\d])|No\.(?=[ \t\u{A0}]?\d))/#
-    // A grouping comma or apostrophe must introduce exactly three digits. Match the unit separately
-    // so temperatures and standalone numbers use the same numeric grammar.
-    let number = #/-?(?:(?:\d{1,3}(?:(?:,\d{3}(?!\d))+|(?:['’]\d{3}(?!\d))+)|\d+)(?:\.\d+)?|\.\d+)/#
-    let unit = #/°[CF](?![\p{L}\d])/#
     var tokens: [MToken] = []
     var start = 0
     var index = text.startIndex
