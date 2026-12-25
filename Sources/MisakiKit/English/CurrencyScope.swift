@@ -32,14 +32,14 @@ struct CurrencyScope {
 
   /// Returns the sign if `part` of the token at `i` completes an amount.
   mutating func take(for part: MToken, at i: Int, isAmountEnd: Bool) -> String? {
-    guard Self.isNumeric(part) else {
+    guard Self.isNumeric(part) || isAmount(at: i) else {
       sign = nil
       return nil
     }
     guard isAmountEnd, i + 1 == tokens.count || !Self.isNumeric(tokens[i + 1]) else { return nil }
     let taken = sign
     // A spaced em dash separates phrases: "It costs $5 — 10 people came."
-    isRange = i + 2 < tokens.count && Self.isNumeric(tokens[i + 2])
+    isRange = isAmount(at: i + 2)
       && Self.dashes.contains(tokens[i + 1].text) && (tokens[i + 1].text != "—" || part.whitespace.isEmpty)
     if !isRange { sign = nil }
     return taken
@@ -57,11 +57,14 @@ struct CurrencyScope {
     let dash = tokens[i]
     guard ["-", "\u{2212}", "–"].contains(dash.text), dash.whitespace.isEmpty, i + 1 < tokens.count else { return false }
     if i > 0, tokens[i - 1].whitespace.isEmpty {
-      if isSign(tokens[i - 1]) { return Self.isNumeric(tokens[i + 1]) }
+      if isSign(tokens[i - 1]) { return isAmount(at: i + 1) }
       guard "([{\"“‘".contains(tokens[i - 1].text) else { return false }
     }
-    return dash.text != "–" && isSign(tokens[i + 1]) && tokens[i + 1].whitespace.isEmpty
-      && i + 2 < tokens.count && Self.isNumeric(tokens[i + 2])
+    let next = tokens[i + 1]
+    guard dash.text != "–" else { return false }
+    if isSign(next) { return next.whitespace.isEmpty && isAmount(at: i + 2) }
+    // The system tagger keeps "$.50" in one token.
+    return next.text.first.map { Lexicon.currencies[String($0)] != nil } == true && next.text.contains(where: \.isNumber)
   }
 
   private func isSign(_ token: MToken) -> Bool { Lexicon.currencies[token.text] != nil }
@@ -70,6 +73,11 @@ struct CurrencyScope {
     let followsSign = i > 0 && tokens[i - 1].whitespace.isEmpty && isSign(tokens[i - 1])
     return (dash.text == "-" || (dash.text == "–" && followsSign)) && dash.whitespace.isEmpty
       && i + 1 < tokens.count && Self.isNumeric(tokens[i + 1])
+  }
+
+  /// Next to a sign, "100k" and "5m" are amounts too. The system tagger often labels them as other words.
+  private func isAmount(at i: Int) -> Bool {
+    i < tokens.count && (Self.isNumeric(tokens[i]) || tokens[i].text.first?.isNumber == true)
   }
 
   // The system tagger labels "4.99", "1,250" and "1'000" as other words, so check the text as well.

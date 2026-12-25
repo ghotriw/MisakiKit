@@ -96,3 +96,22 @@ func negativePricesInSentences(bundled: Bool) throws {
     ("It costs less—$5 now.", "It costs less—five dollars now.")
   ], bundled: bundled)
 }
+
+/// The system tagger does not always see a number in "100k" and "5m".
+@Test(arguments: [false, true])
+func pricesWithALetterSuffix(bundled: Bool) throws {
+  let g2p = try engine(bundled)
+  for sentence in ["*", "It is * now.", "We lost *.", "A * loss was reported."] {
+    for (amount, words) in [
+      ("$100k", "wˈʌn hˈʌndɹəd kˈA dˈɑləɹz"), ("$5m", "fˈIv ˈɛm dˈɑləɹz"), ("$1.5M", "wˈʌn pYnt fˈIv ˈɛm dˈɑləɹz"),
+      ("-$100k", "mˈInəs wˈʌn hˈʌndɹəd kˈA dˈɑləɹz"), ("$-100k", "mˈInəs wˈʌn hˈʌndɹəd kˈA dˈɑləɹz"),
+      ("\u{2212}$5m", "mˈInəs fˈIv ˈɛm dˈɑləɹz"), ("-$.50", "mˈInəs fˈɪfti sˈɛnts")
+    ] {
+      let text = sentence.replacing("*", with: amount)
+      let actual = g2p.phonemize(text: text).0
+      #expect(actual.contains(words), "\(text): \(actual)")
+      #expect(actual.contains("mˈInəs") == words.contains("mˈInəs"), "\(text): \(actual)")
+    }
+  }
+  #expect(g2p.phonemize(text: "We sold 100k for $5.").0.components(separatedBy: "dˈɑləɹz").count == 2)
+}
