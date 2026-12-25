@@ -83,6 +83,12 @@ func negativePricesInSentences(bundled: Bool) throws {
     ("It is -£1,250 now.", "It is minus one thousand two hundred fifty pounds now."),
     ("-$5", "minus five dollars"),
     ("It is CHF$-5 now.", "It is CHF minus five dollars now."),
+    // The mathematical minus, U+2212.
+    ("It is \u{2212}$5 now.", "It is minus five dollars now."),
+    ("It is $\u{2212}5 now.", "It is minus five dollars now."),
+    ("It is \u{2212}$4.99 now.", "It is minus four dollars and ninety nine cents now."),
+    ("It is $\u{2212}4.99 now.", "It is minus four dollars and ninety nine cents now."),
+    ("It is \u{2212}£1,250.75 now.", "It is minus one thousand two hundred fifty pounds and seventy five pence now."),
     // These dashes are not a minus.
     ("It costs $5-$10 now.", "It costs five dollars—ten dollars now."),
     ("It costs $5–$10 now.", "It costs five dollars—ten dollars now."),

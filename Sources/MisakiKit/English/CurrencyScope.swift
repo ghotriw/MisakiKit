@@ -55,12 +55,12 @@ struct CurrencyScope {
   /// Whether the token at `i` is the minus of an amount: "-$5", "$-5" or "$–5". In "$5-$10" it is a range.
   func isNegativeSign(at i: Int) -> Bool {
     let dash = tokens[i]
-    guard dash.text == "-" || dash.text == "–", dash.whitespace.isEmpty, i + 1 < tokens.count else { return false }
+    guard ["-", "\u{2212}", "–"].contains(dash.text), dash.whitespace.isEmpty, i + 1 < tokens.count else { return false }
     if i > 0, tokens[i - 1].whitespace.isEmpty {
       if isSign(tokens[i - 1]) { return Self.isNumeric(tokens[i + 1]) }
       guard "([{\"“‘".contains(tokens[i - 1].text) else { return false }
     }
-    return dash.text == "-" && isSign(tokens[i + 1]) && tokens[i + 1].whitespace.isEmpty
+    return dash.text != "–" && isSign(tokens[i + 1]) && tokens[i + 1].whitespace.isEmpty
       && i + 2 < tokens.count && Self.isNumeric(tokens[i + 2])
   }
 
