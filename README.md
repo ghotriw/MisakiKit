@@ -14,11 +14,9 @@ print(phonemes) // həlˈO wˈɜɹld!
 
 - American and British English pronunciation.
 - Context-sensitive word pronunciation. In “I will record a record”, the verb and noun carry stress on different syllables.
-- Numbers, whole-dollar amounts, abbreviations and acronyms such as `42`, `$5`, `Dr.` and `NASA`.
+- Numbers, currency amounts, abbreviations and acronyms such as `42`, `3.14`, `$12.50`, `Dr.` and `NASA`.
 - Punctuation, per-token phonemes and inline pronunciation and stress overrides.
 - Optional BART inference with MLX or Core AI, or a custom pronunciation provider.
-
-System tagging can skip decimal currency amounts such as `$12.50`. [Bundled tagging](#offline-english-tagging) reads this example as “twelve dollars and fifty cents”.
 
 ## Installation
 
@@ -90,7 +88,11 @@ for token in tokens {
 // ! !
 ```
 
-Each token also exposes its part-of-speech tag (`tag`), text range (`tokenRange`) and trailing whitespace (`whitespace`).
+Each token also exposes its part-of-speech tag (`tag`), text range (`tokenRange`) and trailing whitespace (`whitespace`). The range refers to the string you passed in, so `text[token.tokenRange]` returns the word. For `[word](/phonemes/)` it covers only the word inside the brackets, and a marked phrase forms one token. If a stress mark covers only part of a word, as in `[wal](2)king`, the range also includes the markup inside it. Use `token.text` for the word itself.
+
+## Threads and memory
+
+`EnglishG2P` and `MLXBartFallback` are not thread-safe. Use an instance from one thread at a time or create one per thread. Dictionaries load once per dialect and are shared by all instances, so only the first `EnglishG2P` of a dialect is slow to create.
 
 ## Neural fallback
 
@@ -145,6 +147,10 @@ struct NameFallback: G2PFallback {
 let names = EnglishG2P(fallback: NameFallback())
 print(names.phonemize(text: "Zelvori").0) // zɛlvˈɔɹi
 ```
+
+## Development
+
+Run `swift test` for the core. The Core AI model tests are skipped unless `MISAKI_BART_MODELS` points to a directory with the `.aimodel` bundles. `swift build --package-path Tests/Consumer` checks that an app can link the core together with the fallback products.
 
 ## Credits and license
 

@@ -1,7 +1,10 @@
 import Foundation
 import NaturalLanguage
 
-// Main G2P pipeline for English text
+/// Main G2P pipeline for English text.
+///
+/// An instance is not thread-safe: use it from one thread at a time, or create one per thread.
+/// Instances of the same dialect share their dictionaries, so additional ones are cheap.
 final public class EnglishG2P {
   private let british: Bool
   public enum Tagger: Sendable {
@@ -24,16 +27,20 @@ final public class EnglishG2P {
       "''": String(UnicodeScalar(8221)!)      // Right double quotation mark
   ]
   
-  static let nonQuotePunctuations: Set<Character> = Set(punctuactions.filter { !"\"\"\"".contains($0) })
+  static let nonQuotePunctuations: Set<Character> = Set(punctuactions.filter { !"\"\u{201C}\u{201D}".contains($0) })
   static let vowels: Set<Character> = Set("AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻ")
   static let consonants: Set<Character> = Set("bdfhjklmnpstvwzðŋɡɹɾʃʒʤʧθ")
-  static let subTokenJunks: Set<Character> = Set("',-._''/")
+  static let subTokenJunks: Set<Character> = Set("',-._\u{2018}\u{2019}/")
   static let stresses = "ˌˈ"
   static let primaryStress = stresses[stresses.index(stresses.startIndex, offsetBy: 1)]
   static let secondaryStress = stresses[stresses.index(stresses.startIndex, offsetBy: 0)]
   // Splits words into subtokens such as acronym boundaries, signs, commas, decimals, multiple quotes, camelCase boundaries and so forth.
-  static let subtokenizeRegexPattern = #"^[''']+|\p{Lu}(?=\p{Lu}\p{Ll})|(?:^-)?(?:\d?[,.]?\d)+|[-_]+|[''']{2,}|\p{L}*?(?:[''']\p{L})*?\p{Ll}(?=\p{Lu})|\p{L}+(?:[''']\p{L})*|[^-_\p{L}'''\d]|[''']+$"#
+  // An apostrophe joins one final letter (don't). Longer endings stay separate (we + ' + ll) and are looked up together first.
+  // Curly quotes are written as ICU escapes because editors tend to replace them with straight ones.
+  static let subtokenizeRegexPattern = #"^['\u2018\u2019]+|\p{Lu}(?=\p{Lu}\p{Ll})|(?:^-)?\d{1,3}(?:['\u2018\u2019]\d{3})+(?!\d)(?:\.\d+)?|(?:^-)?(?:\d?[,.]?\d)+|[-_]+|['\u2018\u2019]{2,}|\p{L}*?(?:['\u2018\u2019]\p{L})*?\p{Ll}(?=\p{Lu})|\p{L}+(?:['\u2018\u2019]\p{L}(?![\p{L}'\u2018\u2019]))?|[^-_\p{L}'\u2018\u2019\d]|['\u2018\u2019]"#
   static let subtokenizeRegex = try! NSRegularExpression(pattern: EnglishG2P.subtokenizeRegexPattern, options: [])
+  // Matches the pattern of form [link text](url) and captures the two parts
+  private static let linkRegex = try! NSRegularExpression(pattern: #"\[([^\]]+)\]\(([^\)]*)\)"#, options: [])
   
   struct PreprocessFeature {
     enum Value {
@@ -74,12 +81,21 @@ final public class EnglishG2P {
 
   private func tokenContext(_ ctx: TokenContext, ps: String?, token: MToken) -> TokenContext {
     var vowel = ctx.futureVowel
+    // An unknown word (nil) still continues the phrase.
+    var endsPhrase = ps == nil ? false : ctx.endsPhrase
+    var isSpoken = false
     
     if let ps = ps {
       for c in ps {
         if EnglishG2P.nonQuotePunctuations.contains(c) {
           vowel = nil
+          if !isSpoken { endsPhrase = true }
           break
+        }
+        // Some sounds, such as the "ɐ" of the article, are in neither set below.
+        if c.isLetter, !EnglishG2P.stresses.contains(c) {
+          isSpoken = true
+          endsPhrase = false
         }
         
         if EnglishG2P.vowels.contains(c) {
@@ -94,7 +110,7 @@ final public class EnglishG2P {
       }
     }
     let futureTo = (token.text == "to" || token.text == "To") || (token.text == "TO" && (token.tag == .particle || token.tag == .preposition))
-    return TokenContext(futureVowel: vowel, futureTo: futureTo)
+    return TokenContext(futureVowel: vowel, futureTo: futureTo, endsPhrase: endsPhrase)
   }
   
   func stressWeight(_ phonemes: String?) -> Int {
@@ -121,7 +137,7 @@ final public class EnglishG2P {
           tokens[i].phonemes = tokens[i].text
           tokens[i].`_`.rating = 3
         } else if tokens[i].text.allSatisfy({ EnglishG2P.subTokenJunks.contains($0) }) {
-          tokens[i].phonemes = nil
+          tokens[i].phonemes = ""
           tokens[i].`_`.rating = 3
         }
       } else if i > 0 {
@@ -136,6 +152,11 @@ final public class EnglishG2P {
       if let ps = tk.phonemes, !ps.isEmpty {
         indices.append((ps.contains(Lexicon.primaryStress), stressWeight(ps), i))
       }
+    }
+    if indices.count == 2, tokens[0].text.uppercased() == "O", tokens.count > 2, Self.isApostrophe(tokens[1].text) {
+      // Irish names stress the part after O'.
+      tokens[0].phonemes = Lexicon.applyStress(tokens[0].phonemes, stress: -0.5)
+      return
     }
     if indices.count == 2, tokens[indices[0].2].text.count == 1 {
         let i = indices[1].2
@@ -153,92 +174,162 @@ final public class EnglishG2P {
     }
   }
     
-  // Text pre-processing tuple for easing the tokenization
-  typealias PreprocessTuple = (text: String, tokens: [String], features: [PreprocessFeature])
+  /// Text without markup, the pronunciation features found in it and the way back to the original text.
+  typealias PreprocessTuple = (text: String, features: [PreprocessFeature], source: SourceMap)
     
   /// Preprocesses the string in case there are some parts where the pronounciation or stress is pre-dictated using Markdown-like link format, e.g.
   /// "[Misaki](/misˈɑki/) is a G2P engine designed for [Kokoro](/kˈOkəɹO/) models."
   private func preprocess(text: String) -> PreprocessTuple {
-    // Matches the pattern of form [link text](url) and captures the two parts
-    let linkRegex = try! NSRegularExpression(pattern: #"\[([^\]]+)\]\(([^\)]*)\)"#, options: [])
-
     var result = ""
-    var tokens: [String] = []
-    var features: [PreprocessFeature] = []
+    var source = SourceMap(source: text)
+    var features: [(value: PreprocessFeature.Value, start: Int, end: Int)] = []
 
-    let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
-    var lastEnd = input.startIndex
-    let ns = input as NSString
-    let fullRange = NSRange(location: 0, length: ns.length)
- 
-    linkRegex.enumerateMatches(in: input, options: [], range: fullRange) { match, _, _ in
-      guard let m = match else { return }
+    func copy(_ range: Range<String.Index>) {
+      guard !range.isEmpty else { return }
+      source.append(clean: result.utf8.count, from: range.lowerBound)
+      result += text[range]
+    }
 
-      let range = m.range
-      let start = input.index(input.startIndex, offsetBy: range.location)
-      let end = input.index(start, offsetBy: range.length)
+    // Unlike `Character.isWhitespace`, this set includes the zero-width space.
+    let scalars = text.unicodeScalars, blank = CharacterSet.whitespacesAndNewlines
+    let start = scalars.firstIndex { !blank.contains($0) } ?? text.endIndex
+    let end = scalars.lastIndex { !blank.contains($0) }.map { scalars.index(after: $0) } ?? text.endIndex
+    var lastEnd = start
 
-      result += String(input[lastEnd..<start])
-      tokens.append(contentsOf: String(input[lastEnd..<start]).split(separator: " ").map(String.init))
+    Self.linkRegex.enumerateMatches(in: text, options: [], range: NSRange(start..<end, in: text)) { match, _, _ in
+      // NSRange counts UTF-16 units, so convert it instead of offsetting by characters.
+      guard let match,
+            let link = Range(match.range, in: text),
+            let grapheme = Range(match.range(at: 1), in: text),
+            let phoneme = Range(match.range(at: 2), in: text).map({ String(text[$0]) }) else { return }
 
-      let grapheme = ns.substring(with: m.range(at: 1))
-      let phoneme = ns.substring(with: m.range(at: 2))
-      
-      let tokenStartIndex = result.endIndex
-      result += grapheme
-      let tokenRange = tokenStartIndex..<result.endIndex
+      copy(lastEnd..<link.lowerBound)
+      let featureStart = result.utf8.count
+      copy(grapheme)
+      lastEnd = link.upperBound
 
+      let value: PreprocessFeature.Value
       if let intValue = Int(phoneme) {
-        features.append(PreprocessFeature(value: .int(intValue), tokenRange: tokenRange))
+        value = .int(intValue)
       } else if ["0.5", "+0.5"].contains(phoneme) {
-        features.append(PreprocessFeature(value: .double(0.5), tokenRange: tokenRange))
+        value = .double(0.5)
       } else if phoneme == "-0.5" {
-        features.append(PreprocessFeature(value: .double(-0.5), tokenRange: tokenRange))
-      } else if phoneme.count > 1 && phoneme.first == "/" && phoneme.last == "/" {
-        features.append(PreprocessFeature(value: .string(String(phoneme.dropLast())), tokenRange: tokenRange))
-      } else if phoneme.count > 1 && phoneme.first == "#" && phoneme.last == "#" {
-        features.append(PreprocessFeature(value: .string(String(phoneme.dropLast())), tokenRange: tokenRange))
+        value = .double(-0.5)
+      } else if phoneme.count > 1, let first = phoneme.first, first == phoneme.last, first == "/" || first == "#" {
+        value = .string(String(phoneme.dropLast()))
+      } else {
+        return
       }
+      features.append((value, featureStart, result.utf8.count))
+    }
+    copy(lastEnd..<end)
 
-      tokens.append(grapheme)
-      lastEnd = end
+    // Indices are valid only in the finished string.
+    var cursor = (offset: 0, index: result.startIndex)
+    func index(_ offset: Int) -> String.Index {
+      cursor.index = result.utf8.index(cursor.index, offsetBy: offset - cursor.offset)
+      cursor.offset = offset
+      return cursor.index
     }
-    
-    if lastEnd < input.endIndex {
-      result += String(input[lastEnd...])
-      tokens.append(contentsOf: String(input[lastEnd...]).split(separator: " ").map(String.init))
-    }
-    
-    return (text: result, tokens: tokens, features: features)
+    return (result, features.map { PreprocessFeature(value: $0.value, tokenRange: index($0.start)..<index($0.end)) }, source)
   }
     
   private func tokenize(preprocessedText: PreprocessTuple) -> [MToken] {
-    let mutableTokens = tokenizer.tokenize(preprocessedText.text)
+    let text = preprocessedText.text
+    var tokens = tokenizer.tokenize(text)
+    var next = 0
 
-    // Simplistic alignment by index to add stress and pre-phonemization features to tokens
-    // TO_DO: Doesn't match the capability of spacy.training.Alignment.from_strings()
+    // Features and tokens are both in text order.
     for feature in preprocessedText.features {
-      for token in mutableTokens {
-        if token.tokenRange.contains(feature.tokenRange) || feature.tokenRange.contains(token.tokenRange) {
-          switch feature.value {
-            case .int(let int):
-              token.`_`.stress = Double(int)
-            case .double(let double):
-              token.`_`.stress = double
-            case .string(let string):
-              if string.hasPrefix("/") {
-                token.`_`.is_head = true
-                token.phonemes = String(string.dropFirst())
-                token.`_`.rating = 5
-              } else if string.hasPrefix("#") {
-                token.`_`.num_flags = String(string.dropFirst())
-              }
+      let range = feature.tokenRange
+      while next < tokens.count, tokens[next].tokenRange.upperBound <= range.lowerBound { next += 1 }
+
+      if case .string(let string) = feature.value, string.hasPrefix("/") {
+        // A pronunciation replaces exactly the marked text, so split tokens that cross its borders ("Misaki" + "'s").
+        for border in [range.lowerBound, range.upperBound] {
+          if let i = tokens[next...].firstIndex(where: { $0.tokenRange.upperBound > border }),
+             tokens[i].tokenRange.lowerBound < border {
+            let (head, tail) = split(tokens[i], at: border, in: text)
+            tokens.replaceSubrange(i...i, with: head + tail)
+            if border == range.lowerBound { next = i + head.count }
           }
+        }
+        // The first token speaks for the whole phrase. The others are silent and join it later.
+        var isFirst = true
+        for token in tokens[next...].prefix(while: { $0.tokenRange.upperBound <= range.upperBound }) {
+          token.`_`.is_head = isFirst
+          token.phonemes = isFirst ? String(string.dropFirst()) : ""
+          token.`_`.rating = 5
+          isFirst = false
+        }
+        // An ending right after the markup follows the marked sounds: "[walk](/wˈɔk/)ed" ends in "t".
+        if let ending = tokens[next...].first(where: { $0.tokenRange.lowerBound >= range.upperBound }),
+           ending.tokenRange.lowerBound == range.upperBound,
+           let phonemes = lexicon.ending(ending.text, of: text[range], tag: tokens[next].tag, after: String(string.dropFirst())) {
+          ending.phonemes = phonemes
+          ending.`_`.rating = 4
+        }
+        continue
+      }
+
+      for token in tokens[next...].prefix(while: { $0.tokenRange.lowerBound < range.upperBound })
+      where token.tokenRange.contains(range) || range.contains(token.tokenRange) {
+        switch feature.value {
+        case .int(let int): token.`_`.stress = Double(int)
+        case .double(let double): token.`_`.stress = double
+        case .string(let string): token.`_`.num_flags = String(string.dropFirst())
         }
       }
     }
 
-    return mutableTokens
+    return tokens
+  }
+
+  /// Splits a token that markup covers only in part. Separators at the cut become tokens of their own.
+  private func split(_ token: MToken, at border: String.Index, in text: String) -> (head: [MToken], tail: [MToken]) {
+    func isSeparator(_ c: Character) -> Bool {
+      !c.isLetter && !c.isNumber && !"'\u{2018}\u{2019}".contains(c)
+        && Lexicon.currencies[String(c)] == nil && Lexicon.symbolSet[String(c)] == nil
+    }
+    func piece(_ range: Range<String.Index>, separator: Bool) -> MToken {
+      let part = MToken(copying: token)
+      part.text = String(text[range])
+      part.tokenRange = range
+      part.whitespace = ""
+      part.kind = .plain
+      part.endsSentence = false
+      part.`_`.alias = nil  // the alias describes the whole token
+      part.isRemainder = !separator
+      if separator {
+        part.tag = .punctuation
+        part.pennTag = nil
+        // The colon of a clock time is silent.
+        if case .time = token.kind { part.phonemes = " " }
+      }
+      return part
+    }
+    func pieces(_ range: Range<String.Index>) -> [MToken] {
+      let slice = text[range]
+      guard let first = slice.firstIndex(where: { !isSeparator($0) }),
+            let last = slice.lastIndex(where: { !isSeparator($0) }) else { return [piece(range, separator: true)] }
+      var lower = first
+      // Keep the point of a fraction (".5").
+      if lower > range.lowerBound, text[lower].isNumber, text[text.index(before: lower)] == "." { lower = text.index(before: lower) }
+      let upper = text.index(after: last)
+      return [(range.lowerBound..<lower, true), (lower..<upper, false), (upper..<range.upperBound, true)]
+        .filter { !$0.0.isEmpty }.map { piece($0.0, separator: $0.1) }
+    }
+
+    let head = pieces(token.tokenRange.lowerBound..<border)
+    let tail = pieces(border..<token.tokenRange.upperBound)
+    // The dot of an abbreviation ("[Dr](/dˈɑktəɹ/). Smith") is a pause only at the end of a sentence.
+    if tail.count == 1, tail[0].text == ".", text[token.tokenRange].contains(where: \.isLetter),
+       token.tokenRange.upperBound < text.endIndex {
+      tail[0].phonemes = ""
+    }
+    tail.last?.whitespace = token.whitespace
+    tail.last?.endsSentence = token.endsSentence
+    return (head, tail)
   }
   
   func mergeTokens(_ tokens: [MToken], unk: String? = nil) -> MToken {
@@ -253,7 +344,7 @@ final public class EnglishG2P {
         if token._.prespace,
            !phonemeBuilder.isEmpty,
            !(phonemeBuilder.last?.isWhitespace ?? false),
-           token.phonemes != nil {
+           token.phonemes?.isEmpty == false {
           phonemeBuilder += " "
         }
         phonemeBuilder += token.phonemes ?? unk
@@ -313,28 +404,74 @@ final public class EnglishG2P {
     return result
   }
   
-  func subtokenize(word: String) -> [String] {
-    let nsString = word as NSString
-    let range = NSRange(location: 0, length: nsString.length)
-    let matches = EnglishG2P.subtokenizeRegex.matches(in: word, options: [], range: range)
-    
-    return matches.map { match in
-      nsString.substring(with: match.range)
+  func subtokenize(word: String) -> [Substring] {
+    // Match the composed form, where "é" is one letter even if the text spells it as "e" + accent.
+    // Composition keeps the number of characters, so they lead back to the original word.
+    let composed = word.precomposedStringWithCanonicalMapping
+    var end = composed.startIndex
+    var wordEnd = word.startIndex
+
+    // Some accented letters have no composed form. Never cut inside a character.
+    func characterBorder(_ utf16Offset: Int) -> String.Index {
+      var index = composed.utf16.index(composed.startIndex, offsetBy: utf16Offset)
+      while index < composed.endIndex, String.Index(index, within: composed) == nil {
+        index = composed.utf16.index(after: index)
+      }
+      return index
+    }
+
+    let range = NSRange(composed.startIndex..., in: composed)
+    return EnglishG2P.subtokenizeRegex.matches(in: composed, options: [], range: range).compactMap { match in
+      let lower = max(end, characterBorder(match.range.lowerBound))
+      let upper = characterBorder(match.range.upperBound)
+      guard lower < upper else { return nil }
+      let wordLower = word.index(wordEnd, offsetBy: composed.distance(from: end, to: lower))
+      wordEnd = word.index(wordLower, offsetBy: composed.distance(from: lower, to: upper))
+      end = upper
+      return word[wordLower..<wordEnd]
     }
   }
+
+  /// A token, or the parts of a compound that are pronounced together.
+  enum Word {
+    case token(MToken)
+    case compound([MToken])
+  }
+
+  // The system tagger labels "4.99", "1,250" and "1'000" as other words, so check the text as well.
+  private static func isNumeric(_ token: MToken) -> Bool {
+    if token.tag == .number { return true }
+    return token.text.contains(where: \.isNumber) && token.text.allSatisfy { $0.isNumber || $0 == "," || $0 == "." || isApostrophe(String($0)) }
+  }
+
+  private static let dashes: Set<String> = ["-", "‐", "‑", "–", "—"]
+
+  private static func isApostrophe(_ text: String) -> Bool {
+    ["'", "\u{2018}", "\u{2019}"].contains(text)
+  }
+
+  private static func isAlphanumeric(_ character: Character?) -> Bool {
+    character.map { $0.isLetter || $0.isNumber } ?? false
+  }
   
-  func retokenize(_ tokens: [MToken]) -> [Any] {
-    var words: [Any] = []
+  func retokenize(_ tokens: [MToken], in text: String) -> [Word] {
+    var words: [Word] = []
     var currency: String? = nil
+    var isRange = false  // `currency` waits for the second end of a range
     
     for (i, token) in tokens.enumerated() {
       let needsSplit = (token.`_`.alias == nil && token.phonemes == nil)
       var subtokens: [MToken] = []
       if needsSplit && token.kind == .plain {
-        let parts = subtokenize(word: token.text)
-        subtokens = parts.map { part in
+        let word = token.text
+        var cursor = (word: word.startIndex, text: token.tokenRange.lowerBound)
+        subtokens = subtokenize(word: word).map { part in
           let t = MToken(copying: token)
-          t.text = part
+          let lower = text.utf8.index(cursor.text, offsetBy: word.utf8.distance(from: cursor.word, to: part.startIndex))
+          let upper = text.utf8.index(lower, offsetBy: part.utf8.count)
+          cursor = (part.endIndex, upper)
+          t.text = String(part)
+          t.tokenRange = lower..<upper
           t.whitespace = ""
           t.`_`.is_head = true
           t.`_`.prespace = false
@@ -344,16 +481,35 @@ final public class EnglishG2P {
         subtokens = [token]
       }
       subtokens.last?.whitespace = token.whitespace
+      // The sub-token that takes the currency: "k" in "$100k", but "20" in "$20'll".
+      var amountEnd = subtokens.count - 1
+      if amountEnd >= 2, Self.isApostrophe(subtokens[amountEnd - 1].text), subtokens[amountEnd].text.allSatisfy(\.isLetter) {
+        amountEnd -= 2
+      }
           
       for j in 0..<subtokens.count {
         let token = subtokens[j]
+
+        // Outside a range a dash is a pause, except for the minus of "$-5".
+        let followsSign = i > 0 && tokens[i - 1].whitespace.isEmpty && Lexicon.currencies[tokens[i - 1].text] != nil
+        let isMinus = (token.text == "-" || (token.text == "–" && followsSign)) && token.whitespace.isEmpty && i + 1 < tokens.count && Self.isNumeric(tokens[i + 1])
+        if Self.dashes.contains(token.text), !isRange, !isMinus { currency = nil }
       
         if token.`_`.alias != nil || token.phonemes != nil {
           // Do nothing at his point
-        } else if token.tag == .otherWord, Lexicon.currencies[token.text] != nil {
+        } else if Lexicon.currencies[token.text] != nil {
           currency = token.text
+          isRange = false
           token.phonemes = ""
           token.`_`.rating = 4
+        } else if token.text == "/", token.whitespace.isEmpty || j + 1 < subtokens.count,
+                  Self.isAlphanumeric(j > 0 ? subtokens[j - 1].text.last
+                                            : (i > 0 && tokens[i - 1].whitespace.isEmpty ? tokens[i - 1].text.last : nil)),
+                  Self.isAlphanumeric(j + 1 < subtokens.count ? subtokens[j + 1].text.first
+                                                              : (i + 1 < tokens.count ? tokens[i + 1].text.first : nil)) {
+          // "and/or", "24/7": keep the words apart.
+          token.phonemes = " "
+          token.`_`.rating = 3
         } else if let tag = token.tag, tag == .dash || EnglishG2P.punctuationTags.contains(tag),
                   ["-", "‐", "‑"].contains(token.text),
                   i > 0, i + 1 < tokens.count,
@@ -372,59 +528,75 @@ final public class EnglishG2P {
           } else {
             token.phonemes = token.text.filter { EnglishG2P.punctuactions.contains($0) }
           }
+          // A sign without an amount does not cross a pause: "The symbol is $. 10 people came."
+          if !Self.dashes.contains(token.text), token.text.contains(where: EnglishG2P.nonQuotePunctuations.contains) { currency = nil }
           token.`_`.rating = 4
         } else if currency != nil {
-          if token.tag != .number {
+          if !Self.isNumeric(token) {
             currency = nil
-          } else if j + 1 == subtokens.count && (i + 1 == tokens.count || tokens[i + 1].tag != .number) {
+          } else if j == amountEnd && (i + 1 == tokens.count || !Self.isNumeric(tokens[i + 1])) {
             token.`_`.currency = currency
+            // The sign belongs to one amount, or to both ends of a range such as "$5-10" or "$5 – 10".
+            // A spaced em dash separates phrases: "It costs $5 — 10 people came."
+            isRange = i + 2 < tokens.count && Self.isNumeric(tokens[i + 2])
+              && Self.dashes.contains(tokens[i + 1].text) && (tokens[i + 1].text != "—" || token.whitespace.isEmpty)
+            if !isRange { currency = nil }
           }
         } else if j > 0 && j < subtokens.count - 1 && token.text == "2" {
           let prev = subtokens[j - 1].text
           let next = subtokens[j + 1].text
-          if (prev.last.map { String($0) } ?? "" + (next.first.map { String($0) } ?? "")).allSatisfy({ $0.isLetter }) ||
+          if (prev.last?.isLetter == true && next.first?.isLetter == true) ||
              (prev == "-" && next == "-") {
             token.`_`.alias = "to"
           }
         }
            
         if token.kind != .plain || token.`_`.alias != nil || token.phonemes != nil {
-          words.append(token)
-        } else if let last = words.last as? [MToken], last.last?.whitespace.isEmpty == true {
-          var arr = last
+          words.append(.token(token))
+        } else if case .compound(var parts)? = words.last, parts.last?.whitespace.isEmpty == true {
+          words.removeLast()  // keeps `parts` uniquely referenced, so that appending does not copy it
           token.`_`.is_head = false
-          arr.append(token)
-          _ = words.popLast()
-          words.append(arr)
+          parts.append(token)
+          words.append(.compound(parts))
         } else {
-          if token.whitespace.isEmpty { words.append([token]) } else { words.append(token) }
+          words.append(token.whitespace.isEmpty ? .compound([token]) : .token(token))
         }
       }
     }
                 
-    return words.map { item in
-      if let arr = item as? [MToken], arr.count == 1 { return arr[0] }
-      return item
+    return words.map { word in
+      if case .compound(let parts) = word, parts.count == 1 { return .token(parts[0]) }
+      return word
     }
   }
    
-  // Turns the text into phonemes that can then be fed to text-to-speech (TTS) engine for converting to audio
+  /// Turns the text into phonemes that can then be fed to text-to-speech (TTS) engine for converting to audio.
+  /// - Parameter performPreprocess: whether to interpret `[word](/phonemes/)` markup.
+  /// - Returns: the phoneme string and its tokens. Each `tokenRange` refers to `text` as passed in.
   public func phonemize(text: String, performPreprocess: Bool = true) -> (String, [MToken]) {
     let pre: PreprocessTuple
     if performPreprocess {
         pre = self.preprocess(text: text)
     } else {
-        pre = (text: text, tokens: [], features: [])
+        pre = (text: text, features: [], source: SourceMap(source: text))
     }
 
     var tokens = tokenize(preprocessedText: pre)
     tokens = foldLeft(tokens)
     
-    let words = retokenize(tokens)
+    let words = retokenize(tokens, in: pre.text)
+    // From here on ranges refer to the original text, also for the fallback.
+    pre.source.restoreRanges(of: words.flatMap { word in
+      switch word {
+      case .token(let token): [token]
+      case .compound(let parts): parts
+      }
+    }, in: pre.text)
     
     var ctx = TokenContext()
     for i in stride(from: words.count - 1, through: 0, by: -1) {
-      if let w = words[i] as? MToken {
+      switch words[i] {
+      case .token(let w):
         if w.endsSentence { ctx = TokenContext() }
         if w.phonemes == nil {
           let out = lexicon.transcribe(w, ctx: ctx)
@@ -436,6 +608,9 @@ final public class EnglishG2P {
           w.phonemes = out.phonemes
           w.`_`.rating = out.rating
         }
+        if w.phonemes == nil, w.isRemainder { w.phonemes = "" }
+        // "No.5" has no space of its own to separate the words.
+        if w.text == "No.", w.`_`.alias == "number", w.whitespace.isEmpty, let phones = w.phonemes { w.phonemes = phones + " " }
         
         if w.endsSentence, let phones = w.phonemes, !phones.hasSuffix(".") {
           w.phonemes = phones + "."
@@ -443,14 +618,33 @@ final public class EnglishG2P {
         if w.phonemes != " " {
           ctx = tokenContext(ctx, ps: w.phonemes, token: w)
         }
-      } else if var arr = words[i] as? [MToken] {
+      case .compound(var arr):
         var left = 0
         var right = arr.count
         var fallbackResult: (phonemes: String, rating: Int)?
         var fallbackAsked = false  // ask once per compound, even if several sub-tokens stay unresolved
+        // Skip spans that cannot match, so that hashes and other long unbroken strings take linear time:
+        // those longer than any dictionary word, and those with a digit after a letter (no word or number has one).
+        func firstCandidate(before right: Int) -> Int {
+          var start = right - 1
+          var length = arr[start].text.count
+          var hasDigit = arr[start].text.contains(where: \.isNumber)
+          while start > 0 {
+            let previous = arr[start - 1].text
+            length += previous.count
+            if length > lexicon.longestWord || (hasDigit && previous.contains(where: \.isLetter)) { break }
+            hasDigit = hasDigit || previous.contains(where: \.isNumber)
+            start -= 1
+          }
+          return start
+        }
+        left = firstCandidate(before: right)
         while left < right {
           let hasFixed = arr[left..<right].contains { $0.`_`.alias != nil || $0.phonemes != nil }
-          let token: MToken? = hasFixed ? nil : mergeTokens(Array(arr[left..<right]))
+          // "O'" of "O'Shea" is not the "o'" of "o'clock", so leave its apostrophe out of the lookup.
+          let isCut = right - left == 2 && right < arr.count && arr[left].text.uppercased() == "O"
+            && Self.isApostrophe(arr[left + 1].text)
+          let token: MToken? = hasFixed || isCut ? nil : mergeTokens(Array(arr[left..<right]))
           let res: (String?, Int?) = (token == nil) ? (nil, nil) : lexicon.transcribe(token!, ctx: ctx)
           
           if let phonemes = res.0 {
@@ -462,7 +656,7 @@ final public class EnglishG2P {
             }
             ctx = tokenContext(ctx, ps: phonemes, token: token!)
             right = left
-            left = 0
+            left = right > 0 ? firstCandidate(before: right) : 0
           } else if left + 1 < right {
             left += 1
           } else {
@@ -472,21 +666,25 @@ final public class EnglishG2P {
               if last.text.allSatisfy({ EnglishG2P.subTokenJunks.contains($0) }) {
                 last.phonemes = ""
                 last.`_`.rating = 3
-              } else if !fallbackAsked, let fallback {
+              } else {
                 // A fallback that declines (nil) must behave like no fallback: keep resolving the sub-tokens.
-                fallbackAsked = true
-                if let out = fallback.phonemes(for: mergeTokens(arr)) {
-                  fallbackResult = out
-                  break
+                if !fallbackAsked, let fallback {
+                  fallbackAsked = true
+                  if let out = fallback.phonemes(for: mergeTokens(arr)) {
+                    fallbackResult = out
+                    break
+                  }
                 }
+                ctx.endsPhrase = false
               }
             }
-            left = 0
             arr[right] = last
+            left = right > 0 ? firstCandidate(before: right) : 0
           }
         }
         
         if let out = fallbackResult {
+          ctx.endsPhrase = false
           let first = arr[0]
           first.phonemes = out.phonemes
           first.`_`.rating = out.rating
@@ -504,8 +702,10 @@ final public class EnglishG2P {
     }
     
     let finalTokens: [MToken] = words.map { item in
-      if let arr = item as? [MToken] { return mergeTokens(arr, unk: self.unk) }
-      return item as! MToken
+      switch item {
+      case .token(let token): return token
+      case .compound(let parts): return mergeTokens(parts, unk: parts.allSatisfy(\.isRemainder) ? "" : unk)
+      }
     }
         
     for i in 0..<finalTokens.count {

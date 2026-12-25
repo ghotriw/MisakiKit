@@ -4,7 +4,18 @@ enum AbbreviationRules {
     "There", "Here", "Then", "But", "And", "My", "Our", "His", "Her", "Their"
   ]
 
+  /// Whether the next word opens a sentence or a quotation. There "No." is an answer, not "number".
+  /// The very start of the text does not count: it is as likely to be a title such as "No. 5".
+  static func startsStatement(after tokens: [MToken]) -> Bool {
+    guard let last = tokens.last else { return false }
+    if "“‘".contains(last.text) || ("\"'".contains(last.text) && last.whitespace.isEmpty) { return true }
+    guard let previous = tokens.last(where: { !"\"'“”‘’()[]—–-".contains($0.text) }) else { return false }
+    return previous.endsSentence || ".!?…:".contains(previous.text)
+  }
+
   static func apply(to token: MToken, preceding: ArraySlice<MToken>, following: Substring) {
+    // The dot belongs to the token, so look past closing quotes and brackets for the end of the sentence.
+    let after = following.drop(while: { "\"'”’)]".contains($0) }).drop(while: { $0.isWhitespace })
     let rest = following.drop(while: { $0.isWhitespace })
     let next = rest.prefix(while: { $0.isLetter })
     switch token.text {
@@ -18,7 +29,22 @@ enum AbbreviationRules {
       let street = next.first?.isUppercase != true ||
         (afterName && (afterNumber || Self.sentenceStarters.contains(String(next))))
       token.`_`.alias = street ? "street" : "saint"
+    case "approx.", "Approx.": token.`_`.alias = "approximately"
+    case "No.": token.`_`.alias = "number"  // the tokenizer accepts it only before a digit
+    case "e.g.", "E.g.", "i.e.", "I.e.", "vs.", "Vs.":
+      if token.text.lowercased() == "vs." { token.`_`.alias = "versus" }
+      token.endsSentence = after.isEmpty  // otherwise it introduces what follows
+      return
     default: break
+    }
+    let word = token.text.lowercased()
+    if word == "etc." {
+      token.endsSentence = after.first.map { $0.isUppercase || $0.isNumber || "\"'“‘".contains($0) } ?? true
+      return
+    }
+    if word == "approx." {
+      token.endsSentence = after.isEmpty || Self.sentenceStarters.contains(String(after.prefix(while: { $0.isLetter })))
+      return
     }
     let isSuffix = token.text == "Jr." || token.text == "Sr." || token.`_`.alias == "street"
     if isSuffix || token.text.dropLast().contains(".") {

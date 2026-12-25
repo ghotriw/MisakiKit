@@ -2,12 +2,9 @@ import Foundation
 import NaturalLanguage
 
 final class Lexicon {
-  static let usVocab: Set<Character> = Set("AIOWYbdfhijklmnpstuvwzæðŋɑɔəɛɜɡɪɹɾʃʊʌʒʤʧˈˌθᵊᵻʔ")
-  static let gbVocab: Set<Character> = Set("AIQWYabdfhijklmnpstuvwzðŋɑɒɔəɛɜɡɪɹʃʊʌʒʤʧˈˌːθᵊ")
   static let lexiconOrdinals: [Int] = [39, 45] + Array(65...90) + Array(97...122)
   static let ordinals: Set<String> = Set(["st", "nd", "rd", "th"])
 
-  static let addSymbols: [String: String] = [".": "dot", "/": "slash"]
   static let primaryStress: Character = "ˈ"
   static let secondaryStress: Character = "ˌ"
   static let vowelSet: Set<Character> = Set("AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻ")
@@ -23,49 +20,22 @@ final class Lexicon {
   private let capStresses: (Double, Double) = (0.5, 2.0)
   private let num2Words = EnglishNum2Word()
 
-  // Gold and silver dictionaries
-  private let golds: [String: Any]
-  private let silvers: [String: Any]
-  private let vocab: Set<Character>
+  private let golds: [String: Pronunciation]
+  private let silvers: [String: Pronunciation]
+  /// Longer spans cannot match a dictionary key, even with an inflected ending such as "'s" or "ing".
+  let longestWord: Int
 
   private let recognizesNumericTokens: Bool
 
   init(british: Bool, recognizesNumericTokens: Bool = false) {
     self.recognizesNumericTokens = recognizesNumericTokens
     self.british = british
-    // Load and grow dictionaries
-    var rawGolds = DataResourcesUtil.loadGold(british: british)
-    PronunciationOverrides.apply(to: &rawGolds)
-    let rawSilvers = DataResourcesUtil.loadSilver(british: british)
-    self.golds = Lexicon.growDictionary(rawGolds)
-    self.silvers = Lexicon.growDictionary(rawSilvers)
-  
-    self.vocab = british ? Lexicon.gbVocab : Lexicon.usVocab
+    let dictionary = PronunciationDictionary.shared(british: british)
+    golds = dictionary.golds
+    silvers = dictionary.silvers
+    longestWord = dictionary.longestKey + 4
   }
-    
-  /// Grows a dictionary by adding capitalized / lowercase variants of existing word keys
-  private static func growDictionary(_ d: [String: Any]) -> [String: Any] {
-    // "Inefficient but correct."
-    var e: [String: Any] = [:]
-    
-    for (k, v) in d {
-      if k.count < 2 {
-          continue
-      }
-      
-      if k == k.lowercased() {
-        if k != k.capitalized {
-            e[k.capitalized] = v
-        }
-      } else if k == k.lowercased().capitalized {
-        e[k.lowercased()] = v
-      }
-    }
-    
-    // Merge the new dictionary with the original, giving priority to original
-    return e.merging(d) { (_, original) in original }
-  }
-  
+
   /// Applies stress modifications to phonetic strings
   static func applyStress(_ phoneticString: String?, stress: Double?) -> String? {
     func restress(_ ps: String) -> String {
@@ -130,6 +100,7 @@ final class Lexicon {
     word = word.replacingOccurrences(of: String(UnicodeScalar(8216)!), with: "'")
                .replacingOccurrences(of: String(UnicodeScalar(8217)!), with: "'")
     word = word.precomposedStringWithCompatibilityMapping
+    word = Self.commaGrouped(word)
     
     word = String(word.map { unicodeNumericIfNeeded($0) } )
     
@@ -155,9 +126,9 @@ final class Lexicon {
       }
       return (Lexicon.applyStress(parts.joined(separator: " "), stress: token.`_`.stress), 4)
     case let .temperature(rawValue, unit):
-      let value = String(rawValue.precomposedStringWithCompatibilityMapping.map(unicodeNumericIfNeeded))
+      let value = Self.commaGrouped(String(rawValue.precomposedStringWithCompatibilityMapping.map(unicodeNumericIfNeeded)))
       if let number = getNumber(value, currency: nil, is_head: true, num_flags: "").0,
-         let degree = golds["degree"] as? String, let scale = golds[unit.rawValue] as? String {
+         let degree = golds["degree"]?.plain, let scale = golds[unit.rawValue]?.plain {
         return ([number, degree + (Double(value)?.magnitude == 1 ? "" : "z"), scale].joined(separator: " "), 4)
       }
     case .abbreviation where word.filter({ $0 == "." }).count > 1:
@@ -177,6 +148,14 @@ final class Lexicon {
     return (nil, nil)
   }
   
+  /// Writes a number grouped by apostrophes with commas: "1'000th" becomes "1,000th". An ending keeps its own apostrophe.
+  private static func commaGrouped(_ word: String) -> String {
+    // Most words are not numbers, so check that before running the expression.
+    guard let first = word.first, first.isNumber || first == "-", word.contains(where: { "'\u{2018}\u{2019}".contains($0) }),
+          let number = word.prefixMatch(of: #/-?\d{1,3}(?:['\u2018\u2019]\d{3})+(?!\d)/#) else { return word }
+    return String(number.output.map { $0.isNumber || $0 == "-" ? $0 : "," }) + word[number.range.upperBound...]
+  }
+
   /// Converts Unicode digits to ASCII digits if needed
   private func unicodeNumericIfNeeded(_ c: Character) -> Character {
     guard c.isNumber else { return c }
@@ -226,15 +205,28 @@ final class Lexicon {
     let ing = stem_ing(candidate, tag: tag, stress: (stress == nil ? 0.5 : stress), ctx: ctx)
     if ing.phoneme != nil { return ing }
     
-    return (nil, nil)
+    return contraction(candidate, pennTag: pennTag, tag: tag, stress: stress)
+  }
+
+  /// Contractions missing from the dictionary, such as "who're" and "I'd've": a known word and a spoken ending.
+  private func contraction(_ word: String, pennTag: String?, tag: NLTag?, stress: Double?) -> (phoneme: String?, rating: Int?) {
+    let lower = word.lowercased()
+    guard let suffix = ["n't", "'re", "'ve", "'ll", "'d", "'m"].first(where: { lower.hasSuffix($0) }), word.count > suffix.count else {
+      return (nil, nil)
+    }
+    let base = word.dropLast(suffix.count)
+    // The ending follows the word, so the word itself never ends the phrase.
+    let stem = getWord(String(base), pennTag: pennTag, tag: tag, stress: stress, ctx: TokenContext(endsPhrase: false))
+    guard let phonemes = stem.phoneme,
+          let ending = ending(String(word.suffix(suffix.count)), of: base, tag: tag, after: phonemes) else { return (nil, nil) }
+    return (phonemes + ending, stem.rating)
   }
   
   private func getSpecialCase(_ word: String, tag: NLTag?, stress: Double?, ctx: TokenContext) -> (phoneme: String?, rating: Int?) {
-    if tag == .punctuation, let target = Lexicon.addSymbols[word] {
-      return lookup(target, tag: nil, stress: -0.5, ctx: ctx)
-    } else if let sym = Lexicon.symbolSet[word] {
+    if let sym = Lexicon.symbolSet[word] {
       return lookup(sym, tag: nil, stress: nil, ctx: ctx)
-    } else if word.trimmingCharacters(in: CharacterSet(charactersIn: ".")).contains(".") {
+    } else if word.trimmingCharacters(in: CharacterSet(charactersIn: ".")).contains("."),
+              word.allSatisfy({ $0.isLetter || $0 == "." }) {
       let parts = word.split(separator: ".")
       if parts.map({ $0.count }).max() ?? 0 < 3 {
         return getNNP(word)
@@ -248,7 +240,7 @@ final class Lexicon {
       }
       
       if ctx.futureVowel == nil || word != "am" || (stress != nil && stress! > 0) {
-        if let v = golds["am"] as? String { return (v, 4) }
+        if let v = golds["am"]?.plain { return (v, 4) }
       }
       return ("ɐm", 4)
     } else if ["an", "An", "AN"].contains(word) {
@@ -263,7 +255,7 @@ final class Lexicon {
     } else if ["to", "To"].contains(word) || (word == "TO" && tag == .preposition) {
       let chosen: String
       if ctx.futureVowel == nil {
-        chosen = (golds["to"] as? String) ?? "to"
+        chosen = (golds["to"]?.plain) ?? "to"
       } else if ctx.futureVowel == false {
         chosen = "tə"
       } else {
@@ -278,10 +270,10 @@ final class Lexicon {
     } else if tag == .preposition, word.range(of: "(?i)vs\\.?$", options: .regularExpression) != nil {
       return lookup("versus", tag: nil, stress: nil, ctx: ctx)
     } else if ["used", "Used", "USED"].contains(word) {
-      if (tag == .verb || tag == .adjective) && ctx.futureTo {
-        if let m = golds["used"] as? [String: String?], let v = m["VBD"] as? String { return (v, 4) }
+      if case .forms(let forms)? = golds["used"] {
+        if (tag == .verb || tag == .adjective) && ctx.futureTo, let past = forms["VBD"] ?? nil { return (past, 4) }
+        if let phonemes = forms["DEFAULT"] ?? nil { return (phonemes, 4) }
       }
-      if let m = golds["used"] as? [String: String?], let v = m["DEFAULT"] as? String { return (v, 4) }
     }
     
     return (nil, nil)
@@ -294,31 +286,36 @@ final class Lexicon {
       word = word.lowercased()
       isNNP = tag?.isProperNoun
     }
-    var phoneticString: Any? = golds[word]
+    var entry = golds[word]
     var rating = 4
-    if phoneticString == nil, isNNP != true {
-      phoneticString = silvers[word]
+    if entry == nil, isNNP != true {
+      entry = silvers[word]
       rating = 3
     }
     
-    if let phonemeDict = phoneticString as? [String: String?] {
-      var t = getParentTag(tag, token: w)
-      if let ctx = ctx, ctx.futureVowel == nil, phonemeDict["None"] != nil {
-        t = "XX"
-      }
-      if let pennTag, let value = phonemeDict[pennTag] {
+    let phoneticString: String?
+    switch entry {
+    case .plain(let phonemes)?:
+      phoneticString = phonemes
+    case .forms(let forms)?:
+      // Nothing follows in the phrase: function words such as "will" take their stressed form.
+      if let ctx, ctx.endsPhrase, let final = forms["None"] {
+        phoneticString = final
+      } else if let pennTag, let value = forms[pennTag] {
         phoneticString = value
       } else {
-        phoneticString = phonemeDict[t ?? "DEFAULT"] ?? phonemeDict["DEFAULT"] ?? nil
+        phoneticString = forms[getParentTag(tag, token: w) ?? "DEFAULT"] ?? forms["DEFAULT"] ?? nil
       }
+    case nil:
+      phoneticString = nil
     }
     
-    if phoneticString == nil || (isNNP == true && !(phoneticString as? String ?? "").contains(Lexicon.primaryStress)) {
+    if phoneticString == nil || (isNNP == true && !(phoneticString ?? "").contains(Lexicon.primaryStress)) {
       let nn = getNNP(word)
       if nn.phoneme != nil { return nn }
     }
     
-    let applied = Lexicon.applyStress(phoneticString as? String, stress: stress)
+    let applied = Lexicon.applyStress(phoneticString, stress: stress)
     return (applied, rating)
   }
   
@@ -334,10 +331,11 @@ final class Lexicon {
   
   /// Spells out acronyms, abbreviations and proper nouns letter-by-letter
   private func getNNP(_ word: String) -> (phoneme: String?, rating: Int?) {
-    let pieces: [String?] = word.compactMap { ch in
+    // Punctuation is silent, but digits and letters without a name make the word unknown.
+    let pieces: [String?] = word.filter { $0.isLetter || $0.isNumber }.map { ch in
       if ch.isLetter {
         let s = String(ch).uppercased()
-        if let v = golds[s] as? String { return v }
+        if let v = golds[s]?.plain { return v }
       }
       return nil
     }
@@ -451,6 +449,37 @@ final class Lexicon {
     return (progIng(looked.phoneme), looked.rating)
   }
   
+  /// Phonemes of an inflected or contracted ending of `word`, which sounds like `stem`.
+  /// `tag` is the word class of `word`, or of the whole contraction.
+  func ending(_ text: String, of word: Substring, tag: NLTag?, after stem: String) -> String? {
+    // A capital is a letter of its own ("3D", "vitaminD") unless the whole word is in capitals ("WALKED").
+    let isCapitalized = word.filter(\.isLetter).count > 1 && word == word.uppercased()
+    guard text == text.lowercased() || (isCapitalized && text == text.uppercased()) else { return nil }
+    guard let last = stem.last(where: { $0 != "ː" }) else { return nil }
+    let afterVowel = Lexicon.vowelSet.contains(last)
+    let text = text.lowercased().replacingOccurrences(of: "\u{2019}", with: "'").replacingOccurrences(of: "\u{2018}", with: "'")
+    let inflected: String?
+    switch text {
+    case "s", "'s", "es", "s'": inflected = pluralizeS(stem)
+    case "d", "ed": inflected = pastEd(stem)
+    case "ing": inflected = progIng(stem) ?? stem + "ɪŋ"
+    case "n't": return "ᵊnt"
+    case "'d":
+      if "td".contains(last) { return "əd" }  // "it'd"
+      guard "pkfθʃsʧbɡvðzʒʤ".contains(last) else { return "d" }  // "where'd", "turn'd"
+      // An old past tense ("look'd") joins the verb, but "would" and "had" keep their vowel ("Jack'd", "this'd").
+      guard tag == .verb || tag == .adjective else { return "əd" }
+      return "pkfθʃsʧ".contains(last) ? "t" : "d"
+    case "'ve": return afterVowel ? "v" : "əv"
+    case "'ll": return afterVowel ? "l" : "əl"
+    case "'re": return british ? "ə" : "əɹ"
+    case "'m": return "m"
+    default: return nil
+    }
+    // The rules may flap a final "t", but never change the length of the stem. The marked sounds stay as given.
+    return inflected.map { String($0.dropFirst(stem.count)) }
+  }
+
   private func isCurrency(_ word: String) -> Bool {
     if !word.contains(".") { return true }
     if word.filter({ $0 == "." }).count > 1 { return false }
@@ -506,7 +535,7 @@ final class Lexicon {
         splits = num.split(whereSeparator: { !$0.isLetter }).map(String.init)
       } else {
         if let val = Decimal(string: num) {
-          splits = num2Words.convert(val).split(separator: " ").map(String.init)
+          splits = num2Words.convert(val).split(whereSeparator: { !$0.isLetter }).map(String.init)
         } else {
           splits = num.split(whereSeparator: { !$0.isLetter }).map(String.init)
         }
@@ -539,7 +568,26 @@ final class Lexicon {
       word.removeFirst()
     }
     
-    if isPlainDigits(word), let sf = suffix, Lexicon.ordinals.contains(sf) {
+    // Thousands groups mark a quantity, even after a letter or a sign ("CHF1,000", "+1,000").
+    let is_head = is_head || word.contains(",") && word.wholeMatch(of: #/\d{1,3}(?:,\d{3})+(?:\.\d+)?/#) != nil
+
+    // Int cannot hold more than 18 digits safely, and nobody reads such numbers as words.
+    if word.split(whereSeparator: { !$0.isNumber && $0 != "," }).contains(where: { $0.count(where: \.isNumber) > 18 }) {
+      var digits = word
+      var ordinal: Decimal?
+      if let suffix, Lexicon.ordinals.contains(suffix), let last = digits.last?.wholeNumberValue {
+        ordinal = Decimal(last)
+        digits.removeLast()
+      }
+      for character in digits {
+        if character == "." { appendLookup("point", s: -2) } else if character.isNumber { extend_num(String(character), first: false) }
+      }
+      if let ordinal { extend_num(num2Words.convert(ordinal, to: .ordinal), first: false, escape: true) }
+      if let currency, let units = Lexicon.currencies[currency],
+         let plural = stem_s(units.0 + "s", tag: nil, stress: nil, ctx: nil).phoneme {
+        result.append((plural, 4))
+      }
+    } else if isPlainDigits(word), let sf = suffix, Lexicon.ordinals.contains(sf) {
       if let n = Int(word) {
         extend_num(num2Words.convert(Decimal(n), to: .ordinal), escape: true)
       }
@@ -577,9 +625,9 @@ final class Lexicon {
       }
     } else if let curr = currency, let units = Lexicon.currencies[curr], isCurrency(word) {
           var pairs: [(Int, String)] = []
-          let parts = word.replacingOccurrences(of: ",", with: "").split(separator: ".")
+          let parts = word.replacingOccurrences(of: ",", with: "").split(separator: ".", omittingEmptySubsequences: false)
           let a = parts.indices.contains(0) ? Int(parts[0]) ?? 0 : 0
-          let b = parts.indices.contains(1) ? Int(parts[1]) ?? 0 : 0
+          let b = parts.indices.contains(1) ? Int(parts[1].count == 1 ? parts[1] + "0" : parts[1]) ?? 0 : 0
           pairs = [(a, units.0), (b, units.1)].filter { _ in true }
           if pairs.count > 1 {
               if pairs[1].0 == 0 { pairs = Array(pairs.prefix(1)) }

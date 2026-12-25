@@ -11,7 +11,7 @@ nonisolated final class BARTDecoderLayer: Module {
   let ffn: FeedForward
   let ffnNorm: LayerNorm
 
-  init(dModel: Int, numHeads: Int, dFF: Int, modelKey: String, weights: [String: MLXArray]) {
+  init(dModel: Int, numHeads: Int, modelKey: String, weights: [String: MLXArray]) {
     self.selfAttn = MultiHeadAttention(dModel: dModel, numHeads: numHeads, modelKey: modelKey + ".self_attn", weights: weights)
     self.selfAttnNorm = BARTLayerNorm(
       dimensions: dModel,

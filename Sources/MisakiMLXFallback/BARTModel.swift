@@ -30,7 +30,6 @@ nonisolated final class BARTModel: Module {
       BARTEncoderLayer(
         dModel: config.dModel,
         numHeads: config.encoderAttentionHeads,
-        dFF: config.encoderFFNDim,
         modelKey: "model.encoder.layers.\(index)",
         weights: weights)
     }
@@ -40,7 +39,6 @@ nonisolated final class BARTModel: Module {
       BARTDecoderLayer(
         dModel: config.dModel,
         numHeads: config.decoderAttentionHeads,
-        dFF: config.decoderFFNDim,
         modelKey: "model.decoder.layers.\(index)",
         weights: weights)
     }

@@ -12,10 +12,10 @@ struct BundledTokenizer: EnglishTokenizer {
   // Preserve original string indices and whitespace for pronunciation annotations and timing.
   func tokenize(_ text: String) -> [MToken] {
     // Keep recognized titles, dotted initials and temperatures intact through retokenization.
-    let abbreviation = #/((?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St)\.|(?:[A-Z]\.){2,}|[ap]\.m\.)(?![\p{L}\d])/#
-    // A grouping comma must introduce exactly three digits. Match the unit separately
+    let abbreviation = #/((?:(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St)\.|(?:[A-Z]\.){2,}|[ap]\.m\.|(?:[Vv]s|[Ee]tc|[Aa]pprox)\.|[Ee]\.g\.|[Ii]\.e\.)(?![\p{L}\d])|No\.(?=[ \t\u{A0}]?\d))/#
+    // A grouping comma or apostrophe must introduce exactly three digits. Match the unit separately
     // so temperatures and standalone numbers use the same numeric grammar.
-    let number = #/-?(?:(?:\d{1,3}(?:,\d{3}(?!\d))+|\d+)(?:\.\d+)?|\.\d+)/#
+    let number = #/-?(?:(?:\d{1,3}(?:(?:,\d{3}(?!\d))+|(?:['’]\d{3}(?!\d))+)|\d+)(?:\.\d+)?|\.\d+)/#
     let unit = #/°[CF](?![\p{L}\d])/#
     var tokens: [MToken] = []
     var start = 0
@@ -51,6 +51,11 @@ struct BundledTokenizer: EnglishTokenizer {
       } else if first.isLetter || first.isNumber || tag == .number {
         while index < text.endIndex {
           let c = text[index]
+          // Keep the groups of a number that follows a letter together: "CHF1,000".
+          if c.isNumber, text[text.index(before: index)].isLetter, let match = text[index...].prefixMatch(of: number) {
+            index = match.range.upperBound
+            continue
+          }
           if !c.isLetter && !c.isNumber {
             let next = text.index(after: index)
             guard next < text.endIndex else { break }
@@ -61,7 +66,8 @@ struct BundledTokenizer: EnglishTokenizer {
           text.formIndex(after: &index)
         }
         if index < text.endIndex, text[index] == ".",
-           let match = text[lower...].prefixMatch(of: abbreviation) {
+           let match = text[lower...].prefixMatch(of: abbreviation),
+           text[match.range] != "No." || !AbbreviationRules.startsStatement(after: tokens) {
           kind = .abbreviation
           index = match.range.upperBound
           tag = .personalName

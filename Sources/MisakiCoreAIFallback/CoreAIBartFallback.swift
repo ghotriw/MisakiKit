@@ -23,7 +23,7 @@ public final class CoreAIBartFallback: G2PFallback, @unchecked Sendable {
   private let decoder: InferenceFunction
 
   /// - Parameters:
-  ///   - modelsDirectory: folder with the four `.aimodel` bundles (or pass the URLs of one accent's pair via the other initializer).
+  ///   - modelsDirectory: folder with the encoder and decoder `.aimodel` bundles of the chosen accent (or pass the URLs of one accent's pair via the other initializer).
   ///   - options: where the models run; defaults to `.default`.
   public convenience init(british: Bool, modelsDirectory: URL, options: SpecializationOptions = .default, onError: (@Sendable (Error) -> Void)? = nil) async throws {
     let accent = british ? "gb" : "us"

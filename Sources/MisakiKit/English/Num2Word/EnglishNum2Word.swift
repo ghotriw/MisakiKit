@@ -4,17 +4,14 @@ import Foundation
 struct EnglishNum2Word {
   enum ConversionFormat {
     case ordinal
-    case ordinalNum
     case decimal
     case year
   }
   
   private let negWord = "minus "
   private let pointWord = "point"
-  private let excludeTitle = ["and", "point", "minus"]
   
   private let midNumWords: [(Int, String)] = [
-    (1000, "thousand"), (100, "hundred"),
     (90, "ninety"), (80, "eighty"), (70, "seventy"),
     (60, "sixty"), (50, "fifty"), (40, "forty"),
     (30, "thirty"), (20, "twenty")
@@ -29,50 +26,21 @@ struct EnglishNum2Word {
   ]
   
   private let ords: [String: String] = [
-    "one": "first", "two": "second", "three": "third",
+    "zero": "zeroth", "one": "first", "two": "second", "three": "third",
     "four": "fourth", "five": "fifth", "six": "sixth",
     "seven": "seventh", "eight": "eighth", "nine": "ninth",
     "ten": "tenth", "eleven": "eleventh", "twelve": "twelfth"
   ]
   
-  private var cards: [Int: String] = [:]
-  
-  init() {
-    // Initialize high number words
-    var cards: [Int: String] = [:]
-    let highWords = ["m", "b", "tr", "quadr", "quint", "sext", "sept", "oct", "non", "dec"]
-    for (index, word) in highWords.enumerated() {
-      let power = 6 + (index * 3)
-      let val = pow(10.0, Double(power))
-      if val <= Double(Int.max) {
-        let intVal: Int = Int(val)
-        cards[intVal] = word + "illion"
-      } else {
-        // Currently really, really large numbers are not handled
-      }      
-    }
-    self.cards = cards
-  }
-  
-  private func merge(_ lPair: (String, Int), _ rPair: (String, Int)) -> (String, Int) {
-    let (lText, lNum) = lPair
-    let (rText, rNum) = rPair
-    
-    if lNum == 1 && rNum < 100 {
-      return (rText, rNum)
-    } else if 100 > lNum && lNum > rNum {
-      return ("\(lText)-\(rText)", lNum + rNum)
-    } else if lNum >= 100 && rNum < 100 {
-      return ("\(lText) and \(rText)", lNum + rNum)
-    } else if rNum > lNum {
-      return ("\(lText) \(rText)", lNum * rNum)
-    }
-    return ("\(lText), \(rText)", lNum + rNum)
-  }
+  /// Names of the powers of a thousand that fit in `Int`, largest first.
+  private let scales: [(Int, String)] = [
+    (1_000_000_000_000_000_000, "quintillion"), (1_000_000_000_000_000, "quadrillion"),
+    (1_000_000_000_000, "trillion"), (1_000_000_000, "billion"), (1_000_000, "million"), (1000, "thousand")
+  ]
   
   private func toOrdinal(_ decimalNumber: Decimal) -> String {
     let number = NSDecimalNumber(decimal: decimalNumber).intValue
-    guard number > 0 else { return "" }
+    guard number >= 0 else { return "" }
     
     var outWords = toCardinal(number).components(separatedBy: " ")
     var lastWords = outWords[outWords.count - 1].components(separatedBy: "-")
@@ -90,17 +58,6 @@ struct EnglishNum2Word {
     lastWords[lastWords.count - 1] = lastWord.capitalized
     outWords[outWords.count - 1] = lastWords.joined(separator: "-")
     return outWords.joined(separator: " ")
-  }
-  
-  private func toOrdinalNum(_ decimalNumber: Decimal) -> String {
-    let number = NSDecimalNumber(decimal: decimalNumber).intValue
-    let ordinal = toOrdinal(decimalNumber)
-    if ordinal.count >= 2 {
-      let suffix = String(ordinal.suffix(2))
-      return "\(number)\(suffix)"
-    } else {
-      return ""
-    }
   }
   
   private func toCardinal(_ number: Int) -> String {
@@ -138,31 +95,10 @@ struct EnglishNum2Word {
     }
     
     // Handle thousands and higher
-    for (value, word) in midNumWords.sorted(by: { $0.0 > $1.0 }) {
-      if number >= value {
-        let quotient = number / value
-        let remainder = number % value
-        let quotientWord = toCardinal(quotient)
-        if remainder == 0 {
-          return "\(quotientWord) \(word)"
-        } else {
-          return "\(quotientWord) \(word), \(toCardinal(remainder))"
-        }
-      }
-    }
-    
-    // Handle very large numbers using cards
-    for (value, word) in cards.sorted(by: { $0.key > $1.key }) {
-      if number >= value {
-        let quotient = number / value
-        let remainder = number % value
-        let quotientWord = toCardinal(quotient)
-        if remainder == 0 {
-          return "\(quotientWord) \(word)"
-        } else {
-          return "\(quotientWord) \(word), \(toCardinal(remainder))"
-        }
-      }
+    for (value, word) in scales where number >= value {
+      let remainder = number % value
+      let quotientWord = toCardinal(number / value)
+      return remainder == 0 ? "\(quotientWord) \(word)" : "\(quotientWord) \(word), \(toCardinal(remainder))"
     }
     
     return ""
@@ -227,8 +163,6 @@ struct EnglishNum2Word {
     switch format {
     case .ordinal:
       return toOrdinal(number)
-    case .ordinalNum:
-      return toOrdinalNum(number)
     case .year:
       return toYear(number)
     case .decimal:

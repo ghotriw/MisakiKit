@@ -75,7 +75,9 @@ extension Underscore: CustomStringConvertible {
 public class MToken {
   /// The text content of the token.
   public var text: String
-  /// The character range of this token in the original string.
+  /// The range of this token in the string passed to `EnglishG2P.phonemize`.
+  /// For marked text, `[word](/phonemes/)`, it covers only the word.
+  /// If a stress mark covers part of a word, `[wal](2)king`, the range also includes the markup inside the word.
   public var tokenRange: Range<String.Index>
   /// Lexical class supplied by Apple or mapped from the bundled English model.
   public var tag: NLTag?
@@ -83,6 +85,8 @@ public class MToken {
   var pennTag: String?
   var kind: TokenKind = .plain
   var endsSentence = false
+  /// The unmarked rest of a word that markup covers in part. It stays silent if nothing can pronounce it.
+  var isRemainder = false
   /// Whitespace that follows this token in the original text.
   public var whitespace: String
   /// Phonetic representation of the token for pronunciation.
@@ -138,6 +142,7 @@ public class MToken {
     pennTag = other.pennTag
     kind = other.kind
     endsSentence = other.endsSentence
+    isRemainder = other.isRemainder
   }
 }
 

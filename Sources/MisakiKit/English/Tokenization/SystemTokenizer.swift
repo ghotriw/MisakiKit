@@ -39,8 +39,10 @@ final class SystemTokenizer: EnglishTokenizer {
       options: options) { tag, tokenRange in
       if let tag = tag {
         let word = String(text[tokenRange])
-        if tag == .whitespace, let lastToken = mutableTokens.last {
-          lastToken.whitespace = word
+        // Line and paragraph breaks have their own tags, and several gaps can follow one word.
+        // The tagger also counts the zero-width space, which `isWhitespace` does not.
+        if tag == .whitespace || word.allSatisfy(\.isWhitespace) {
+          mutableTokens.last?.whitespace += word
         } else {
           mutableTokens.append(MToken(text: word, tokenRange: tokenRange, tag: tag, whitespace: ""))
         }
@@ -72,6 +74,16 @@ final class SystemTokenizer: EnglishTokenizer {
         }
       }
       result.append(token)
+      // Before a digit the tagger keeps the full stop in the number: "It costs $4.99. 10 people came."
+      if token.kind == .plain, token.text.last == ".", token.text.contains(where: \.isNumber),
+         token.text.allSatisfy({ $0.isNumber || $0 == "," || $0 == "." }) {
+        let dot = text.index(before: token.tokenRange.upperBound)
+        result.append(MToken(text: ".", tokenRange: dot..<token.tokenRange.upperBound,
+                             tag: .sentenceTerminator, whitespace: token.whitespace))
+        token.text.removeLast()
+        token.tokenRange = token.tokenRange.lowerBound..<dot
+        token.whitespace = ""
+      }
       i += 1
     }
     return result

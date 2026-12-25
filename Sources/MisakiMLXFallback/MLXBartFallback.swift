@@ -4,6 +4,8 @@ import MisakiKit
 import MLX
 
 /// BART pronunciation for words missing from the English lexicon.
+///
+/// Not thread-safe: use an instance from one thread at a time.
 public final class MLXBartFallback: G2PFallback {
   private let symbols: BartSymbols
   private let model: BARTModel

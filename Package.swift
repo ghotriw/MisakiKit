@@ -11,7 +11,6 @@ let package = Package(
   products: [
     .library(
       name: "MisakiKit",
-      type: .dynamic,
       targets: ["MisakiKit"]
     ),
     // Fork: BART fallback on Core AI (iOS/macOS 27). Separate so that MisakiKit itself keeps its platforms.
