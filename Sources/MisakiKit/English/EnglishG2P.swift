@@ -484,6 +484,11 @@ final public class EnglishG2P {
           currency.open(token.text)
           token.phonemes = ""
           token.`_`.rating = 4
+        } else if subtokens.count == 1, currency.isNegativeSign(at: i), let minus = lexicon.minus {
+          // The sign has no spaces of its own: "$-5", "US$-5".
+          let touchesWord = i > 1 && tokens[i - 2].whitespace.isEmpty && Self.isAlphanumeric(tokens[i - 2].text.last)
+          token.phonemes = (touchesWord ? " " : "") + minus + " "
+          token.`_`.rating = 4
         } else if token.text == "/", token.whitespace.isEmpty || j + 1 < subtokens.count,
                   Self.isAlphanumeric(j > 0 ? subtokens[j - 1].text.last
                                             : (i > 0 && tokens[i - 1].whitespace.isEmpty ? tokens[i - 1].text.last : nil)),

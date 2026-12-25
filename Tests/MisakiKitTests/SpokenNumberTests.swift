@@ -72,3 +72,21 @@ func apostrophesInAndAroundNumbers(bundled: Bool) throws {
     ].map { ($0.0.replacing("'", with: mark), $0.1) }, bundled: bundled)
   }
 }
+
+@Test(arguments: [false, true])
+func negativePricesInSentences(bundled: Bool) throws {
+  try expectSpoken([
+    ("It is -$5 now.", "It is minus five dollars now."),
+    ("It is $-5 now.", "It is minus five dollars now."),
+    ("It is $–5 now.", "It is minus five dollars now."),
+    ("It is -$4.99 now.", "It is minus four dollars and ninety nine cents now."),
+    ("It is -£1,250 now.", "It is minus one thousand two hundred fifty pounds now."),
+    ("-$5", "minus five dollars"),
+    ("It is CHF$-5 now.", "It is CHF minus five dollars now."),
+    // These dashes are not a minus.
+    ("It costs $5-$10 now.", "It costs five dollars—ten dollars now."),
+    ("It costs $5–$10 now.", "It costs five dollars—ten dollars now."),
+    ("It costs less - $5 now.", "It costs less — five dollars now."),
+    ("It costs less—$5 now.", "It costs less—five dollars now.")
+  ], bundled: bundled)
+}

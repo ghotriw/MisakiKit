@@ -351,6 +351,8 @@ final class Lexicon {
     return (nil, nil)
   }
   
+  var minus: String? { lookup("minus", tag: nil, stress: nil, ctx: nil).phoneme }
+
   /// Whether the dictionary has an entry for `word` as a prefix, such as "non-".
   func isPrefix(_ word: String) -> Bool {
     golds[word.lowercased() + "-"] != nil
